@@ -1,0 +1,24 @@
+# Pasqualina 1.1 Research Notes
+
+This file records experiment hypotheses, decisions, negative results, and observations in date order on branch `pasqualina-1-1`. Timestamps use the local time offset.
+
+## Baseline Reference (`pasqualina-1` v1.0, `main` @ `a269529`)
+
+- **Base model**: `openbmb/MiniCPM5-1B-Base` (Apache-2.0, 1.08B params)
+- **Published weights**: `marinarosa/pasqualina-1` (FP16) and `marinarosa/pasqualina-1-GGUF` (`Q4_K_M`, 688 MB)
+- **Phase 5 permissive metrics (v1.0)**:
+  - CoEdit GEC val (485, prefixes stripped): `50.27 F0.5` (`P 60.24 / R 30.26`)
+  - Held-out PT-EN Calques (218): `83.91 F0.5` (`P 85.84 / R 76.98`)
+  - Clean AmE FPR (500): `5.0%`
+  - Hard-Neg Clean FPR (35, guarded): `8.57%` (`3/35`)
+  - Battery 35: `25/35` exact, `7/7` keep
+- **Known v1.0 bottlenecks targeted in Pasqualina 1.1**:
+  1. Unstripped CoEdit instruction prefixes in training (`full_train32k.jsonl`) and SFT validation (`val_coedit_gec.jsonl`).
+  2. Ungrammatical and BrE sentences mixed into the `multilingual-gec` clean identity pool and Clean AmE eval slice.
+  3. Zero/low recall on `false_friends_verbs`, `deadline_time_calques`, `tense_stative_age`, `pragmatics_chat_directness`, and `register_email_slack`, plus tiny eval counts (`n=1..3`) in 5 of 18 categories.
+  4. SFT limited to 1-epoch fp32 LoRA; EPO gradient-averaging/prompt-masking/no-op-negative bugs; RL v1.0 `+6.0` no-op reward bug and RL v1.1 under-trained 60-step schedule.
+  5. Single-sentence-only scope; Pasqualina 1.1 expands to short multi-sentence paragraphs (2–5 sentences) while staying strictly on 1B.
+
+## Log
+
+- **2026-12-26T14:09:00-03:00**: Branched `pasqualina-1-1` from `main` (`a269529`) inside `D:\Workspace\llm-research\pasqualina-1`. Adopted the `llm-research` harness standards (`notebooks/`, `evals/`, `marinarosa/llm-research-trackio`, HF Buckets via `harness/hf_bucket_checkpoint_callback.py`, and pre-push secret scanning via `harness/check_notebook_secrets.py`). Established Lead (`t13` Antigravity) + Worker (`t14` `pi-agent-1`) coordination protocol in `TASK_BOARD.md` and dispatched `T01` (HF data & environment audit).

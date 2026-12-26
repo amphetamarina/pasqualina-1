@@ -34,3 +34,10 @@ logs/
 # training_args.bin contains binary Trainer state, not model weights.
 models/*/adapter/training_args.bin
 data/p1/
+data/p1_audit/
+data/p1_1/
+data/p1_eval/
+outputs/
+.trackio/
+.env
+.env.*
