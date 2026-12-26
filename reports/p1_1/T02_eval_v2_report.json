@@ -1,0 +1,429 @@
+{
+  "task": "T02",
+  "seed": 42,
+  "pinned_inputs": {
+    "marinarosa/p1-data-public": "1c72c4f2342c9f38846900f5c45736851cfbf527",
+    "grammarly/coedit": "e9a255c33ef910bc33a9d2b522653fa87521583e",
+    "HuggingFaceFW/fineweb-edu": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+  },
+  "harper_version": "3.4.0",
+  "fineweb_eval_shard": {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "config": "sample-10BT",
+    "allowed_row_range": [
+      0,
+      80000
+    ],
+    "stats": {
+      "fineweb_rows_scanned": 80000,
+      "pass1_rows_scanned": 264,
+      "pass2_rows_scanned": 80000,
+      "prefilter_sentence_candidates": 2977,
+      "harper_checked_sentences": 2977,
+      "harper_clean_sentences": 2115,
+      "prefilter_paragraph_candidates": 1000,
+      "harper_checked_paragraphs": 1000,
+      "harper_clean_paragraphs": 398,
+      "post_train_filter_sentences": 2088,
+      "post_train_filter_paragraphs": 394,
+      "pass1": {
+        "pass1_rows_scanned": 264,
+        "prefilter_sentence_candidates": 1602,
+        "harper_checked_sentences": 1602,
+        "harper_clean_sentences": 1134,
+        "prefilter_paragraph_candidates": 700,
+        "harper_checked_paragraphs": 700,
+        "harper_clean_paragraphs": 277,
+        "post_train_filter_sentences": 1134,
+        "post_train_filter_paragraphs": 277
+      },
+      "pass2": {
+        "pass2_rows_scanned": 80000,
+        "matched_sentence_candidates": 1375,
+        "matched_paragraph_candidates": 300,
+        "matched_sentence_by_category": {
+          "false_friends_people_places": 80,
+          "false_friends_adjectives": 80,
+          "false_friends_verbs": 80,
+          "tech_domain_calques": 80,
+          "light_verb_collocations": 80,
+          "prepositions": 80,
+          "prepositional_verbs_gerunds": 80,
+          "tense_duration_present_perfect": 41,
+          "tense_stative_age": 80,
+          "articles_determiners": 80,
+          "agreement_quantifiers": 80,
+          "gerund_vs_infinitive": 80,
+          "word_order_adverbs": 80,
+          "deadline_time_calques": 80,
+          "register_email_slack": 80,
+          "pragmatics_chat_directness": 80,
+          "mechanics_capitalization": 80,
+          "comparatives_numbers_dates": 80
+        },
+        "harper_checked_sentences": 1375,
+        "harper_clean_sentences": 981,
+        "harper_checked_paragraphs": 300,
+        "harper_clean_paragraphs": 121,
+        "post_train_filter_sentences": 954,
+        "post_train_filter_paragraphs": 117
+      }
+    },
+    "harper_sentence_pass_rate": 0.7104,
+    "harper_paragraph_pass_rate": 0.398
+  },
+  "slice_counts": {
+    "coedit_val_clean.jsonl": 485,
+    "battery35_compat.jsonl": 35,
+    "hard_neg_sent.jsonl": 70,
+    "hard_neg_para.jsonl": 25,
+    "clean_ame_sent.jsonl": 500,
+    "clean_ame_para.jsonl": 150,
+    "pt_calques_sent.jsonl": 450,
+    "pt_calques_para.jsonl": 90
+  },
+  "slice_summaries": {
+    "coedit_val_clean.jsonl": {
+      "rows": 485,
+      "word_count": {
+        "min": 1,
+        "p50": 40,
+        "p95": 101,
+        "p99": 146,
+        "max": 174
+      },
+      "sentence_count": {
+        "min": 1,
+        "p50": 1,
+        "max": 5
+      },
+      "multi_sentence_rows": 58
+    },
+    "battery35_compat.jsonl": {
+      "rows": 35,
+      "word_count": {
+        "min": 5,
+        "p50": 7,
+        "p95": 9,
+        "p99": 10,
+        "max": 10
+      },
+      "sentence_count": {
+        "min": 1,
+        "p50": 1,
+        "max": 1
+      },
+      "multi_sentence_rows": 0
+    },
+    "hard_neg_sent.jsonl": {
+      "rows": 70,
+      "word_count": {
+        "min": 8,
+        "p50": 10,
+        "p95": 13,
+        "p99": 14,
+        "max": 15
+      },
+      "sentence_count": {
+        "min": 1,
+        "p50": 1,
+        "max": 2
+      },
+      "multi_sentence_rows": 2
+    },
+    "hard_neg_para.jsonl": {
+      "rows": 25,
+      "word_count": {
+        "min": 17,
+        "p50": 22,
+        "p95": 26,
+        "p99": 27,
+        "max": 27
+      },
+      "sentence_count": {
+        "min": 2,
+        "p50": 2,
+        "max": 3
+      },
+      "multi_sentence_rows": 25
+    },
+    "clean_ame_sent.jsonl": {
+      "rows": 500,
+      "word_count": {
+        "min": 8,
+        "p50": 17,
+        "p95": 31,
+        "p99": 36,
+        "max": 39
+      },
+      "sentence_count": {
+        "min": 1,
+        "p50": 1,
+        "max": 1
+      },
+      "multi_sentence_rows": 0
+    },
+    "clean_ame_para.jsonl": {
+      "rows": 150,
+      "word_count": {
+        "min": 25,
+        "p50": 44,
+        "p95": 78,
+        "p99": 99,
+        "max": 101
+      },
+      "sentence_count": {
+        "min": 2,
+        "p50": 3,
+        "max": 4
+      },
+      "multi_sentence_rows": 150
+    },
+    "pt_calques_sent.jsonl": {
+      "rows": 450,
+      "word_count": {
+        "min": 5,
+        "p50": 13,
+        "p95": 31,
+        "p99": 38,
+        "max": 41
+      },
+      "sentence_count": {
+        "min": 1,
+        "p50": 1,
+        "max": 1
+      },
+      "multi_sentence_rows": 0
+    },
+    "pt_calques_para.jsonl": {
+      "rows": 90,
+      "word_count": {
+        "min": 18,
+        "p50": 38,
+        "p95": 80,
+        "p99": 88,
+        "max": 97
+      },
+      "sentence_count": {
+        "min": 2,
+        "p50": 2,
+        "max": 4
+      },
+      "multi_sentence_rows": 90
+    }
+  },
+  "pt_calques_sent_category_counts": {
+    "false_friends_people_places": 25,
+    "false_friends_adjectives": 25,
+    "false_friends_verbs": 25,
+    "tech_domain_calques": 25,
+    "light_verb_collocations": 25,
+    "prepositions": 25,
+    "prepositional_verbs_gerunds": 25,
+    "tense_duration_present_perfect": 25,
+    "tense_stative_age": 25,
+    "articles_determiners": 25,
+    "agreement_quantifiers": 25,
+    "gerund_vs_infinitive": 25,
+    "word_order_adverbs": 25,
+    "deadline_time_calques": 25,
+    "register_email_slack": 25,
+    "pragmatics_chat_directness": 25,
+    "mechanics_capitalization": 25,
+    "comparatives_numbers_dates": 25
+  },
+  "pt_calques_para_categories": {
+    "false_friends_adjectives": 9,
+    "false_friends_people_places": 3,
+    "false_friends_verbs": 4,
+    "tech_domain_calques": 4,
+    "prepositions": 24,
+    "light_verb_collocations": 2,
+    "deadline_time_calques": 2,
+    "prepositional_verbs_gerunds": 2,
+    "tense_duration_present_perfect": 2,
+    "tense_stative_age": 4,
+    "articles_determiners": 11,
+    "agreement_quantifiers": 14,
+    "gerund_vs_infinitive": 2,
+    "word_order_adverbs": 6,
+    "register_email_slack": 2,
+    "pragmatics_chat_directness": 2,
+    "mechanics_capitalization": 2,
+    "comparatives_numbers_dates": 2
+  },
+  "validation": {
+    "coedit_val_clean.jsonl": {
+      "rows": 485,
+      "expected_rows": 485
+    },
+    "battery35_compat.jsonl": {
+      "rows": 35,
+      "expected_rows": 35
+    },
+    "hard_neg_sent.jsonl": {
+      "rows": 70,
+      "expected_rows": 70
+    },
+    "hard_neg_para.jsonl": {
+      "rows": 25,
+      "expected_rows": 25
+    },
+    "clean_ame_sent.jsonl": {
+      "rows": 500,
+      "expected_rows": 500
+    },
+    "clean_ame_para.jsonl": {
+      "rows": 150,
+      "expected_rows": 150
+    },
+    "pt_calques_sent.jsonl": {
+      "rows": 450,
+      "expected_rows": 450
+    },
+    "pt_calques_para.jsonl": {
+      "rows": 90,
+      "expected_rows": 90
+    },
+    "empty_rows_total": 0,
+    "coedit_prefix_rows_total": 0,
+    "pt_calques_sent_category_counts": {
+      "false_friends_people_places": 25,
+      "false_friends_adjectives": 25,
+      "false_friends_verbs": 25,
+      "tech_domain_calques": 25,
+      "light_verb_collocations": 25,
+      "prepositions": 25,
+      "prepositional_verbs_gerunds": 25,
+      "tense_duration_present_perfect": 25,
+      "tense_stative_age": 25,
+      "articles_determiners": 25,
+      "agreement_quantifiers": 25,
+      "gerund_vs_infinitive": 25,
+      "word_order_adverbs": 25,
+      "deadline_time_calques": 25,
+      "register_email_slack": 25,
+      "pragmatics_chat_directness": 25,
+      "mechanics_capitalization": 25,
+      "comparatives_numbers_dates": 25
+    },
+    "pt_calques_sent.jsonl_identity_rows": 0,
+    "pt_calques_para.jsonl_identity_rows": 0,
+    "clean_ame_sent.jsonl_non_identity_rows": 0,
+    "clean_ame_para.jsonl_non_identity_rows": 0,
+    "hard_neg_sent.jsonl_non_identity_rows": 0,
+    "hard_neg_para.jsonl_non_identity_rows": 0,
+    "clean_ame_sent_check": {
+      "slice": "clean_ame_sent.jsonl",
+      "rows": 500,
+      "harper_checked": 500,
+      "harper_clean": 500,
+      "harper_lint_rows": 0,
+      "vr_detect_rows": 0,
+      "bre_rows": 0,
+      "non_ascii_rows": 0,
+      "shape_filter_fail_rows": 0
+    },
+    "clean_ame_para_check": {
+      "slice": "clean_ame_para.jsonl",
+      "rows": 150,
+      "harper_checked": 150,
+      "harper_clean": 150,
+      "harper_lint_rows": 0,
+      "vr_detect_rows": 0,
+      "bre_rows": 0,
+      "non_ascii_rows": 0,
+      "shape_filter_fail_rows": 0
+    }
+  },
+  "leakage": {
+    "coedit_val_clean.jsonl": {
+      "eval_texts_checked": 970,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "battery35_compat.jsonl": {
+      "eval_texts_checked": 79,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "hard_neg_sent.jsonl": {
+      "eval_texts_checked": 140,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "hard_neg_para.jsonl": {
+      "eval_texts_checked": 50,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "clean_ame_sent.jsonl": {
+      "eval_texts_checked": 1000,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "clean_ame_para.jsonl": {
+      "eval_texts_checked": 300,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "pt_calques_sent.jsonl": {
+      "eval_texts_checked": 987,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "pt_calques_para.jsonl": {
+      "eval_texts_checked": 197,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    },
+    "combined": {
+      "eval_texts_checked": 3723,
+      "exact_overlap_count": 0,
+      "near_dup_count": 0,
+      "exact_samples": [],
+      "near_dup_samples": []
+    }
+  },
+  "internal_cross_slice_overlap": {
+    "battery35_compat.jsonl vs hard_neg_sent.jsonl": {
+      "count": 1,
+      "samples": [
+        "the results actually point to a much simpler explanation."
+      ]
+    },
+    "battery35_compat.jsonl vs pt_calques_sent.jsonl": {
+      "count": 5,
+      "samples": [
+        "can you give a look in the pull request?",
+        "can you take a look at the pull request?",
+        "i have 25 years old.",
+        "we usually deploy in the weekend.",
+        "we usually deploy on the weekend."
+      ]
+    }
+  },
+  "intentional_overlaps": {
+    "battery35_compat.jsonl vs hard_neg_sent.jsonl": 1,
+    "battery35_compat.jsonl vs pt_calques_sent.jsonl": 3,
+    "note": "Battery 35 is a frozen Phase 5 longitudinal tracker; its 7 keep items overlap with expanded hard_neg_sent (1 exact) and its 3 calque items overlap with odd SEED_TRIPLETS (3 exact)."
+  },
+  "harper_eval_v2_sha": "df7bba41a053ca3ed9ed7e8c00f1cc2d80f9ff08"
+}
