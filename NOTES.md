@@ -56,6 +56,24 @@ To eliminate synthetic-input bias in future iterations while keeping the dataset
 5. **Opt-In Pasqualina User-Donation Flywheel (Highest Signal Long-Term)**
    - Collect real Brazilian Slack/email/essay snippets via an opt-in CC0/CC-BY donation toggle in a Pasqualina web demo or editor extension, paired with automatic PII scrubbing. Even 3k–10k authentic opt-in user sentences capture the exact real-world long tail.
 
+### Under-the-Radar Hidden Gems (`<= 2021`, High Brazilian-L1 Signal)
+6. **Common Crawl / FineWeb (`CC-MAIN-2013` → `CC-MAIN-2021`) filtered to `*.br` domains + `lang=en`**
+   - Harvests real un-copyedited English on `*.com.br`, `*.org.br`, `*.edu.br`, `*.gov.br`, and `*.blog.br` (Brazilian tourism/hotel pages, export businesses, startups, university international offices, indie dev blogs, NGOs). For strict commercial cleanliness, restrict to pages with explicit **CC-BY / CC0** footers or open `.gov.br`/`.edu.br` repositories.
+7. **Pre-2022 MIT / Apache-2.0 Package Registries (`npm`, `PyPI`, `Crates.io`, `RubyGems`, `Packagist`) filtered by uniquely Brazilian domain keywords**
+   - Filter permissive-license packages released `<= 2021` mentioning **`cpf`, `cnpj`, `cep`, `boleto`, `nfe`, `nfse`, `correios`, `ibge`, `fipe`, `sped`, `sintegra`, `pagseguro`, `mercadopago`, `cielo`, `pix` (2020–2021), `bcb`, `sus`, `enem`**, plus pre-2022 MIT/Apache repos from major Brazilian tech orgs (`globocom`, `nubank`, `vtex`, `stone-payments`, `pagarme`, `olist`, `jusbrasil`, `contaazul`, `resultadosdigitais`), and extract their English `README.md`, `CHANGELOG.md`, docstrings, and comments. Near-100% Brazilian authors, 100% permissive license.
+8. **SBC OpenLib (`sol.sbc.org.br`, `<= 2021`, CC-BY 4.0) — Brazilian Computer Society Proceedings**
+   - Pre-2022 English papers from **SBBD, SBRC, SBES, BRACIS, STIL, ENIAC, WSCAD** written by Brazilian undergrad/M.Sc./Ph.D. students with explicit per-paper CC-BY 4.0 metadata via OAI-PMH (far less native copyediting than top international journals).
+9. **Pre-2022 Open-Source Public Mailing Lists (`2005–2021`) filtered by `From: *@*.br` or `Date: ... -0300`**
+   - Apache Software Foundation, PostgreSQL, Debian, W3C, and Linux public mailing lists contain authentic conversational workplace emails from Brazilian devs (exact email/Slack register). Verify each foundation's list license before commercial training.
+10. **Pre-2022 Human-Written Subtitles (`.srt`/`.vtt`) on Creative Commons (`CC-BY`) Brazilian Tech/Conference Talks**
+    - Uploader-written English captions (not auto-captions) from pre-2022 `CC-BY` talks at **BrazilJS, TDC, Python Brasil, RubyConf Brasil, TheConf, TEDxSãoPaulo/USP** — authentic spoken/conversational register.
+11. **Brazilian Economic & Policy English Archives (`<= 2021`, Open Gov / Public Domain / CC-BY)**
+    - **IPEA** English Discussion Papers, **Banco Central do Brasil (BCB)** English Working Papers, and **Government of Brazil** official English submissions to **WTO / UNFCCC / WIPO / OAS** (`<= 2021`).
+12. **Internet Archive (`archive.org`) filtered by `language:eng` + `date:[2000 TO 2021]` + `Brazil` + `CC-BY / Public Domain`**
+    - Pre-2022 open textbooks, NGO field reports, indie zines, and travel/cultural booklets authored in Brazil under explicit CC-BY or public domain.
+13. **Brazilian Indie Game Dev Open Docs (`MIT` / `CC-BY`, `<= 2021`)**
+    - Pre-2022 MIT/CC-BY game-jam READMEs, open RPG/tabletop manuals, and devlogs from Brazilian indie creators — authentic casual narrative/storytelling register.
+
 ### License Traps to Explicitly AVOID for Commercial Apache-2.0 Training
 - **EFCAMDAT** (large pre-2022 Brazilian learner essay subcorpus), **Br-ICLE**, **BrACE**, **Lang-8**: strictly **non-commercial / academic research only**.
 - **Stack Overflow** (pre-2022 Brazilian user locations) and **Wikipedia**: **CC-BY-SA** (ShareAlike conflicts with Apache-2.0).
