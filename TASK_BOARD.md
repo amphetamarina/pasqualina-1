@@ -57,34 +57,43 @@
 - **Status**: `DONE` (2026-12-26T16:01-03:00)
 - **Deliverables verified**: `evals/v2/` (8 frozen JSONL slices, 1,805 rows, 25/25 across all 18 PT-BR categories, 0 leaks, 0 Harper/Vale/BrE/non-ASCII on clean slices), `reports/p1_1/T02_eval_v2_report.{md,json}`, pinned private HF dataset `marinarosa/pasqualina-1-1-eval-v2@df7bba41a053ca3ed9ed7e8c00f1cc2d80f9ff08`, private bucket `marinarosa/pasqualina-1-1-checkpoints`, Trackio run `pasqualina-1-1/t02-build-eval-v2`, `p11-eval-v2` stopped.
 
-### `T03` — Run 4-Way Baseline Evaluation (`notebooks/01_baselines_eval_v2.ipynb`) on Colab H100/A100
+### `T03` — Run 4-Way Baseline Evaluation (`notebooks/01_baselines_eval_v2.ipynb`) on Colab GPU
+- **Owner**: `pi-agent-1` (`t14`)
+- **Status**: `DONE` (2026-12-26T17:13-03:00)
+- **Deliverables verified**: `notebooks/01_baselines_eval_v2.ipynb` (8/8 code outputs + 2 PNG graphs, `0` secrets), `reports/p1_1/baselines_eval_v2.json`, `reports/p1_1/T03_baselines_summary.md`, Trackio `pasqualina-1-1/exp00-baselines-eval-v2`, `p11-baselines` stopped (`0` active sessions).
+- **Baseline floor (`pasqualina-1-v1.0`, guarded)**: CoEdit `50.74`, PT Sent `74.02` (macro `71.46`, min `24.69` `deadline_time_calques`), PT Para `80.65` (preservation `91.94%`), Clean Sent FPR `7.40%`, Hard-Neg Sent FPR `11.43%`, Clean Para FPR `20.67%`, Hard-Neg Para FPR `12.00%`, Battery35 `25/27` (`7/7` keep).
+
+### `T04` — Build & Verify Clean, Paragraph-Capable Commercial Corpus v2 (`notebooks/02_build_corpus_v2.ipynb`) on Colab
 - **Owner**: `pi-agent-1` (`t14`)
 - **Status**: `IN_PROGRESS`
-- **Compute Authorized**: Best available Colab GPU (`--gpu H100`, falling back to `--gpu A100`, then `--gpu L4`). NEVER use short timeouts (use `timeout=3600` + `--timeout 0` on `colab exec`). Always `colab stop -s p11-baselines` when finished or failed.
+- **Compute Authorized**: Standard 40GB **`A100`** (High-RAM OFF — do NOT pass `--high-mem`!) preferred; fallback order: `--gpu A100` -> `--gpu H100` -> `--gpu G4` -> `--gpu L4`. Use `COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15` so allocation attempts don't hang for 3.5 min each.
+  - **Fallback if ALL 4 GPUs still return HTTP 503**: Provision a Colab CPU VM (`colab new -s p11-corpus-cpu --high-mem`), run Cells 1–5 of `notebooks/02_build_corpus_v2.ipynb` (or a small driver calling the exact cell code) to build and sync Streams 1–5 + `epo_learner_triplets.jsonl` to `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache`, stop the CPU VM, and report `T04 BLOCKED (Streams 1-5 cached; GPUs still 503)` to `t13` so zero time is wasted!
+  - NEVER use a short bash timeout (always `timeout=3600` + `--timeout 0` on `colab exec`). Always `colab stop -s <name>` when finished or failed.
 - **Allowed Writes**:
-  - `pasqualina-1/notebooks/01_baselines_eval_v2.ipynb` (overwrite with executed output notebook containing all cell outputs and Matplotlib graphs, ONLY AFTER passing `python ../harness/check_notebook_secrets.py`!)
-  - `pasqualina-1/reports/p1_1/baselines_eval_v2.json`
-  - `pasqualina-1/reports/p1_1/T03_baselines_summary.md`
+  - `pasqualina-1/notebooks/02_build_corpus_v2.ipynb` (overwrite with executed output notebook containing all cell outputs and graphs, ONLY AFTER passing `python ../harness/check_notebook_secrets.py`!)
+  - `pasqualina-1/reports/p1_1/corpus_v2_manifest.json`
+  - `pasqualina-1/reports/p1_1/T04_corpus_v2_report.md`
 - **Instructions**:
-  1. Provision best available Colab GPU: try `colab new -s p11-baselines --gpu H100`; if unavailable try `--gpu A100`; if unavailable try `--gpu L4`.
-  2. Upload tiny helper files to `/content/pasqualina-1/` on the VM:
+  1. Try allocating Colab GPU session `p11-corpus-v2` in order (Standard shape, NO `--high-mem`): `--gpu A100`, then `--gpu H100`, then `--gpu G4`, then `--gpu L4` (with `COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`). Check `colab sessions` after any 503 to make sure no orphan leaked!
+  2. Upload required helper files + train-only local `learner_curated.jsonl` (NEVER print raw learner rows!) to `/content/pasqualina-1/` on the VM:
      - `evals/metrics_v2.py` -> `/content/pasqualina-1/evals/metrics_v2.py`
      - `src/pasqualina/__init__.py` -> `/content/pasqualina-1/src/pasqualina/__init__.py`
-     - `src/pasqualina/guards.py` -> `/content/pasqualina-1/src/pasqualina/guards.py`
-  3. Execute `notebooks/01_baselines_eval_v2.ipynb` via `colab exec -s p11-baselines --timeout 0 --env HF_TOKEN=<token> -f notebooks/01_baselines_eval_v2.ipynb` (bash `timeout=3600`, NEVER short timeout!).
-     - Note: `colab exec -f` writes the executed notebook to `notebooks/01_baselines_eval_v2_output.ipynb`.
-     - If any cell errors (e.g. `transformers` version or `pasqualina-b2-230m` loading quirk), fix cleanly, re-run on the same VM, and note the fix.
-  4. Download `/tmp/baselines_eval_v2.json` from `p11-baselines` to `pasqualina-1/reports/p1_1/baselines_eval_v2.json`.
-  5. Stop the Colab GPU immediately: `colab stop -s p11-baselines` and confirm `colab sessions` shows 0 active sessions.
-  6. Run `python ../harness/check_notebook_secrets.py notebooks/01_baselines_eval_v2_output.ipynb` — verify `OK: 0 secrets detected`, then move `01_baselines_eval_v2_output.ipynb` into `notebooks/01_baselines_eval_v2.ipynb` as the canonical executed notebook record!
-  7. Write a concise Markdown summary table comparing all 4 baselines (`do-nothing`, `minicpm5-1b-base`, `pasqualina-b2-230m`, `pasqualina-1-v1.0`) across all 8 slices + bottom-5 PT-BR categories + key paragraph failure modes to `reports/p1_1/T03_baselines_summary.md`.
-  8. Report back via `hc send t13` (`T03 DONE: ...` with headline v1.0 numbers across CoEdit, PT Sent, PT Para, Clean/Hard-Neg FPR, and confirming Trackio + `colab stop` + `0` secrets).
+     - `src/pasqualina/calque_taxonomy.py` -> `/content/pasqualina-1/src/pasqualina/calque_taxonomy.py`
+     - `scripts/p1_valerules.py` -> `/content/pasqualina-1/scripts/p1_valerules.py`
+     - `scripts/vale_rules.json` -> `/content/pasqualina-1/scripts/vale_rules.json`
+     - `data/learner_curated.jsonl` -> `/content/pasqualina-1/data/learner_curated.jsonl`
+  3. Execute `notebooks/02_build_corpus_v2.ipynb` via `colab exec -s p11-corpus-v2 --timeout 0 --env HF_TOKEN=<token> -f notebooks/02_build_corpus_v2.ipynb` (bash `timeout=3600`, NEVER short timeout!).
+     - Note: Streams 1–5, 6a, 6b, and 6c auto-cache & auto-resume via `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache`. If any cell hits an error (e.g., `gptqmodel` needed on L4), fix cleanly and resume — cached streams will NOT be recomputed!
+  4. Download `/tmp/corpus_v2/manifest.json` to `pasqualina-1/reports/p1_1/corpus_v2_manifest.json`.
+  5. Stop the Colab VM immediately: `colab stop -s p11-corpus-v2` and verify `colab sessions` shows 0 active sessions.
+  6. Run `python ../harness/check_notebook_secrets.py notebooks/02_build_corpus_v2_output.ipynb` — verify `OK: 0 secrets detected` AND verify zero raw `learner_curated` sentences appear in outputs, then move `02_build_corpus_v2_output.ipynb` to `notebooks/02_build_corpus_v2.ipynb`.
+  7. Write a concise summary report `reports/p1_1/T04_corpus_v2_report.md` with exact pinned `marinarosa/pasqualina-1-1-corpus-v2@<SHA>`, stream counts, clean %, paragraph %, per-category counts across all 18 PT-BR categories, token-length percentiles, EPO triplet count, and leakage check (`0` exact, `0` near-dup, `0` CoEdit prefixes).
+  8. Report back via `hc send t13` (`T04 DONE: ...` with pinned SHA and headline counts).
 
 ---
 
 ## Upcoming Pipeline (Lead-Managed)
 
-- **`T04`**: Notebook `02_build_corpus_v2.ipynb` — build Clean Commercial Corpus v2 on Colab `H100`/`A100` (all 21+ CoEdit prefixes stripped, purified identity pool, balanced 18-category PT-BR calques + `MiniCPM5-15B-A2.5B-SFT` synthetic calques & paired hard negatives + 2–5 sentence paragraphs with 0/1/2+ localized edits, HF Bucket stage caching, exact + near-duplicate leakage checks vs Eval Suite v2) and publish versioned HF dataset `marinarosa/pasqualina-1-1-corpus-v2`.
 - **`T05`**: SFT Ablations on `MiniCPM5-1B-Base` (`03a_sft_data_ablation.ipynb`, `03b_sft_fullft_schedule.ipynb`) with 5-step smoke test, HF Bucket checkpoints, and `trackio` alerts.
 - **`T06`**: Post-training A/B (`04a_epo_fixed.ipynb` vs `04b_grpo_v22.ipynb`) from winning SFT checkpoint — fixed EPO (proper batch averaging, completion masking, no-op dirty negatives, clean hard negatives) vs upgraded GRPO (multi-ref ERRANT F0.5 + restraint).
 - **`T07`**: Decoding/guard calibration (paragraph-aware guards in `examples/p1_guards.py`), GGUF export (`F16` / `Q8_0` / `Q4_K_M`), full Eval Suite v2 quantization parity check, secret scan (`check_notebook_secrets.py`), and `Pasqualina 1.1` release.
