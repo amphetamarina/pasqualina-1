@@ -60,11 +60,47 @@ def score_errant_multiref(
 
     For each item, selects the reference in `golds_list[i]` that maximizes item-level
     F0.5 (tie-breaking on higher TP, then lower FP) so valid minimal alternatives are
-    credited fairly.
+    credited fairly. Uses per-annotator memoization for parses and edit sets, plus a
+    runaway-length guard so unstopped base-model hallucinations (>3x source length)
+    cannot stall pure-Python ERRANT alignment for tens of minutes.
     """
+    parse_cache: dict[str, Any] = getattr(annotator, "_p1_parse_cache", None)
+    if parse_cache is None:
+        parse_cache = {}
+        setattr(annotator, "_p1_parse_cache", parse_cache)
+    edits_cache: dict[tuple[str, str], frozenset[tuple[int, int, str]]] = getattr(
+        annotator, "_p1_edits_cache", None
+    )
+    if edits_cache is None:
+        edits_cache = {}
+        setattr(annotator, "_p1_edits_cache", edits_cache)
+
+    def _parse(text: str) -> Any:
+        doc = parse_cache.get(text)
+        if doc is None:
+            doc = annotator.parse(text)
+            parse_cache[text] = doc
+        return doc
+
+    def _edits(src_txt: str, tgt_txt: str) -> frozenset[tuple[int, int, str]]:
+        if src_txt == tgt_txt:
+            return frozenset()
+        key = (src_txt, tgt_txt)
+        cached = edits_cache.get(key)
+        if cached is not None:
+            return cached
+        res = frozenset(
+            (e.o_start, e.o_end, e.c_str)
+            for e in annotator.annotate(_parse(src_txt), _parse(tgt_txt))
+            if e.type != "noop"
+        )
+        edits_cache[key] = res
+        return res
+
     total_tp = total_fp = total_fn = 0
     exact = 0
     edited = 0
+    runaway_skipped = 0
 
     for s_raw, gs_raw, h_raw in zip(srcs, golds_list, hyps):
         s = norm(s_raw)
@@ -78,23 +114,33 @@ def score_errant_multiref(
         if h != s:
             edited += 1
 
-        os_ = annotator.parse(s)
-        oh_ = annotator.parse(h)
-        h_edits = {
-            (e.o_start, e.o_end, e.c_str)
-            for e in annotator.annotate(os_, oh_)
-            if e.type != "noop"
-        }
+        s_words = len(s.split())
+        h_words = len(h.split())
+        # Guard against unstopped base-model ramblings (>3x source words + 50)
+        # that make ERRANT's quadratic alignment hang for seconds per row.
+        if h != s and h_words > max(140, 3 * s_words + 50):
+            runaway_skipped += 1
+            fp_est = max(1, h_words - s_words)
+            best_key = (-1.0, -1, -10**9)
+            best_counts = (0, fp_est, 0)
+            for g in gs:
+                g_edits = _edits(s, g)
+                tp, fp, fn = 0, fp_est, len(g_edits)
+                key = (_f05(tp, fp, fn), tp, -fp)
+                if key > best_key:
+                    best_key = key
+                    best_counts = (tp, fp, fn)
+            total_tp += best_counts[0]
+            total_fp += best_counts[1]
+            total_fn += best_counts[2]
+            continue
+
+        h_edits = _edits(s, h)
 
         best_key = (-1.0, -1, -10**9)
         best_counts = (0, len(h_edits), 0)
         for g in gs:
-            og_ = annotator.parse(g)
-            g_edits = {
-                (e.o_start, e.o_end, e.c_str)
-                for e in annotator.annotate(os_, og_)
-                if e.type != "noop"
-            }
+            g_edits = _edits(s, g)
             tp = len(g_edits & h_edits)
             fp = len(h_edits - g_edits)
             fn = len(g_edits - h_edits)
@@ -121,6 +167,7 @@ def score_errant_multiref(
         "F0.5": round(100.0 * f05, 2),
         "exact_pct": round(100.0 * exact / n, 2),
         "edit_rate_pct": round(100.0 * edited / n, 2),
+        "errant_runaway_skipped": runaway_skipped,
     }
 
 
