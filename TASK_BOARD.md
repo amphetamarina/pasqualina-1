@@ -68,23 +68,32 @@
 - **Status**: `DONE` (2026-12-26T18:54-03:00)
 - **Deliverables verified**: `notebooks/02_build_corpus_v2.ipynb` (executed with outputs & graphs, `0` secrets, `0` raw learner rows), `reports/p1_1/corpus_v2_manifest.json`, `reports/p1_1/T04_corpus_v2_report.md`, pinned private HF dataset `marinarosa/pasqualina-1-1-corpus-v2@a5e89ba72685f7018c58dbda5c965ffd324a901f` (`67,427` rows, `25.06%` clean, `27.32%` para, `21,283` verified OpenRouter rows for `$2.7828` / `0` errors, `432` EPO learner triplets, `0/0` eval leaks, `0` CoEdit prefixes), `p11-corpus-or` stopped (`0` active sessions). All stage caches permanently stored in `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache/`.
 
-### `T04b` — Balanced Additive Corpus v2.1 Expansion to 100k Verified OpenRouter Rows + 8k EPO Triplets (`notebooks/02b_expand_corpus_v2_1.ipynb`) on Colab CPU
+### `T04b` — Balanced Additive Corpus v2.1 Expansion (`notebooks/02b_expand_corpus_v2_1.ipynb`) on Colab CPU
 - **Owner**: `pi-agent-1` (`t1d`)
-- **Status**: `IN_PROGRESS` (Dispatched 2026-12-26T18:58-03:00 — Approved by Marina)
-- **Design**: 100% additive on top of `streams_1_to_6.jsonl` (zero `v2.0` rows discarded!). Appends `+78,000` verified OpenRouter SFT rows (`7a` 30k real FineWeb-Edu general-GEC sent+para, `7b` 18k expanded 18-category PT-BR sent+para across 72 disjoint sub-patterns, `7c` 15k multi-error 3–5 sentence paragraphs, `7d` 15k clean hard-negative sent+para) + `8,000` curated EPO preference triplets (`6.5k` over-edit + `1.5k` no-op dirty) -> **`~146k` total SFT rows (`~100k` OpenRouter, `>52%` real human gold `y`, ~50/50 sent/para, ~26% clean)** + **`~8,432` EPO triplets**; hard `$15.00` cap on `02b`.
-- **Compute Authorized**: Colab CPU High-RAM (`colab new -s p11-corpus-v21 --high-mem`), NO GPU needed. Always `timeout=3600` + `--timeout 0` on `colab exec` and `colab stop -s p11-corpus-v21` when done or failed.
+- **Status**: `DONE` (2026-12-26T20:37-03:00)
+- **Deliverables verified**: `notebooks/02b_expand_corpus_v2_1.ipynb` (executed with outputs & graphs, `0` secrets, `0` raw learner rows), `reports/p1_1/corpus_v2_1_manifest.json`, `reports/p1_1/T04b_corpus_v2_1_report.md`, pinned private HF dataset `marinarosa/pasqualina-1-1-corpus-v2@c47543d728c7ae1cedb049c246334c2d9a9635ef` (`120,885` total SFT rows — 100% of `67,427` `v2.0` preserved, `74,741` verified OpenRouter rows, `68,736` / `56.86%` real human gold `y`, `27,704` / `22.92%` clean, `44,687` / `36.97%` paragraphs, ALL 18 PT-BR categories `>= 1,288` rows, `2,624` EPO triplets, `0/0` eval leaks, `0` CoEdit prefixes, token `p50/p95/p99/max = 104/219/272/394`, total cumulative OpenRouter spend `$19.05 / $20.00` with `0` errors), `p11-corpus-v21b` stopped (`0` active sessions).
+
+### `T05a` — Preflight 5-Step Smoke Test + SFT Data-Only Ablation (`notebooks/03a_sft_data_ablation.ipynb`) on Colab GPU
+- **Owner**: `pi-agent-1` (`t1d`)
+- **Status**: `IN_PROGRESS` (Dispatched 2026-12-26T20:40-03:00)
+- **Goal**: Clean 1-variable ablation (`v1.0` LoRA r=32 on 31.6k vs `03a` LoRA r=32 1-epoch on `120,885`-row Corpus v2.1 @ `c47543d728c7ae1cedb049c246334c2d9a9635ef`), proving the exact Eval Suite v2 lift from Corpus v2.1 alone before launching Full-FT + Staruch Stage 2 (`03b`).
+- **Compute Authorized**: Standard 40GB **`A100`** (NO `--high-mem`!) preferred; fallback order: `--gpu A100` -> `--gpu H100` -> `--gpu G4` -> `--gpu L4` -> `--gpu T4` (use `COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`, verify `colab sessions` clean after any 503). NEVER use a short bash timeout (`timeout=3600` + `--timeout 0` on `colab exec`), and ALWAYS `colab stop -s p11-sft-03a` when finished or failed.
 - **Allowed Writes**:
-  - `pasqualina-1/notebooks/02b_expand_corpus_v2_1.ipynb` (overwrite with executed output notebook ONLY AFTER `check_notebook_secrets.py` reports `0` secrets!)
-  - `pasqualina-1/reports/p1_1/corpus_v2_1_manifest.json`
-  - `pasqualina-1/reports/p1_1/T04b_corpus_v2_1_report.md`
-- **Instructions** (execute only after `t1c` dispatches `T04b`):
-  1. Provision Colab CPU High-RAM: `colab new -s p11-corpus-v21 --high-mem`.
-  2. Upload the 5 helper files (`evals/metrics_v2.py`, `src/pasqualina/__init__.py`, `src/pasqualina/calque_taxonomy.py`, `scripts/p1_valerules.py`, `scripts/vale_rules.json`) to `/content/pasqualina-1/` on `p11-corpus-v21`.
-  3. Load `HF_TOKEN` via `hf auth token` and `OPENROUTER_API_KEY` quietly from `D:/Workspace/.env` (NEVER echo, print, or save tokens!).
-  4. Execute `notebooks/02b_expand_corpus_v2_1.ipynb` via `colab exec -s p11-corpus-v21 --timeout 0 --env HF_TOKEN="$HF_TOKEN_VAL" --env OPENROUTER_API_KEY="$OR_KEY_VAL" -f notebooks/02b_expand_corpus_v2_1.ipynb` (bash `timeout=3600`; if `colab exec` ever approaches 1h or disconnects, simply re-run — every sub-stream `or_7a_sent`, `or_7a_para`, `or_7b_sent`, `or_7b_para`, `or_7c_multi_para`, `or_7d_clean`, `or_8_epo` auto-caches and auto-resumes from `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache/`!).
-  5. Download `/tmp/corpus_v2_1/manifest.json` to `reports/p1_1/corpus_v2_1_manifest.json`, immediately `colab stop -s p11-corpus-v21` (verify `colab sessions` empty).
-  6. Run `python ../harness/check_notebook_secrets.py notebooks/02b_expand_corpus_v2_1_output.ipynb` (confirm `0` secrets & 0 raw learner rows) and move it to `notebooks/02b_expand_corpus_v2_1.ipynb`.
-  7. Write concise `reports/p1_1/T04b_corpus_v2_1_report.md` with pinned `marinarosa/pasqualina-1-1-corpus-v2@<SHA>`, headline counts, 18-category counts, EPO triplet counts, leakage check (`0/0`), and total USD spend, then report `T04b DONE: ...` to `t1c`.
+  - `pasqualina-1/notebooks/03a_sft_data_ablation.ipynb` (overwrite with FULL-run executed output notebook ONLY AFTER passing `python ../harness/check_notebook_secrets.py`!)
+  - `pasqualina-1/reports/p1_1/exp02a_sft_lora_eval_v2.json`
+  - `pasqualina-1/reports/p1_1/T05a_sft_lora_report.md`
+- **Instructions**:
+  1. Provision GPU session `p11-sft-03a` (NO `--high-mem`!) trying in order: `--gpu A100`, `--gpu H100`, `--gpu G4`, `--gpu L4`, `--gpu T4` (`COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`).
+  2. Upload required helper files to `/content/` on `p11-sft-03a`:
+     - `../harness/hf_bucket_checkpoint_callback.py` -> `/content/harness/hf_bucket_checkpoint_callback.py`
+     - `evals/metrics_v2.py` -> `/content/pasqualina-1/evals/metrics_v2.py`
+     - `src/pasqualina/__init__.py` -> `/content/pasqualina-1/src/pasqualina/__init__.py`
+     - `src/pasqualina/guards.py` -> `/content/pasqualina-1/src/pasqualina/guards.py`
+  3. **Mandatory 5-step preflight smoke test first**: Execute `notebooks/03a_sft_data_ablation.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=1 --timeout 0` (bash `timeout=1800`). Verify: loss moves cleanly, gradient norm finite, HF Bucket smoke checkpoint uploaded, Eval Suite v2 runs cleanly, Trackio logs cleanly, and remove temporary `03a_sft_data_ablation_output.ipynb` from the smoke run. If ANY error occurs, stop `p11-sft-03a` and report `T05a BLOCKED` with the exact traceback.
+  4. **Full 1-epoch LoRA run (on the SAME GPU session!)**: Execute `notebooks/03a_sft_data_ablation.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=0 --timeout 0` (bash `timeout=3600`; note `stage1` auto-resumes from `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/exp02a-sft-data-ablation/stage1` if `3600s` is ever reached on a slower GPU!).
+  5. Download `/tmp/p1_1-exp02a-sft-data-ablation_eval_v2.json` to `reports/p1_1/exp02a_sft_lora_eval_v2.json`.
+  6. Stop the GPU session IMMEDIATELY: `colab stop -s p11-sft-03a` and confirm `colab sessions` empty!
+  7. Run `python ../harness/check_notebook_secrets.py notebooks/03a_sft_data_ablation_output.ipynb` (confirm `OK: 0 secrets detected`), move it to `notebooks/03a_sft_data_ablation.ipynb`, write concise `reports/p1_1/T05a_sft_lora_report.md` (pinned `marinarosa/pasqualina-1-1-sft-lora@<SHA>`, GPU used, elapsed time, full Eval Suite v2 table vs `pasqualina-1-v1.0` baseline, bottom-3 PT-BR categories, hard-neg failures), and report `T05a DONE: ...` to `t1c`.
 
 ---
 
