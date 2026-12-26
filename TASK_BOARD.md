@@ -21,15 +21,15 @@
 
 ## Agent Roles & Anti-Stall Workflow
 
-- **Lead (`t13`, Antigravity)**: Authorized by Marina to direct the entire Pasqualina 1.1 effort. Owns the research plan, experiment design, task assignments, code/result review, Git commits, and user updates.
-- **Worker (`t14`, `pi-agent-1`)**: Execution, data engineering, HF Hub, and Colab compute specialist. Takes assignments from `t13` via `hc send` and this board.
+- **Lead (`t1c`, Antigravity)**: Authorized by Marina to direct the entire Pasqualina 1.1 effort. Owns the research plan, experiment design, task assignments, code/result review, Git commits, and user updates.
+- **Worker (`t1d`, `pi-agent-1`)**: Execution, data engineering, HF Hub, and Colab compute specialist. Takes assignments from `t1c` via `hc send` and this board.
 
-### Rules for `pi-agent-1` (`t14`)
-1. **Single Chain of Command**: Follow assignments from `t13`. Do not wait for Marina to prompt you, and do not ask Marina questions directly — route all questions, blockers, and results to `t13`.
-2. **Mandatory Report-Back**: The moment you finish an assigned task or hit any blocker/error, send a concise report to `t13` using:
-   `hc send t13 "<TASK_ID> DONE: <1-3 line summary with key numbers + output file paths>"`
+### Rules for `pi-agent-1` (`t1d`)
+1. **Single Chain of Command**: Follow assignments from `t1c`. Do not wait for Marina to prompt you, and do not ask Marina questions directly — route all questions, blockers, and results to `t1c`.
+2. **Mandatory Report-Back**: The moment you finish an assigned task or hit any blocker/error, send a concise report to `t1c` using:
+   `hc send t1c "<TASK_ID> DONE: <1-3 line summary with key numbers + output file paths>"`
    or
-   `hc send t13 "<TASK_ID> BLOCKED: <exact error/blocker + what you tried>"`
+   `hc send t1c "<TASK_ID> BLOCKED: <exact error/blocker + what you tried>"`
    Write long tables/details to the task's assigned file under `reports/p1_1/` rather than pasting walls of text into `hc send`.
 3. **Strict File & Branch Ownership**:
    - Always work on branch `pasqualina-1-1` in `D:\Workspace\llm-research\pasqualina-1`. Never switch branches, reset git, or commit/push unless `t13` explicitly asks you to.
@@ -64,8 +64,12 @@
 - **Baseline floor (`pasqualina-1-v1.0`, guarded)**: CoEdit `50.74`, PT Sent `74.02` (macro `71.46`, min `24.69` `deadline_time_calques`), PT Para `80.65` (preservation `91.94%`), Clean Sent FPR `7.40%`, Hard-Neg Sent FPR `11.43%`, Clean Para FPR `20.67%`, Hard-Neg Para FPR `12.00%`, Battery35 `25/27` (`7/7` keep).
 
 ### `T04` — Build & Verify Clean, Paragraph-Capable Commercial Corpus v2 (`notebooks/02_build_corpus_v2.ipynb`) on Colab
-- **Owner**: `pi-agent-1` (`t14`)
+- **Owner**: `pi-agent-1` (`t1d`)
 - **Status**: `IN_PROGRESS`
+- **RESUME NOTE (2026-12-26T17:58 — T4 GGUF Teacher Mode Approved by Marina)**:
+  - Streams 1–5 (`17.0 MB`) and `epo_learner_triplets.jsonl` (`169 KB`) are ALREADY verified in `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache/`.
+  - `notebooks/02_build_corpus_v2.ipynb` has been upgraded so that when `VRAM < 34 GB` (Colab `T4` 16 GB), Stream 6 automatically downloads official prebuilt `llama.cpp b12847` Ubuntu CUDA 12.8 binaries + pinned `openbmb/MiniCPM5-15B-A2.5B-GGUF@b88a7997e986940c7c55bb6f584ff73d2322ae66` (`MiniCPM5-15B-A2.5B-Q4_K_M.gguf`, 9.12 GB, Apache-2.0) and serves 12 parallel slots with JSON grammar constraint + `enable_thinking=False`, auto-resuming Streams 1–5 from the HF Bucket in seconds and syncing `6a`, `6b`, `6c` to the bucket as each completes!
+  - **Go straight to `--gpu T4`** (`colab new -s p11-corpus-v2 --gpu T4`, do NOT waste time retrying 503 GPUs right now). Upload the 6 helper/data files listed below to `/content/pasqualina-1/`, execute `notebooks/02_build_corpus_v2.ipynb` with `--timeout 0` and bash `timeout=3600`, download `/tmp/corpus_v2/manifest.json` to `reports/p1_1/corpus_v2_manifest.json`, immediately `colab stop -s p11-corpus-v2`, verify `0` secrets on `02_build_corpus_v2_output.ipynb` (and zero raw learner rows in cell outputs) and move it to `notebooks/02_build_corpus_v2.ipynb`, write `reports/p1_1/T04_corpus_v2_report.md`, and report `T04 DONE` with the pinned `marinarosa/pasqualina-1-1-corpus-v2@<SHA>` to `t1c`.
 - **Compute Authorized**: Standard 40GB **`A100`** (High-RAM OFF — do NOT pass `--high-mem`!) preferred; fallback order: `--gpu A100` -> `--gpu H100` -> `--gpu G4` -> `--gpu L4`. Use `COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15` so allocation attempts don't hang for 3.5 min each.
   - **Fallback if ALL 4 GPUs still return HTTP 503**: Provision a Colab CPU VM (`colab new -s p11-corpus-cpu --high-mem`), run Cells 1–5 of `notebooks/02_build_corpus_v2.ipynb` (or a small driver calling the exact cell code) to build and sync Streams 1–5 + `epo_learner_triplets.jsonl` to `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache`, stop the CPU VM, and report `T04 BLOCKED (Streams 1-5 cached; GPUs still 503)` to `t13` so zero time is wasted!
   - NEVER use a short bash timeout (always `timeout=3600` + `--timeout 0` on `colab exec`). Always `colab stop -s <name>` when finished or failed.
