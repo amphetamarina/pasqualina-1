@@ -1,0 +1,1371 @@
+{
+  "files": {
+    "public/full_train32k.jsonl": {
+      "path": "data\\p1_audit\\public\\full_train32k.jsonl",
+      "rows": 31604,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('source', 'task', 'x', 'y_chosen')": 31604
+      },
+      "value_counts": {
+        "source": {
+          "multilingual-gec": 14270,
+          "multilingual-gec-clean": 8000,
+          "coedit": 4219,
+          "pt_backward_rule_fw": 3021,
+          "learner_curated": 785,
+          "gec-targeted-esl": 589,
+          "pt_template": 480,
+          "pt_backward_rule": 157,
+          "teacher": 65,
+          "pt_template_extra": 18
+        },
+        "task": {
+          "gec_synth": 14270,
+          "identity": 8000,
+          "gec": 4219,
+          "pt_calque": 3741,
+          "learner": 785,
+          "Collocation": 64,
+          "Pronoun": 59,
+          "Conditional": 58,
+          "Tense": 53,
+          "Gerund/Infinitive": 51,
+          "Article": 38,
+          "Passive Voice": 35,
+          "Noun Number": 33,
+          "Overcorrection Prevention": 32,
+          "Double Negative": 32,
+          "Word Form": 29,
+          "Vocabulary": 29,
+          "Preposition": 28,
+          "Comparative": 26,
+          "Subject": 22
+        }
+      },
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 8053,
+      "identity_normalized": 8390,
+      "identity_share": 0.25481,
+      "word_count": {
+        "min": 1,
+        "p50": 12,
+        "p95": 32,
+        "p99": 40,
+        "max": 68
+      },
+      "multi_sentence_rows": 697,
+      "multi_sentence_share": 0.022054,
+      "coedit_prefix_rows": 2763,
+      "coedit_prefix_share": 0.087426,
+      "coedit_prefix_breakdown": {
+        "Fix grammar errors": 198,
+        "Fix grammaticality": 190,
+        "Fix grammatical errors": 189,
+        "Fix all grammatical errors": 188,
+        "Make the sentence fluent": 184,
+        "Fix grammar": 183,
+        "Fix the grammatical mistakes": 176,
+        "Grammar improvements": 161,
+        "Fix grammar in the sentence": 151,
+        "Make the sentence grammatical": 147,
+        "Remove grammar mistakes": 144,
+        "Improve the grammar of this text": 142,
+        "Fix grammaticality of the sentence": 136,
+        "Fix grammar in this sentence": 135,
+        "Fix disfluencies in the sentence": 132,
+        "Fix grammaticality in this sentence": 128,
+        "Fix grammatical errors in this sentence": 90,
+        "Fix grammatical mistakes in this sentence": 89
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 785,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "public/mine_clean.jsonl": {
+      "path": "data\\p1_audit\\public\\mine_clean.jsonl",
+      "rows": 2000,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('x',)": 2000
+      },
+      "value_counts": {},
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 0,
+      "identity_normalized": 0,
+      "identity_share": 0.0,
+      "word_count": {
+        "min": 1,
+        "p50": 8,
+        "p95": 23,
+        "p99": 32,
+        "max": 44
+      },
+      "multi_sentence_rows": 41,
+      "multi_sentence_share": 0.0205,
+      "coedit_prefix_rows": 0,
+      "coedit_prefix_share": 0.0,
+      "coedit_prefix_breakdown": {},
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "public/mine_dirty.jsonl": {
+      "path": "data\\p1_audit\\public\\mine_dirty.jsonl",
+      "rows": 20000,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('x', 'y_chosen')": 20000
+      },
+      "value_counts": {},
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 55,
+      "identity_normalized": 263,
+      "identity_share": 0.00275,
+      "word_count": {
+        "min": 4,
+        "p50": 12,
+        "p95": 32,
+        "p99": 42,
+        "max": 68
+      },
+      "multi_sentence_rows": 473,
+      "multi_sentence_share": 0.02365,
+      "coedit_prefix_rows": 2916,
+      "coedit_prefix_share": 0.1458,
+      "coedit_prefix_breakdown": {
+        "Fix all grammatical errors": 214,
+        "Fix grammar errors": 211,
+        "Fix grammatical errors": 202,
+        "Fix grammaticality": 200,
+        "Fix grammar": 197,
+        "Make the sentence fluent": 190,
+        "Fix the grammatical mistakes": 179,
+        "Grammar improvements": 168,
+        "Make the sentence grammatical": 154,
+        "Remove grammar mistakes": 150,
+        "Fix grammaticality of the sentence": 147,
+        "Fix grammar in this sentence": 146,
+        "Fix disfluencies in the sentence": 144,
+        "Fix grammaticality in this sentence": 144,
+        "Fix grammar in the sentence": 141,
+        "Improve the grammar of this text": 135,
+        "Fix grammatical mistakes in this sentence": 98,
+        "Fix grammatical errors in this sentence": 96
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "public/mine_pairs.jsonl": {
+      "path": "data\\p1_audit\\public\\mine_pairs.jsonl",
+      "rows": 1574,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('edit_mask', 'edit_mask_rej', 'kind', 'x', 'y_chosen', 'y_rejected')": 1534,
+        "('kind', 'x', 'y_chosen', 'y_rejected')": 40
+      },
+      "value_counts": {
+        "kind": {
+          "dirty_neg": 1401,
+          "clean_fp": 122,
+          "clean_fp_legit": 51
+        }
+      },
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 174,
+      "identity_normalized": 184,
+      "identity_share": 0.110546,
+      "word_count": {
+        "min": 2,
+        "p50": 15,
+        "p95": 36,
+        "p99": 45,
+        "max": 57
+      },
+      "multi_sentence_rows": 44,
+      "multi_sentence_share": 0.027954,
+      "coedit_prefix_rows": 375,
+      "coedit_prefix_share": 0.238247,
+      "coedit_prefix_breakdown": {
+        "Fix grammatical errors": 31,
+        "Fix the grammatical mistakes": 29,
+        "Fix grammaticality": 28,
+        "Fix all grammatical errors": 26,
+        "Make the sentence fluent": 25,
+        "Fix grammar": 25,
+        "Grammar improvements": 22,
+        "Fix grammar errors": 22,
+        "Improve the grammar of this text": 22,
+        "Make the sentence grammatical": 20,
+        "Fix grammar in this sentence": 20,
+        "Remove grammar mistakes": 19,
+        "Fix grammaticality in this sentence": 17,
+        "Fix grammaticality of the sentence": 15,
+        "Fix grammatical errors in this sentence": 15,
+        "Fix grammar in the sentence": 15,
+        "Fix grammatical mistakes in this sentence": 14,
+        "Fix disfluencies in the sentence": 10
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "public/pilot_train8k.jsonl": {
+      "path": "data\\p1_audit\\public\\pilot_train8k.jsonl",
+      "rows": 8000,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('source', 'task', 'x', 'y_chosen')": 8000
+      },
+      "value_counts": {
+        "source": {
+          "multilingual-gec": 5218,
+          "coedit": 1610,
+          "multilingual-gec-clean": 971,
+          "gec-targeted-esl": 201
+        },
+        "task": {
+          "gec_synth": 5218,
+          "gec": 1610,
+          "identity": 971,
+          "Tense": 25,
+          "Pronoun": 20,
+          "Gerund/Infinitive": 19,
+          "Conditional": 18,
+          "Collocation": 15,
+          "Overcorrection Prevention": 13,
+          "Double Negative": 13,
+          "Preposition": 12,
+          "Article": 12,
+          "Vocabulary": 12,
+          "Word Form": 10,
+          "Comparative": 10,
+          "Noun Number": 9,
+          "Subject": 8,
+          "Passive Voice": 5
+        }
+      },
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 992,
+      "identity_normalized": 1052,
+      "identity_share": 0.124,
+      "word_count": {
+        "min": 4,
+        "p50": 12,
+        "p95": 32,
+        "p99": 41,
+        "max": 65
+      },
+      "multi_sentence_rows": 213,
+      "multi_sentence_share": 0.026625,
+      "coedit_prefix_rows": 1051,
+      "coedit_prefix_share": 0.131375,
+      "coedit_prefix_breakdown": {
+        "Fix grammar": 81,
+        "Grammar improvements": 78,
+        "Fix grammatical errors": 72,
+        "Fix grammaticality": 68,
+        "Remove grammar mistakes": 66,
+        "Fix grammar in this sentence": 63,
+        "Fix disfluencies in the sentence": 60,
+        "Fix all grammatical errors": 60,
+        "Fix grammar errors": 59,
+        "Make the sentence grammatical": 59,
+        "Fix the grammatical mistakes": 57,
+        "Improve the grammar of this text": 56,
+        "Make the sentence fluent": 54,
+        "Fix grammar in the sentence": 49,
+        "Fix grammaticality of the sentence": 47,
+        "Fix grammaticality in this sentence": 47,
+        "Fix grammatical mistakes in this sentence": 42,
+        "Fix grammatical errors in this sentence": 33
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "public/sft_pairs.jsonl": {
+      "path": "data\\p1_audit\\public\\sft_pairs.jsonl",
+      "rows": 71434,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('source', 'task', 'x', 'y_chosen')": 71434
+      },
+      "value_counts": {
+        "source": {
+          "multilingual-gec": 46342,
+          "coedit": 14100,
+          "multilingual-gec-clean": 9000,
+          "gec-targeted-esl": 1992
+        },
+        "task": {
+          "gec_synth": 46342,
+          "gec": 14100,
+          "identity": 9000,
+          "Pronoun": 201,
+          "Conditional": 199,
+          "Collocation": 199,
+          "Gerund/Infinitive": 199,
+          "Tense": 198,
+          "Double Negative": 101,
+          "Preposition": 101,
+          "Comparative": 100,
+          "Overcorrection Prevention": 100,
+          "Article": 100,
+          "Noun Number": 100,
+          "Passive Voice": 100,
+          "Subject": 98,
+          "Vocabulary": 98,
+          "Word Form": 98
+        }
+      },
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 9172,
+      "identity_normalized": 9764,
+      "identity_share": 0.128398,
+      "word_count": {
+        "min": 4,
+        "p50": 12,
+        "p95": 32,
+        "p99": 41,
+        "max": 68
+      },
+      "multi_sentence_rows": 1746,
+      "multi_sentence_share": 0.024442,
+      "coedit_prefix_rows": 9189,
+      "coedit_prefix_share": 0.128636,
+      "coedit_prefix_breakdown": {
+        "Fix grammar": 680,
+        "Fix grammaticality": 645,
+        "Fix grammar errors": 639,
+        "Grammar improvements": 594,
+        "Fix all grammatical errors": 593,
+        "Fix grammatical errors": 579,
+        "Fix the grammatical mistakes": 549,
+        "Make the sentence fluent": 549,
+        "Remove grammar mistakes": 525,
+        "Fix grammar in this sentence": 493,
+        "Make the sentence grammatical": 463,
+        "Fix grammar in the sentence": 463,
+        "Fix disfluencies in the sentence": 456,
+        "Improve the grammar of this text": 439,
+        "Fix grammaticality of the sentence": 428,
+        "Fix grammaticality in this sentence": 411,
+        "Fix grammatical errors in this sentence": 352,
+        "Fix grammatical mistakes in this sentence": 331
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "public/val_coedit_gec.jsonl": {
+      "path": "data\\p1_audit\\public\\val_coedit_gec.jsonl",
+      "rows": 485,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('x', 'y_chosen')": 485
+      },
+      "value_counts": {},
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 0,
+      "identity_normalized": 0,
+      "identity_share": 0.0,
+      "word_count": {
+        "min": 3,
+        "p50": 46,
+        "p95": 106,
+        "p99": 151,
+        "max": 179
+      },
+      "multi_sentence_rows": 51,
+      "multi_sentence_share": 0.105155,
+      "coedit_prefix_rows": 485,
+      "coedit_prefix_share": 1.0,
+      "coedit_prefix_breakdown": {
+        "Fix grammatical mistakes in this sentence": 60,
+        "Fix grammatical errors": 54,
+        "Fix grammaticality of the sentence": 49,
+        "Fix grammaticality in this sentence": 45,
+        "Fix grammar in the sentence": 43,
+        "Make the sentence grammatical": 42,
+        "Fix grammaticality": 39,
+        "Fix grammatical errors in this sentence": 36,
+        "Make the sentence fluent": 32,
+        "Fix grammar": 30,
+        "Fix grammar in this sentence": 28,
+        "Fix disfluencies in the sentence": 27
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "private/pilot_train8k.jsonl": {
+      "path": "data\\p1_audit\\private\\pilot_train8k.jsonl",
+      "rows": 8000,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('source', 'task', 'x', 'y_chosen')": 8000
+      },
+      "value_counts": {
+        "source": {
+          "multilingual-gec": 5218,
+          "coedit": 1610,
+          "multilingual-gec-clean": 971,
+          "gec-targeted-esl": 201
+        },
+        "task": {
+          "gec_synth": 5218,
+          "gec": 1610,
+          "identity": 971,
+          "Tense": 25,
+          "Pronoun": 20,
+          "Gerund/Infinitive": 19,
+          "Conditional": 18,
+          "Collocation": 15,
+          "Overcorrection Prevention": 13,
+          "Double Negative": 13,
+          "Preposition": 12,
+          "Article": 12,
+          "Vocabulary": 12,
+          "Word Form": 10,
+          "Comparative": 10,
+          "Noun Number": 9,
+          "Subject": 8,
+          "Passive Voice": 5
+        }
+      },
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 992,
+      "identity_normalized": 1052,
+      "identity_share": 0.124,
+      "word_count": {
+        "min": 4,
+        "p50": 12,
+        "p95": 32,
+        "p99": 41,
+        "max": 65
+      },
+      "multi_sentence_rows": 213,
+      "multi_sentence_share": 0.026625,
+      "coedit_prefix_rows": 1051,
+      "coedit_prefix_share": 0.131375,
+      "coedit_prefix_breakdown": {
+        "Fix grammar": 81,
+        "Grammar improvements": 78,
+        "Fix grammatical errors": 72,
+        "Fix grammaticality": 68,
+        "Remove grammar mistakes": 66,
+        "Fix grammar in this sentence": 63,
+        "Fix disfluencies in the sentence": 60,
+        "Fix all grammatical errors": 60,
+        "Fix grammar errors": 59,
+        "Make the sentence grammatical": 59,
+        "Fix the grammatical mistakes": 57,
+        "Improve the grammar of this text": 56,
+        "Make the sentence fluent": 54,
+        "Fix grammar in the sentence": 49,
+        "Fix grammaticality of the sentence": 47,
+        "Fix grammaticality in this sentence": 47,
+        "Fix grammatical mistakes in this sentence": 42,
+        "Fix grammatical errors in this sentence": 33
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "private/sft_pairs.jsonl": {
+      "path": "data\\p1_audit\\private\\sft_pairs.jsonl",
+      "rows": 71434,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('source', 'task', 'x', 'y_chosen')": 71434
+      },
+      "value_counts": {
+        "source": {
+          "multilingual-gec": 46342,
+          "coedit": 14100,
+          "multilingual-gec-clean": 9000,
+          "gec-targeted-esl": 1992
+        },
+        "task": {
+          "gec_synth": 46342,
+          "gec": 14100,
+          "identity": 9000,
+          "Pronoun": 201,
+          "Conditional": 199,
+          "Collocation": 199,
+          "Gerund/Infinitive": 199,
+          "Tense": 198,
+          "Double Negative": 101,
+          "Preposition": 101,
+          "Comparative": 100,
+          "Overcorrection Prevention": 100,
+          "Article": 100,
+          "Noun Number": 100,
+          "Passive Voice": 100,
+          "Subject": 98,
+          "Vocabulary": 98,
+          "Word Form": 98
+        }
+      },
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 9172,
+      "identity_normalized": 9764,
+      "identity_share": 0.128398,
+      "word_count": {
+        "min": 4,
+        "p50": 12,
+        "p95": 32,
+        "p99": 41,
+        "max": 68
+      },
+      "multi_sentence_rows": 1746,
+      "multi_sentence_share": 0.024442,
+      "coedit_prefix_rows": 9189,
+      "coedit_prefix_share": 0.128636,
+      "coedit_prefix_breakdown": {
+        "Fix grammar": 680,
+        "Fix grammaticality": 645,
+        "Fix grammar errors": 639,
+        "Grammar improvements": 594,
+        "Fix all grammatical errors": 593,
+        "Fix grammatical errors": 579,
+        "Fix the grammatical mistakes": 549,
+        "Make the sentence fluent": 549,
+        "Remove grammar mistakes": 525,
+        "Fix grammar in this sentence": 493,
+        "Make the sentence grammatical": 463,
+        "Fix grammar in the sentence": 463,
+        "Fix disfluencies in the sentence": 456,
+        "Improve the grammar of this text": 439,
+        "Fix grammaticality of the sentence": 428,
+        "Fix grammaticality in this sentence": 411,
+        "Fix grammatical errors in this sentence": 352,
+        "Fix grammatical mistakes in this sentence": 331
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    },
+    "private/val_coedit_gec.jsonl": {
+      "path": "data\\p1_audit\\private\\val_coedit_gec.jsonl",
+      "rows": 485,
+      "malformed_json_or_non_object": 0,
+      "blank_lines": 0,
+      "column_keys": {
+        "('x', 'y_chosen')": 485
+      },
+      "value_counts": {},
+      "missing_x": 0,
+      "missing_y_chosen": 0,
+      "empty_x": 0,
+      "empty_y_chosen": 0,
+      "identity_exact": 0,
+      "identity_normalized": 0,
+      "identity_share": 0.0,
+      "word_count": {
+        "min": 3,
+        "p50": 46,
+        "p95": 106,
+        "p99": 151,
+        "max": 179
+      },
+      "multi_sentence_rows": 51,
+      "multi_sentence_share": 0.105155,
+      "coedit_prefix_rows": 485,
+      "coedit_prefix_share": 1.0,
+      "coedit_prefix_breakdown": {
+        "Fix grammatical mistakes in this sentence": 60,
+        "Fix grammatical errors": 54,
+        "Fix grammaticality of the sentence": 49,
+        "Fix grammaticality in this sentence": 45,
+        "Fix grammar in the sentence": 43,
+        "Make the sentence grammatical": 42,
+        "Fix grammaticality": 39,
+        "Fix grammatical errors in this sentence": 36,
+        "Make the sentence fluent": 32,
+        "Fix grammar": 30,
+        "Fix grammar in this sentence": 28,
+        "Fix disfluencies in the sentence": 27
+      },
+      "special_label_presence": {
+        "learner_curated": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_templates": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "pt_calques_fw": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        },
+        "teacher_calques": {
+          "metadata_rows": 0,
+          "text_rows": 0
+        }
+      }
+    }
+  },
+  "overlap": {
+    "file_byte_identity": {
+      "pilot_train8k.jsonl": {
+        "public_sha256": "d30dfc686a6b694b092a283e40acb3ef101fc95c8e079623bdcafe908022c55a",
+        "private_sha256": "d30dfc686a6b694b092a283e40acb3ef101fc95c8e079623bdcafe908022c55a",
+        "byte_identical": true
+      },
+      "sft_pairs.jsonl": {
+        "public_sha256": "1d60d0bee64d13c8dc346740505d0afc11ea6617510aa389fc0307236eb82325",
+        "private_sha256": "1d60d0bee64d13c8dc346740505d0afc11ea6617510aa389fc0307236eb82325",
+        "byte_identical": true
+      },
+      "val_coedit_gec.jsonl": {
+        "public_sha256": "14c8363588122e26decb2cc54239683b641338f0aad473a7776bb95946f8d701",
+        "private_sha256": "14c8363588122e26decb2cc54239683b641338f0aad473a7776bb95946f8d701",
+        "byte_identical": true
+      }
+    },
+    "pairwise_x_lowercased_nfc": {
+      "public/full_train32k.jsonl vs public/mine_clean.jsonl": {
+        "intersection": 218,
+        "share_of_first": 0.006998,
+        "share_of_second": 0.109
+      },
+      "public/full_train32k.jsonl vs public/mine_dirty.jsonl": {
+        "intersection": 15893,
+        "share_of_first": 0.51016,
+        "share_of_second": 0.79465
+      },
+      "public/full_train32k.jsonl vs public/mine_pairs.jsonl": {
+        "intersection": 1120,
+        "share_of_first": 0.035952,
+        "share_of_second": 0.712015
+      },
+      "public/full_train32k.jsonl vs public/pilot_train8k.jsonl": {
+        "intersection": 3000,
+        "share_of_first": 0.096299,
+        "share_of_second": 0.375
+      },
+      "public/full_train32k.jsonl vs public/sft_pairs.jsonl": {
+        "intersection": 27091,
+        "share_of_first": 0.869611,
+        "share_of_second": 0.37925
+      },
+      "public/full_train32k.jsonl vs public/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/full_train32k.jsonl vs private/pilot_train8k.jsonl": {
+        "intersection": 3000,
+        "share_of_first": 0.096299,
+        "share_of_second": 0.375
+      },
+      "public/full_train32k.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 27091,
+        "share_of_first": 0.869611,
+        "share_of_second": 0.37925
+      },
+      "public/full_train32k.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/mine_clean.jsonl vs public/mine_dirty.jsonl": {
+        "intersection": 212,
+        "share_of_first": 0.106,
+        "share_of_second": 0.0106
+      },
+      "public/mine_clean.jsonl vs public/mine_pairs.jsonl": {
+        "intersection": 132,
+        "share_of_first": 0.066,
+        "share_of_second": 0.083916
+      },
+      "public/mine_clean.jsonl vs public/pilot_train8k.jsonl": {
+        "intersection": 167,
+        "share_of_first": 0.0835,
+        "share_of_second": 0.020875
+      },
+      "public/mine_clean.jsonl vs public/sft_pairs.jsonl": {
+        "intersection": 1629,
+        "share_of_first": 0.8145,
+        "share_of_second": 0.022805
+      },
+      "public/mine_clean.jsonl vs public/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/mine_clean.jsonl vs private/pilot_train8k.jsonl": {
+        "intersection": 167,
+        "share_of_first": 0.0835,
+        "share_of_second": 0.020875
+      },
+      "public/mine_clean.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 1629,
+        "share_of_first": 0.8145,
+        "share_of_second": 0.022805
+      },
+      "public/mine_clean.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/mine_dirty.jsonl vs public/mine_pairs.jsonl": {
+        "intersection": 1415,
+        "share_of_first": 0.07075,
+        "share_of_second": 0.899555
+      },
+      "public/mine_dirty.jsonl vs public/pilot_train8k.jsonl": {
+        "intersection": 2227,
+        "share_of_first": 0.11135,
+        "share_of_second": 0.278375
+      },
+      "public/mine_dirty.jsonl vs public/sft_pairs.jsonl": {
+        "intersection": 20000,
+        "share_of_first": 1.0,
+        "share_of_second": 0.279983
+      },
+      "public/mine_dirty.jsonl vs public/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/mine_dirty.jsonl vs private/pilot_train8k.jsonl": {
+        "intersection": 2227,
+        "share_of_first": 0.11135,
+        "share_of_second": 0.278375
+      },
+      "public/mine_dirty.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 20000,
+        "share_of_first": 1.0,
+        "share_of_second": 0.279983
+      },
+      "public/mine_dirty.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/mine_pairs.jsonl vs public/pilot_train8k.jsonl": {
+        "intersection": 164,
+        "share_of_first": 0.104259,
+        "share_of_second": 0.0205
+      },
+      "public/mine_pairs.jsonl vs public/sft_pairs.jsonl": {
+        "intersection": 1495,
+        "share_of_first": 0.950413,
+        "share_of_second": 0.020929
+      },
+      "public/mine_pairs.jsonl vs public/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/mine_pairs.jsonl vs private/pilot_train8k.jsonl": {
+        "intersection": 164,
+        "share_of_first": 0.104259,
+        "share_of_second": 0.0205
+      },
+      "public/mine_pairs.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 1495,
+        "share_of_first": 0.950413,
+        "share_of_second": 0.020929
+      },
+      "public/mine_pairs.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/pilot_train8k.jsonl vs public/sft_pairs.jsonl": {
+        "intersection": 8000,
+        "share_of_first": 1.0,
+        "share_of_second": 0.111993
+      },
+      "public/pilot_train8k.jsonl vs public/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/pilot_train8k.jsonl vs private/pilot_train8k.jsonl": {
+        "intersection": 8000,
+        "share_of_first": 1.0,
+        "share_of_second": 1.0
+      },
+      "public/pilot_train8k.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 8000,
+        "share_of_first": 1.0,
+        "share_of_second": 0.111993
+      },
+      "public/pilot_train8k.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/sft_pairs.jsonl vs public/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/sft_pairs.jsonl vs private/pilot_train8k.jsonl": {
+        "intersection": 8000,
+        "share_of_first": 0.111993,
+        "share_of_second": 1.0
+      },
+      "public/sft_pairs.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 71433,
+        "share_of_first": 1.0,
+        "share_of_second": 1.0
+      },
+      "public/sft_pairs.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/val_coedit_gec.jsonl vs private/pilot_train8k.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/val_coedit_gec.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "public/val_coedit_gec.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 485,
+        "share_of_first": 1.0,
+        "share_of_second": 1.0
+      },
+      "private/pilot_train8k.jsonl vs private/sft_pairs.jsonl": {
+        "intersection": 8000,
+        "share_of_first": 1.0,
+        "share_of_second": 0.111993
+      },
+      "private/pilot_train8k.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      },
+      "private/sft_pairs.jsonl vs private/val_coedit_gec.jsonl": {
+        "intersection": 0,
+        "share_of_first": 0.0,
+        "share_of_second": 0.0
+      }
+    },
+    "train_vs_val_coedit": {
+      "public/full_train32k.jsonl": {
+        "x_vs_val_x": 0,
+        "x_vs_val_y": 0,
+        "y_vs_val_x": 0,
+        "y_vs_val_y": 0
+      },
+      "public/sft_pairs.jsonl": {
+        "x_vs_val_x": 0,
+        "x_vs_val_y": 0,
+        "y_vs_val_x": 0,
+        "y_vs_val_y": 0
+      },
+      "public/mine_clean.jsonl": {
+        "x_vs_val_x": 0,
+        "x_vs_val_y": 0,
+        "y_vs_val_x": null,
+        "y_vs_val_y": null
+      },
+      "public/mine_dirty.jsonl": {
+        "x_vs_val_x": 0,
+        "x_vs_val_y": 0,
+        "y_vs_val_x": 0,
+        "y_vs_val_y": 0
+      },
+      "public/pilot_train8k.jsonl": {
+        "x_vs_val_x": 0,
+        "x_vs_val_y": 0,
+        "y_vs_val_x": 0,
+        "y_vs_val_y": 0
+      },
+      "public/mine_pairs.jsonl": {
+        "x_vs_val_x": 0,
+        "x_vs_val_y": 0,
+        "y_vs_val_x": 0,
+        "y_vs_val_y": 0
+      }
+    }
+  },
+  "cleanliness": {
+    "mine_clean": {
+      "label": "mine_clean.jsonl",
+      "rows": 2000,
+      "empty_rows": 0,
+      "vr_detect_rows": 16,
+      "vr_detect_share": 0.008,
+      "vr_detect_total_hits": 17,
+      "vr_detect_top_categories": {
+        "Syntax.yml": 3,
+        "Complements/Phrases.yml": 3,
+        "Grammar.yml": 2,
+        "Collocations/SayMe.yml": 2,
+        "FalseFriends/College.yml": 2,
+        "Relatives/Phrases.yml": 1,
+        "Numbers.yml": 1,
+        "Capitalization.yml": 1,
+        "Collocations/Phrases.yml": 1,
+        "FalseFriends/Sort.yml": 1
+      },
+      "bre_rows": 65,
+      "bre_share": 0.0325,
+      "non_latin_rows": 4,
+      "non_latin_share": 0.002,
+      "non_latin_types": {
+        "Hangul": 1,
+        "CJK": 2,
+        "Hiragana/Katakana": 1,
+        "Arabic": 1
+      },
+      "unbalanced_quotes_rows": 21,
+      "unbalanced_quotes_share": 0.0105,
+      "missing_terminal_punct_rows": 6,
+      "missing_terminal_punct_share": 0.003
+    },
+    "full_train32k_identity": {
+      "label": "full_train32k.jsonl identity rows",
+      "rows": 8053,
+      "empty_rows": 0,
+      "vr_detect_rows": 120,
+      "vr_detect_share": 0.014901,
+      "vr_detect_total_hits": 120,
+      "vr_detect_top_categories": {
+        "Syntax.yml": 27,
+        "Grammar.yml": 21,
+        "Articles/TheCountry.yml": 13,
+        "Complements/Phrases.yml": 9,
+        "Relatives/Phrases.yml": 6,
+        "Prepositions/Phrases.yml": 6,
+        "Questions/StatementQuestion.yml": 6,
+        "Articles/AnOther.yml": 4,
+        "FalseFriends/Novel.yml": 4,
+        "Collocations/SayMe.yml": 2
+      },
+      "bre_rows": 0,
+      "bre_share": 0.0,
+      "non_latin_rows": 11,
+      "non_latin_share": 0.001366,
+      "non_latin_types": {
+        "CJK": 7,
+        "Hiragana/Katakana": 1,
+        "Greek": 2,
+        "Hangul": 3,
+        "Arabic": 1
+      },
+      "unbalanced_quotes_rows": 80,
+      "unbalanced_quotes_share": 0.009934,
+      "missing_terminal_punct_rows": 24,
+      "missing_terminal_punct_share": 0.00298
+    },
+    "full_train32k_all": {
+      "label": "full_train32k.jsonl all rows",
+      "rows": 31604,
+      "empty_rows": 0,
+      "vr_detect_rows": 1512,
+      "vr_detect_share": 0.047842,
+      "vr_detect_total_hits": 1544,
+      "vr_detect_top_categories": {
+        "Syntax.yml": 305,
+        "Capitalization.yml": 215,
+        "Degree/Phrases.yml": 118,
+        "Complements/Phrases.yml": 83,
+        "Grammar.yml": 66,
+        "Articles/Phrases.yml": 47,
+        "Complements/InsteadOf.yml": 46,
+        "Articles/TheCountry.yml": 37,
+        "Collocations/SayMe.yml": 36,
+        "Relatives/Phrases.yml": 36
+      },
+      "bre_rows": 37,
+      "bre_share": 0.001171,
+      "non_latin_rows": 31,
+      "non_latin_share": 0.000981,
+      "non_latin_types": {
+        "CJK": 19,
+        "Hiragana/Katakana": 4,
+        "Arabic": 4,
+        "Greek": 5,
+        "Hangul": 8
+      },
+      "unbalanced_quotes_rows": 490,
+      "unbalanced_quotes_share": 0.015504,
+      "missing_terminal_punct_rows": 2075,
+      "missing_terminal_punct_share": 0.065656
+    }
+  },
+  "breakdowns": {
+    "full_train32k_by_source": {
+      "multilingual-gec": {
+        "rows": 14270,
+        "identity": 18,
+        "identity_share": 0.0013,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 383,
+        "wc_p50": 10,
+        "wc_p95": 27,
+        "wc_max": 48
+      },
+      "multilingual-gec-clean": {
+        "rows": 8000,
+        "identity": 8000,
+        "identity_share": 1.0,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 224,
+        "wc_p50": 9,
+        "wc_p95": 25,
+        "wc_max": 48
+      },
+      "coedit": {
+        "rows": 4219,
+        "identity": 0,
+        "identity_share": 0.0,
+        "prefix": 2763,
+        "prefix_share": 0.6549,
+        "multi_sentence": 65,
+        "wc_p50": 23,
+        "wc_p95": 40,
+        "wc_max": 68
+      },
+      "pt_backward_rule_fw": {
+        "rows": 3021,
+        "identity": 0,
+        "identity_share": 0.0,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 0,
+        "wc_p50": 22,
+        "wc_p95": 37,
+        "wc_max": 41
+      },
+      "learner_curated": {
+        "rows": 785,
+        "identity": 0,
+        "identity_share": 0.0,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 20,
+        "wc_p50": 15,
+        "wc_p95": 27,
+        "wc_max": 30
+      },
+      "gec-targeted-esl": {
+        "rows": 589,
+        "identity": 35,
+        "identity_share": 0.0594,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 0,
+        "wc_p50": 10,
+        "wc_p95": 14,
+        "wc_max": 16
+      },
+      "pt_template": {
+        "rows": 480,
+        "identity": 0,
+        "identity_share": 0.0,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 0,
+        "wc_p50": 8,
+        "wc_p95": 10,
+        "wc_max": 11
+      },
+      "pt_backward_rule": {
+        "rows": 157,
+        "identity": 0,
+        "identity_share": 0.0,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 4,
+        "wc_p50": 13,
+        "wc_p95": 31,
+        "wc_max": 39
+      },
+      "teacher": {
+        "rows": 65,
+        "identity": 0,
+        "identity_share": 0.0,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 1,
+        "wc_p50": 7,
+        "wc_p95": 16,
+        "wc_max": 19
+      },
+      "pt_template_extra": {
+        "rows": 18,
+        "identity": 0,
+        "identity_share": 0.0,
+        "prefix": 0,
+        "prefix_share": 0.0,
+        "multi_sentence": 0,
+        "wc_p50": 8,
+        "wc_p95": 10,
+        "wc_max": 10
+      }
+    },
+    "sft_pairs_by_source": {
+      "multilingual-gec-clean": {
+        "rows": 9000,
+        "identity": 9000,
+        "prefix": 0
+      },
+      "multilingual-gec": {
+        "rows": 46342,
+        "identity": 65,
+        "prefix": 0
+      },
+      "coedit": {
+        "rows": 14100,
+        "identity": 0,
+        "prefix": 9189
+      },
+      "gec-targeted-esl": {
+        "rows": 1992,
+        "identity": 107,
+        "prefix": 0
+      }
+    },
+    "learner_curated_cleanliness": {
+      "label": "learner_curated",
+      "rows": 785,
+      "empty_rows": 0,
+      "vr_detect_rows": 14,
+      "vr_detect_share": 0.017834,
+      "vr_detect_total_hits": 18,
+      "vr_detect_top_categories": {
+        "Capitalization.yml": 14,
+        "Degree/Phrases.yml": 2,
+        "Prepositions/Phrases.yml": 2
+      },
+      "bre_rows": 0,
+      "bre_share": 0.0,
+      "non_latin_rows": 0,
+      "non_latin_share": 0.0,
+      "non_latin_types": {},
+      "unbalanced_quotes_rows": 7,
+      "unbalanced_quotes_share": 0.008917,
+      "missing_terminal_punct_rows": 310,
+      "missing_terminal_punct_share": 0.394904
+    }
+  }
+}

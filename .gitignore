@@ -37,6 +37,8 @@ data/p1/
 data/p1_audit/
 data/p1_1/
 data/p1_eval/
+data/curated/
+data/*.jsonl
 outputs/
 .trackio/
 .env
