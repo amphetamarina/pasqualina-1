@@ -1,0 +1,4846 @@
+[
+{
+"file": "Age.yml",
+"extends": "existence",
+"level": "error",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:I|you|we|they|he|she|it|\\w+)\\s+(?:have|has|had)\\s+(?:\\d+|[a-z]+)\\s+years?(?:\\s+old)?\\b"
+],
+"repls": [],
+"message": "Age is expressed with 'be' in English: 'I am 30 years old', not 'I have 30 years' (ter X anos)."
+},
+{
+"file": "Capitalization.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": false,
+"nonword": false,
+"tokens": [
+"monday",
+"tuesday",
+"wednesday",
+"thursday",
+"friday",
+"saturday",
+"sunday",
+"january",
+"february",
+"march(?= \\d)",
+"april",
+"june",
+"july",
+"august(?= \\d)",
+"september",
+"october",
+"november",
+"december",
+"english",
+"portuguese",
+"spanish",
+"french",
+"german",
+"italian",
+"japanese",
+"chinese",
+"korean",
+"russian",
+"arabic",
+"brazilian",
+"brazilians",
+"american",
+"americans",
+"british",
+"european",
+"europeans",
+"latin american",
+"argentinian",
+"argentine",
+"mexican",
+"canadian",
+"australian",
+"african",
+"asian",
+"indian",
+"catholic",
+"christian",
+"jewish",
+"muslim",
+"buddhist",
+"protestant",
+"evangelical",
+"brazil",
+"portugal",
+"s\u00e3o paulo",
+"rio de janeiro"
+],
+"repls": [],
+"message": "Capitalize '%s': English capitalizes days, months, languages, nationalities and religions (Portuguese does not)."
+},
+{
+"file": "Give.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(give|gives|gave|given|giving) (a |one |another )?(look|looks)( at| in| on| to)",
+"(give|gives|gave|given|giving) (an? |one )?(error|errors|bug|bugs)",
+"(give|gives|gave|given|giving) (a |one |the first |the next )?steps?(?!-)"
+],
+"repls": [
+{
+"pat": "(?i)^give\\b(?= (?:a |one |another )?(?:look|looks))",
+"rep": "take"
+},
+{
+"pat": "(?i)^gives\\b(?= (?:a |one |another )?(?:look|looks))",
+"rep": "takes"
+},
+{
+"pat": "(?i)^gave\\b(?= (?:a |one |another )?(?:look|looks))",
+"rep": "took"
+},
+{
+"pat": "(?i)^given\\b(?= (?:a |one |another )?(?:look|looks))",
+"rep": "taken"
+},
+{
+"pat": "(?i)^giving\\b(?= (?:a |one |another )?(?:look|looks))",
+"rep": "taking"
+},
+{
+"pat": "(?i)^give\\b(?= (?:an? |one )?(?:error|errors|bug|bugs))",
+"rep": "throw"
+},
+{
+"pat": "(?i)^gives\\b(?= (?:an? |one )?(?:error|errors|bug|bugs))",
+"rep": "throws"
+},
+{
+"pat": "(?i)^gave\\b(?= (?:an? |one )?(?:error|errors|bug|bugs))",
+"rep": "threw"
+},
+{
+"pat": "(?i)^given\\b(?= (?:an? |one )?(?:error|errors|bug|bugs))",
+"rep": "thrown"
+},
+{
+"pat": "(?i)^giving\\b(?= (?:an? |one )?(?:error|errors|bug|bugs))",
+"rep": "throwing"
+},
+{
+"pat": "(?i)^give (?:a |one |the first |the next )?steps?",
+"rep": "take a step"
+},
+{
+"pat": "(?i)^gives (?:a |one |the first |the next )?steps?",
+"rep": "takes a step"
+},
+{
+"pat": "(?i)^gave (?:a |one |the first |the next )?steps?",
+"rep": "took a step"
+},
+{
+"pat": "(?i)^given (?:a |one |the first |the next )?steps?",
+"rep": "taken a step"
+},
+{
+"pat": "(?i)^giving (?:a |one |the first |the next )?steps?",
+"rep": "taking a step"
+}
+],
+"message": "'%s' \u2192 English says '%s' (dar calque)."
+},
+{
+"file": "Grammar.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:have|has|had|having|'ve|'d)\\s+(?:(?:I|you|we|they|he|she|it|not|never|already|just|also|ever|always)\\s+){0,2}(?:be|go|do|see|eat|take|make|know|write|give|get|find|think|tell|say|leave|feel|bring|begin|keep|hold|stand|hear|mean|meet|pay|sit|speak|lie|lead|grow|lose|fall|send|build|understand|draw|break|spend|rise|drive|buy|wear|choose|forget|swim|sing|drink|ride|fly|throw|hide|shake|wake|steal|freeze|bite|blow|tear|forgive|arise|awake|bear|bend|bind|bleed|breed|catch|cling|creep|deal|dig|dream|feed|fight|flee|fling|forbid|hang|kneel|lay|lend|light|mistake|overcome|prove|ring|seek|sell|shine|shoot|show|shrink|sink|slide|sling|sow|spin|spit|spring|stick|sting|stink|strike|strive|swear|sweep|swell|swing|teach|tread|undergo|weave|weep|win|wind|withdraw|wring)\\b(?!\\s*-)"
+],
+"repls": [],
+"message": "After have/has/had, use the past participle (been, gone, done\u2026): '%s'."
+},
+{
+"file": "Numbers.yml",
+"extends": "existence",
+"level": "suggestion",
+"ignorecase": false,
+"nonword": true,
+"tokens": [
+"\\b\\d+,\\d{1,2}\\b(?:[^\\d,]|$)",
+"\\b\\d{1,3}(?:\\.\\d{3}){1,}\\b",
+"\\b\\d{1,2}/\\d{1,2}/\\d{2,4}\\b",
+"R\\$\\s?\\d"
+],
+"repls": [],
+"message": "'%s' looks like Portuguese number/date formatting. English: decimal point (3.14), thousands comma (1,000,000), and dates with the month spelled out (12 March 2026 / March 12, 2026)."
+},
+{
+"file": "Stay.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(stay|stays|stayed|staying) with (the |a |some |my |your |his |her |their |our |this |that |these |those )?(change|money|book|keys|car|copy|receipt|ticket|file|files|document|documents|rest|remainder|leftovers|bag|umbrella|phone|charger|pen|notes)",
+"(stay|stays|stayed|staying) (surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale)"
+],
+"repls": [
+{
+"pat": "^Stay with ",
+"rep": "Keep "
+},
+{
+"pat": "^Stays with ",
+"rep": "Keeps "
+},
+{
+"pat": "^Stayed with ",
+"rep": "Kept "
+},
+{
+"pat": "^Staying with ",
+"rep": "Keeping "
+},
+{
+"pat": "^Stay\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "Get"
+},
+{
+"pat": "^Stays\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "Gets"
+},
+{
+"pat": "^Stayed\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "Got"
+},
+{
+"pat": "^Staying\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "Getting"
+},
+{
+"pat": "(?i)^stay with ",
+"rep": "keep "
+},
+{
+"pat": "(?i)^stays with ",
+"rep": "keeps "
+},
+{
+"pat": "(?i)^stayed with ",
+"rep": "kept "
+},
+{
+"pat": "(?i)^staying with ",
+"rep": "keeping "
+},
+{
+"pat": "(?i)^stay\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "get"
+},
+{
+"pat": "(?i)^stays\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "gets"
+},
+{
+"pat": "(?i)^stayed\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "got"
+},
+{
+"pat": "(?i)^staying\\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))",
+"rep": "getting"
+}
+],
+"message": "'%s' \u2192 English says '%s' (ficar calque)."
+},
+{
+"file": "Syntax.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"(?m)(?:^|(?<=[.!?]\\s))(?:Is|Was)\\s+(?:raining|snowing|sunny|cloudy|windy|hot|cold|late|early|important|necessary|possible|impossible|true|false|difficult|hard|easy|good|bad|better|worse|best|worst|normal|common|rare|nice|great|fine|ok|okay|obvious|clear|interesting|boring|dangerous|safe|expensive|cheap|free|available|ready|done|over|time|a pity|a shame|a good idea|a bad idea|the first time|the last time|the same|very|so|really|quite|too|not|always|never|because)\\b",
+"\\b(?:because|but|and|so|that|if|when|although|though|since|as)\\s+is\\s+(?:raining|snowing|important|necessary|possible|impossible|true|difficult|hard|easy|better|worse|normal|common|obvious|clear|interesting|dangerous|expensive|cheap|late|early|time to)\\b",
+"(?m)(?:^|(?<=[.!?]\\s))(?:Have|Has|Had)\\s+(?:many|a lot of|lots of|some|several|few|a few|no|two|three|four|five|ten|hundreds of|thousands of|too many|so many|more|less|fewer|only|just|about|around|approximately|nearly|almost)\\b",
+"\\b(?:in|at|on|near|around|inside|outside|here|there|where)\\s+(?:\\w+\\s+){0,3}?(?:have|has|had)\\s+(?:many|a lot of|lots of|some|several|few|a few|no|two|three|four|five|ten|hundreds of|thousands of|too many|so many|more|less|fewer|only|just|about|around|approximately|nearly|almost)\\s+(?:people|persons|things|places|restaurants|bars|shops|stores|options|problems|cars|houses|buildings|students|companies|jobs|opportunities|rooms|beaches|parks|schools|hospitals|churches|hotels|banks|trees|animals|dogs|cats|birds|children|kids|men|women|tourists|foreigners|immigrants|workers|employees|customers|clients|users|players|teams|books|movies|songs|games|apps|bugs|errors|issues|tasks|steps|ways|reasons|examples|questions|answers|ideas|rules|laws|taxes|fees|costs|prices|choices|alternatives|differences|similarities|advantages|disadvantages|benefits|risks|dangers|chances|possibilities|resources|tools|features|functions|methods|techniques|strategies|solutions|results|effects|consequences|changes|events|parties|festivals|concerts|shows|meetings|classes|courses|lessons|exams|tests|projects|activities|exercises)\\b",
+"\\b(?:there|here)\\s+(?:have|has|had)\\s+(?:many|a lot of|lots of|some|several|few|a few|no|two|three|four|five|ten|too many|so many|more|less|fewer|only|a|an|one)\\b",
+"\\b(?:exist|exists|existed)\\s+(?:many|a lot of|lots of|some|several|few|a few|no|two|three|four|five|ten|too many|so many|more|less|fewer|only|a|an|one|people|things|places|others|other)\\b",
+"\\b(?:the\\s+)?people\\s+(?:is|was|has|does|isn't|wasn't|hasn't|doesn't|likes|wants|needs|thinks|says|goes|lives|works|knows|believes|feels|loves|hates)\\b",
+"\\bthe people\\s+(?:are|were|have|do|like|want|need|think|say|go|live|work|know|believe|feel|love|hate)\\b",
+"\\b(?:I|you|we|they|he|she|it|who)\\s+born\\b",
+"(?m)(?:^|(?<=[.!?,]\\s))(?:The|the)\\s+(?:life|love|happiness|freedom|nature|society|history|music|money|time|death|art|science|technology|education|health|peace|war|justice|truth|beauty|knowledge|power|success|failure|work|sport|sports|food|family|friendship|religion|politics|culture|language|literature|philosophy|humanity|mankind|people|children|women|men|animals|dogs|cats|cars|computers|books|movies|television|internet)\\s+(?:is|are|was|were|has|have|can|could|will|would|should|must|may|might|makes|gives|brings|takes|teaches|helps|changes|means|matters|seems|becomes|remains|requires|needs|depends|allows|goes|comes|moves|works|plays|counts)\\s+(?!\\w+\\s+of\\b)",
+"\\bthe most of (?:the|my|your|his|her|their|our|these|those|them|us|it|people|time|us)\\b",
+"\\b(I|you|we|they|he|she|it) (no|not) (like|want|need|know|have|has|think|understand|remember|speak|see|go|work|live|eat|drink|sleep|can|could|will|would|should|must|am|is|are|was|were)\\b",
+"\\b(no|not) (is|are|was|were|has|have|had|can|could|should|must|do|does|did)\\b(?! only| just| yet| even| always)"
+],
+"repls": [],
+"message": "'%s' \u2014 Portuguese syntax leaking in. Check: subject (it/there), 'there is/are' for existence, 'people are', 'I was born', no article before abstract nouns, 'most of'."
+},
+{
+"file": "TakeOut.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(take|takes|took|taking) out (a |one |some |the |my |your |his |her |their |our )?(photo|photos|picture|pictures|selfie|selfies|copy|copies|xerox|print|printout|shoes|clothes|jacket|coat|hat|glasses|shirt|pants|socks|sweater|cap|mask|ring|watch|earrings|makeup|make-up|vacation|vacations|holiday|holidays|day off|days off|leave|license|licence|nap|driver's license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id|grade|grades|note|notes|score|mark|marks|conclusion|conclusions)",
+"(take|takes|took|taking) out (a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |a \\d+ |\\d+ )?(grade|grades|note|notes|score|mark|marks) (in|on|at)"
+],
+"repls": [
+{
+"pat": "(?i)^take out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))",
+"rep": "make "
+},
+{
+"pat": "(?i)^takes out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))",
+"rep": "makes "
+},
+{
+"pat": "(?i)^took out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))",
+"rep": "made "
+},
+{
+"pat": "(?i)^taking out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))",
+"rep": "making "
+},
+{
+"pat": "(?i)^take out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver's license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\\d+ )?(?:grade|grades|note|notes|score|mark|marks)))",
+"rep": "get "
+},
+{
+"pat": "(?i)^takes out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver's license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\\d+ )?(?:grade|grades|note|notes|score|mark|marks)))",
+"rep": "gets "
+},
+{
+"pat": "(?i)^took out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver's license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\\d+ )?(?:grade|grades|note|notes|score|mark|marks)))",
+"rep": "got "
+},
+{
+"pat": "(?i)^taking out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver's license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\\d+ )?(?:grade|grades|note|notes|score|mark|marks)))",
+"rep": "getting "
+},
+{
+"pat": "(?i)^take out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))",
+"rep": "draw "
+},
+{
+"pat": "(?i)^takes out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))",
+"rep": "draws "
+},
+{
+"pat": "(?i)^took out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))",
+"rep": "drew "
+},
+{
+"pat": "(?i)^taking out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))",
+"rep": "drawing "
+},
+{
+"pat": "(?i)\\bout\\b(?= (?:the |my |your |his |her |their |our )?(?:shoes|clothes|jacket|coat|hat|glasses|shirt|pants|socks|sweater|cap|mask|ring|watch|earrings|makeup|make-up))",
+"rep": "off"
+},
+{
+"pat": "(?i)\\bout\\b (?=(?:a |one |some |the |my |your |his |her |their |our )?(?:photo|photos|picture|pictures|selfie|selfies|vacation|vacations|holiday|holidays|day off|days off|leave|license|licence|nap))",
+"rep": ""
+}
+],
+"message": "'%s' \u2192 English says '%s' (tirar calque)."
+},
+{
+"file": "States/NoHow.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:don't|doesn't|didn't|do not|does not|did not|not)\\s+have\\s+how\\s+to\\b"
+],
+"repls": [
+{
+"pat": "(?i)^(?:don't|do not)\\s+have\\s+how\\s+to\\b",
+"rep": "have no way to"
+},
+{
+"pat": "(?i)^(?:doesn't|does not)\\s+have\\s+how\\s+to\\b",
+"rep": "has no way to"
+},
+{
+"pat": "(?i)^(?:didn't|did not)\\s+have\\s+how\\s+to\\b",
+"rep": "had no way to"
+},
+{
+"pat": "(?i)^not\\s+have\\s+how\\s+to\\b",
+"rep": "have no way to"
+}
+],
+"message": "'%s' \u2192 English says '%s' (n\u00e3o ter como)."
+},
+{
+"file": "States/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:I|you|we|they|he|she|it)\\s+(?:have|has|had)\\s+(?:much |a lot of |some )?(?:will|wish|desire)\\s+to\\s+\\w+",
+"\\b(?:I|you|we|they|he|she|it)\\s+(?:have|has|had)\\s+(?:much |a lot of |great |no |some )?difficulty\\s+to\\s+\\w+",
+"\\b(?:I|you|we|they|he|she|it)\\s+(?:have|has|had)\\s+(?:much |a lot of |great |no |some )?facility\\s+(?:to|with|for|in)\\b",
+"\\b(?:I|you|we|they|he|she|it)\\s+(?:have|has|had)\\s+(?:the |no |much )?necessity\\s+(?:of|to)\\b",
+"\\b(?:I|you|we|they|he|she|it)\\s+(?:have|has|had)\\s+(?:no |the |some |enough )?conditions?\\s+to\\b",
+"\\b(?:am|is|are|was|were)\\s+with\\s+(?:a |the |much |a lot of )?(?:headache|fever|flu)\\b",
+"\\b(?:take|takes|took|taking|ask|asks|asked|asking)\\s+(?:out\\s+)?(?:a |my |your |his |her |their |some |the |any )?doubts?\\b",
+"\\b(?:I|you|we|they|he|she|it)\\s+(?:have|has|had)\\s+(?:a |any |some |many )?doubts?\\b(?!\\s+(?:about|that|whether|if|as to|regarding|concerning)\\b)",
+"\\b(?:did|completed|complete|completes)\\s+(?:\\d+|two|three|four|five|ten|twenty|thirty|forty|fifty)\\s+years(?:\\s+old)?\\b(?!\\s+(?:of|in|at|as|with)\\b)",
+"\\b(?:any|some) doubts\\?",
+"(?m)(?:^|(?<=[.!?]\\s))with certainty[.!]?"
+],
+"repls": [],
+"message": "'%s' is a Portuguese state calque. English rephrases it: 'feel sorry for' (ter pena), 'feel like -ing' (ter vontade), 'have a headache/fever/the flu' (estar com X), 'find it easy' (ter facilidade), 'need' (ter necessidade), 'be able to' (ter condi\u00e7\u00f5es), 'there is no way' (n\u00e3o tem como), 'ask about' (tirar d\u00favida), 'turned N' (fez N anos)."
+},
+{
+"file": "States/Pity.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:I|you|we|they|he|she|it)\\s+(?:have|has|had)\\s+(?:much |a lot of |so much |too much )?pity\\s+(?:of|for)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^(I|you|we|they)\\s+have\\s+(?:much |a lot of |so much |too much )?pity\\s+(?:of|for)\\b",
+"rep": "$1 feel sorry for"
+},
+{
+"pat": "(?i)^(he|she|it)\\s+has\\s+(?:much |a lot of |so much |too much )?pity\\s+(?:of|for)\\b",
+"rep": "$1 feels sorry for"
+},
+{
+"pat": "(?i)^(I|you|we|they|he|she|it)\\s+had\\s+(?:much |a lot of |so much |too much )?pity\\s+(?:of|for)\\b",
+"rep": "$1 felt sorry for"
+}
+],
+"message": "'%s' \u2192 English says '%s' (ter pena de)."
+},
+{
+"file": "Collocations/AssistTo.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(assist) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )",
+"(assists) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )",
+"(assisted) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )",
+"(assisting) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )"
+],
+"repls": [
+{
+"pat": "(?i)(assist) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )",
+"rep": "attend $2"
+},
+{
+"pat": "(?i)(assists) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )",
+"rep": "attends $2"
+},
+{
+"pat": "(?i)(assisted) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )",
+"rep": "attended $2"
+},
+{
+"pat": "(?i)(assisting) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )",
+"rep": "attending $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/CloseLight.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(close|shut) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"(closes|shuts) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"(closed) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"(closing|shutting) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)"
+],
+"repls": [
+{
+"pat": "(Close|shut) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "Turn off $2$3"
+},
+{
+"pat": "(?i)(close|shut) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turn off $2$3"
+},
+{
+"pat": "(?i)(closes|shuts) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turns off $2$3"
+},
+{
+"pat": "(?i)(closed) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turned off $2$3"
+},
+{
+"pat": "(?i)(closing|shutting) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|heater|heating|engine|motor|phone|cellphone|cell phone|mobile|tablet|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turning off $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/HaveDoubt.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(have|has|had|having|got|get|gets|getting) (a |one |another |some |any |many |several |a lot of |lots of |more |a few |few |big |small |little |quick |simple |silly |stupid |basic |general |specific |technical |serious |huge |the same |two |three |four |five )?doubt (about|on|regarding|concerning|related to|with respect to|as to|in|with|of|for|over|if|whether|that|how|what|why|when|where|who|which)"
+],
+"repls": [
+{
+"pat": "(?i)(have|has|had|having|got|get|gets|getting) (a |one |another |some |any |many |several |a lot of |lots of |more |a few |few |big |small |little |quick |simple |silly |stupid |basic |general |specific |technical |serious |huge |the same |two |three |four |five )?doubt (about|on|regarding|concerning|related to|with respect to|as to|in|with|of|for|over|if|whether|that|how|what|why|when|where|who|which)",
+"rep": "$1 $2question $3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/HaveDoubts.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(have|has|had|having|got|get|gets|getting) (a |one |another |some |any |many |several |a lot of |lots of |more |a few |few |big |small |little |quick |simple |silly |stupid |basic |general |specific |technical |serious |huge |the same |two |three |four |five )?doubts (about|on|regarding|concerning|related to|with respect to|as to|in|with|of|for|over|if|whether|that|how|what|why|when|where|who|which)"
+],
+"repls": [
+{
+"pat": "(?i)(have|has|had|having|got|get|gets|getting) (a |one |another |some |any |many |several |a lot of |lots of |more |a few |few |big |small |little |quick |simple |silly |stupid |basic |general |specific |technical |serious |huge |the same |two |three |four |five )?doubts (about|on|regarding|concerning|related to|with respect to|as to|in|with|of|for|over|if|whether|that|how|what|why|when|where|who|which)",
+"rep": "$1 $2questions $3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/IThink.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"i (think|believe|guess|suppose|hope|expect|assume|imagine|reckon|fear|suspect|presume) that yes"
+],
+"repls": [
+{
+"pat": "(?i)i (think|believe|guess|suppose|hope|expect|assume|imagine|reckon|fear|suspect|presume) that yes",
+"rep": "I $1 so"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/IThinkNo.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"i (think|believe|guess|suppose|hope|expect|assume|imagine|reckon|fear|suspect|presume) that (no|not)"
+],
+"repls": [
+{
+"pat": "(?i)i (think|believe|guess|suppose|hope|expect|assume|imagine|reckon|fear|suspect|presume) that (no|not)",
+"rep": "I don't $1 so"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/LoseTime.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(lose) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"(loses) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"(lost) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"(losing) time ((?:with|on|in|doing|\\w+ing)\\b)"
+],
+"repls": [
+{
+"pat": "(Lose) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"rep": "Waste time $2"
+},
+{
+"pat": "(?i)(lose) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"rep": "waste time $2"
+},
+{
+"pat": "(?i)(loses) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"rep": "wastes time $2"
+},
+{
+"pat": "(?i)(lost) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"rep": "wasted time $2"
+},
+{
+"pat": "(?i)(losing) time ((?:with|on|in|doing|\\w+ing)\\b)",
+"rep": "wasting time $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/LoseTimeWith.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(lose) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"(loses) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"(lost) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"(losing) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)"
+],
+"repls": [
+{
+"pat": "(Lose) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"rep": "Waste $2"
+},
+{
+"pat": "(?i)(lose) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"rep": "waste $2"
+},
+{
+"pat": "(?i)(loses) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"rep": "wastes $2"
+},
+{
+"pat": "(?i)(lost) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"rep": "wasted $2"
+},
+{
+"pat": "(?i)(losing) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)",
+"rep": "wasting $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeCold.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"(makes) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"(made) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"(making) (cold|hot|heat|sun|wind|good weather|bad weather)"
+],
+"repls": [
+{
+"pat": "(Make) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"rep": "Is $2"
+},
+{
+"pat": "(?i)(make) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"rep": "is $2"
+},
+{
+"pat": "(?i)(makes) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"rep": "is $2"
+},
+{
+"pat": "(?i)(made) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"rep": "was $2"
+},
+{
+"pat": "(?i)(making) (cold|hot|heat|sun|wind|good weather|bad weather)",
+"rep": "being $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeCourse.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the |one )?(course|courses)",
+"(makes) (a |the |one )?(course|courses)",
+"(made) (a |the |one )?(course|courses)",
+"(making) (a |the |one )?(course|courses)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the |one )?(course|courses)",
+"rep": "Take $2$3"
+},
+{
+"pat": "(?i)(make) (a |the |one )?(course|courses)",
+"rep": "take $2$3"
+},
+{
+"pat": "(?i)(makes) (a |the |one )?(course|courses)",
+"rep": "takes $2$3"
+},
+{
+"pat": "(?i)(made) (a |the |one )?(course|courses)",
+"rep": "took $2$3"
+},
+{
+"pat": "(?i)(making) (a |the |one )?(course|courses)",
+"rep": "taking $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeDiet.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the )?(diet|regime)",
+"(makes) (a |the )?(diet|regime)",
+"(made) (a |the )?(diet|regime)",
+"(making) (a |the )?(diet|regime)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the )?(diet|regime)",
+"rep": "Go on $2$3"
+},
+{
+"pat": "(?i)(make) (a |the )?(diet|regime)",
+"rep": "go on $2$3"
+},
+{
+"pat": "(?i)(makes) (a |the )?(diet|regime)",
+"rep": "goes on $2$3"
+},
+{
+"pat": "(?i)(made) (a |the )?(diet|regime)",
+"rep": "went on $2$3"
+},
+{
+"pat": "(?i)(making) (a |the )?(diet|regime)",
+"rep": "going on $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeDishes.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (the |my |your )?(dishes|laundry)",
+"(makes) (the |my |your )?(dishes|laundry)",
+"(made) (the |my |your )?(dishes|laundry)",
+"(making) (the |my |your )?(dishes|laundry)"
+],
+"repls": [
+{
+"pat": "(Make) (the |my |your )?(dishes|laundry)",
+"rep": "Do $2$3"
+},
+{
+"pat": "(?i)(make) (the |my |your )?(dishes|laundry)",
+"rep": "do $2$3"
+},
+{
+"pat": "(?i)(makes) (the |my |your )?(dishes|laundry)",
+"rep": "does $2$3"
+},
+{
+"pat": "(?i)(made) (the |my |your )?(dishes|laundry)",
+"rep": "did $2$3"
+},
+{
+"pat": "(?i)(making) (the |my |your )?(dishes|laundry)",
+"rep": "doing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeExam.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"(makes) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"(made) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"(making) (a |an |the |some |blood )?(exam|exams|test|tests)"
+],
+"repls": [
+{
+"pat": "(Make) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"rep": "Take $2$3"
+},
+{
+"pat": "(?i)(make) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"rep": "take $2$3"
+},
+{
+"pat": "(?i)(makes) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"rep": "takes $2$3"
+},
+{
+"pat": "(?i)(made) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"rep": "took $2$3"
+},
+{
+"pat": "(?i)(making) (a |an |the |some |blood )?(exam|exams|test|tests)",
+"rep": "taking $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeExercise.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"(makes) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"(made) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"(making) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"rep": "Do $2$3"
+},
+{
+"pat": "(?i)(make) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"rep": "do $2$3"
+},
+{
+"pat": "(?i)(makes) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"rep": "does $2$3"
+},
+{
+"pat": "(?i)(made) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"rep": "did $2$3"
+},
+{
+"pat": "(?i)(making) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)",
+"rep": "doing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeFavor.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |one )?(favor|favour)",
+"(makes) (a |one )?(favor|favour)",
+"(made) (a |one )?(favor|favour)",
+"(making) (a |one )?(favor|favour)"
+],
+"repls": [
+{
+"pat": "(Make) (a |one )?(favor|favour)",
+"rep": "Do $2$3"
+},
+{
+"pat": "(?i)(make) (a |one )?(favor|favour)",
+"rep": "do $2$3"
+},
+{
+"pat": "(?i)(makes) (a |one )?(favor|favour)",
+"rep": "does $2$3"
+},
+{
+"pat": "(?i)(made) (a |one )?(favor|favour)",
+"rep": "did $2$3"
+},
+{
+"pat": "(?i)(making) (a |one )?(favor|favour)",
+"rep": "doing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeHomework.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"(makes) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"(made) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"(making) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"rep": "Do $2$3"
+},
+{
+"pat": "(?i)(make) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"rep": "do $2$3"
+},
+{
+"pat": "(?i)(makes) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"rep": "does $2$3"
+},
+{
+"pat": "(?i)(made) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"rep": "did $2$3"
+},
+{
+"pat": "(?i)(making) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)",
+"rep": "doing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakePart.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the )?part of",
+"(makes) (a |the )?part of",
+"(made) (a |the )?part of",
+"(making) (a |the )?part of"
+],
+"repls": [
+{
+"pat": "(Make) (a |the )?part of",
+"rep": "Be part of"
+},
+{
+"pat": "(?i)(make) (a |the )?part of",
+"rep": "be part of"
+},
+{
+"pat": "(?i)(makes) (a |the )?part of",
+"rep": "is part of"
+},
+{
+"pat": "(?i)(made) (a |the )?part of",
+"rep": "was part of"
+},
+{
+"pat": "(?i)(making) (a |the )?part of",
+"rep": "being part of"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeParty.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"(makes) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"(made) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"(making) (a |one |the )?(party|parties|barbecue|bbq|churrasco)"
+],
+"repls": [
+{
+"pat": "(Make) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"rep": "Throw $2$3"
+},
+{
+"pat": "(?i)(make) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"rep": "throw $2$3"
+},
+{
+"pat": "(?i)(makes) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"rep": "throws $2$3"
+},
+{
+"pat": "(?i)(made) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"rep": "threw $2$3"
+},
+{
+"pat": "(?i)(making) (a |one |the )?(party|parties|barbecue|bbq|churrasco)",
+"rep": "throwing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakePhoto.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |one |the )?(photo|photos|picture|pictures)",
+"(makes) (a |one |the )?(photo|photos|picture|pictures)",
+"(made) (a |one |the )?(photo|photos|picture|pictures)",
+"(making) (a |one |the )?(photo|photos|picture|pictures)"
+],
+"repls": [
+{
+"pat": "(Make) (a |one |the )?(photo|photos|picture|pictures)",
+"rep": "Take $2$3"
+},
+{
+"pat": "(?i)(make) (a |one |the )?(photo|photos|picture|pictures)",
+"rep": "take $2$3"
+},
+{
+"pat": "(?i)(makes) (a |one |the )?(photo|photos|picture|pictures)",
+"rep": "takes $2$3"
+},
+{
+"pat": "(?i)(made) (a |one |the )?(photo|photos|picture|pictures)",
+"rep": "took $2$3"
+},
+{
+"pat": "(?i)(making) (a |one |the )?(photo|photos|picture|pictures)",
+"rep": "taking $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeQuestion.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"(makes) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"(made) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"(making) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"rep": "Ask $2$3"
+},
+{
+"pat": "(?i)(make) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"rep": "ask $2$3"
+},
+{
+"pat": "(?i)(makes) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"rep": "asks $2$3"
+},
+{
+"pat": "(?i)(made) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"rep": "asked $2$3"
+},
+{
+"pat": "(?i)(making) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\\s+of\\b)",
+"rep": "asking $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeResearch.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the |some |my |your )?(research|researches)",
+"(makes) (a |the |some |my |your )?(research|researches)",
+"(made) (a |the |some |my |your )?(research|researches)",
+"(making) (a |the |some |my |your )?(research|researches)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the |some |my |your )?(research|researches)",
+"rep": "Do $2$3"
+},
+{
+"pat": "(?i)(make) (a |the |some |my |your )?(research|researches)",
+"rep": "do $2$3"
+},
+{
+"pat": "(?i)(makes) (a |the |some |my |your )?(research|researches)",
+"rep": "does $2$3"
+},
+{
+"pat": "(?i)(made) (a |the |some |my |your )?(research|researches)",
+"rep": "did $2$3"
+},
+{
+"pat": "(?i)(making) (a |the |some |my |your )?(research|researches)",
+"rep": "doing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeSport.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make|practice|practise) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"(makes|practices|practises) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"(made|practiced|practised) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"(making|practicing|practising) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)"
+],
+"repls": [
+{
+"pat": "(Make|practice|practise) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"rep": "Play $2$3"
+},
+{
+"pat": "(?i)(make|practice|practise) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"rep": "play $2$3"
+},
+{
+"pat": "(?i)(makes|practices|practises) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"rep": "plays $2$3"
+},
+{
+"pat": "(?i)(made|practiced|practised) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"rep": "played $2$3"
+},
+{
+"pat": "(?i)(making|practicing|practising) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)",
+"rep": "playing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeSurgery.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the )?(surgery|operation)",
+"(makes) (a |the )?(surgery|operation)",
+"(made) (a |the )?(surgery|operation)",
+"(making) (a |the )?(surgery|operation)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the )?(surgery|operation)",
+"rep": "Have $2$3"
+},
+{
+"pat": "(?i)(make) (a |the )?(surgery|operation)",
+"rep": "have $2$3"
+},
+{
+"pat": "(?i)(makes) (a |the )?(surgery|operation)",
+"rep": "has $2$3"
+},
+{
+"pat": "(?i)(made) (a |the )?(surgery|operation)",
+"rep": "had $2$3"
+},
+{
+"pat": "(?i)(making) (a |the )?(surgery|operation)",
+"rep": "having $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeText.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"(makes) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"(made) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"(making) (a |one |the )?(text|texts|article|articles|essay|report|summary)"
+],
+"repls": [
+{
+"pat": "(Make) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"rep": "Write $2$3"
+},
+{
+"pat": "(?i)(make) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"rep": "write $2$3"
+},
+{
+"pat": "(?i)(makes) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"rep": "writes $2$3"
+},
+{
+"pat": "(?i)(made) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"rep": "wrote $2$3"
+},
+{
+"pat": "(?i)(making) (a |one |the )?(text|texts|article|articles|essay|report|summary)",
+"rep": "writing $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeTravel.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"(makes) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"(made) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"(making) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)"
+],
+"repls": [
+{
+"pat": "(Make) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"rep": "Take $2trip"
+},
+{
+"pat": "(?i)(make) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"rep": "take $2trip"
+},
+{
+"pat": "(?i)(makes) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"rep": "takes $2trip"
+},
+{
+"pat": "(?i)(made) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"rep": "took $2trip"
+},
+{
+"pat": "(?i)(making) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)",
+"rep": "taking $2trip"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeVisit.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |one |the )?(visit|visits)",
+"(makes) (a |one |the )?(visit|visits)",
+"(made) (a |one |the )?(visit|visits)",
+"(making) (a |one |the )?(visit|visits)"
+],
+"repls": [
+{
+"pat": "(Make) (a |one |the )?(visit|visits)",
+"rep": "Pay $2$3"
+},
+{
+"pat": "(?i)(make) (a |one |the )?(visit|visits)",
+"rep": "pay $2$3"
+},
+{
+"pat": "(?i)(makes) (a |one |the )?(visit|visits)",
+"rep": "pays $2$3"
+},
+{
+"pat": "(?i)(made) (a |one |the )?(visit|visits)",
+"rep": "paid $2$3"
+},
+{
+"pat": "(?i)(making) (a |one |the )?(visit|visits)",
+"rep": "paying $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/MakeWalk.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(make) (a |one )?(walk|hike|jog|run|swim)",
+"(makes) (a |one )?(walk|hike|jog|run|swim)",
+"(made) (a |one )?(walk|hike|jog|run|swim)",
+"(making) (a |one )?(walk|hike|jog|run|swim)"
+],
+"repls": [
+{
+"pat": "(Make) (a |one )?(walk|hike|jog|run|swim)",
+"rep": "Go for a $3"
+},
+{
+"pat": "(?i)(make) (a |one )?(walk|hike|jog|run|swim)",
+"rep": "go for a $3"
+},
+{
+"pat": "(?i)(makes) (a |one )?(walk|hike|jog|run|swim)",
+"rep": "goes for a $3"
+},
+{
+"pat": "(?i)(made) (a |one )?(walk|hike|jog|run|swim)",
+"rep": "went for a $3"
+},
+{
+"pat": "(?i)(making) (a |one )?(walk|hike|jog|run|swim)",
+"rep": "going for a $3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/OpenLight.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(open) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"(opens) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"(opened) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"(opening) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)"
+],
+"repls": [
+{
+"pat": "(Open) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "Turn on $2$3"
+},
+{
+"pat": "(?i)(open) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turn on $2$3"
+},
+{
+"pat": "(?i)(opens) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turns on $2$3"
+},
+{
+"pat": "(?i)(opened) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turned on $2$3"
+},
+{
+"pat": "(?i)(opening) (the |a |this |that |my |your |his |her |their |our |all the |every |each |some |the kitchen |the bathroom |the bedroom |the living room |the office |the hall |the garage |the porch |the garden |the street |the front |the back |the main |the big |the small )?(light|lights|lamp|lamps|tv|television|computer|laptop|pc|radio|fan|air conditioning|air conditioner|ac|monitor|screen|projector|printer|router|modem|wifi|wi-fi|internet|sound|music|volume|alarm|oven|stove|microwave|machine|dishwasher|washing machine|dryer|shower|tap|faucet|water|gas|power|electricity|generator|pump|camera|microphone|mic|speaker|speakers|stereo|amplifier|amp|console|xbox|playstation|device|equipment|server|bluetooth|gps|location|mobile data|roaming|airplane mode|flight mode|silent mode|vibration|flash|flashlight|torch)",
+"rep": "turning on $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/PassCream.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(pass) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"(passes) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"(passed) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"(passing) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)"
+],
+"repls": [
+{
+"pat": "(Pass) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"rep": "Put on $2$3"
+},
+{
+"pat": "(?i)(pass) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"rep": "put on $2$3"
+},
+{
+"pat": "(?i)(passes) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"rep": "puts on $2$3"
+},
+{
+"pat": "(?i)(passed) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"rep": "put on $2$3"
+},
+{
+"pat": "(?i)(passing) (the |a |some |my )?(cream|sunscreen|lotion|butter|makeup|make-up|lipstick|perfume|gel)",
+"rep": "putting on $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/PassDay.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(pass) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"(passes) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"(passed) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"(passing) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)"
+],
+"repls": [
+{
+"pat": "(Pass) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"rep": "Spend $2$3"
+},
+{
+"pat": "(?i)(pass) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"rep": "spend $2$3"
+},
+{
+"pat": "(?i)(passes) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"rep": "spends $2$3"
+},
+{
+"pat": "(?i)(passed) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"rep": "spent $2$3"
+},
+{
+"pat": "(?i)(passing) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)",
+"rep": "spending $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/PassDifficulty.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(pass) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"(passes) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"(passed) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"(passing) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)"
+],
+"repls": [
+{
+"pat": "(Pass) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"rep": "Go through $3$4"
+},
+{
+"pat": "(?i)(pass) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"rep": "go through $3$4"
+},
+{
+"pat": "(?i)(passes) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"rep": "goes through $3$4"
+},
+{
+"pat": "(?i)(passed) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"rep": "went through $3$4"
+},
+{
+"pat": "(?i)(passing) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)",
+"rep": "going through $3$4"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/PassMarket.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(pass) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"(passes) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"(passed) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"(passing) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)"
+],
+"repls": [
+{
+"pat": "(Pass) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"rep": "Stop by $3$4"
+},
+{
+"pat": "(?i)(pass) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"rep": "stop by $3$4"
+},
+{
+"pat": "(?i)(passes) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"rep": "stops by $3$4"
+},
+{
+"pat": "(?i)(passed) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"rep": "stopped by $3$4"
+},
+{
+"pat": "(?i)(passing) (in|at) (the |a |my )?(market|supermarket|pharmacy|drugstore|bank|bakery|office|store|shop)",
+"rep": "stopping by $3$4"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/PassTime.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(pass) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"(passes) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"(passed) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"(passing) time ((?:in|at|with|on|doing|\\w+ing)\\b)"
+],
+"repls": [
+{
+"pat": "(Pass) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"rep": "Spend time $2"
+},
+{
+"pat": "(?i)(pass) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"rep": "spend time $2"
+},
+{
+"pat": "(?i)(passes) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"rep": "spends time $2"
+},
+{
+"pat": "(?i)(passed) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"rep": "spent time $2"
+},
+{
+"pat": "(?i)(passing) time ((?:in|at|with|on|doing|\\w+ing)\\b)",
+"rep": "spending time $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:want|wants|wanted|wanting|would like|'d like|need|needs|needed|needing|allow|allows|allowed|allowing|force|forces|forced|forcing|invite|invites|invited|inviting|encourage|encourages|encouraged|encouraging|teach|teaches|taught|teaching|help|helps|helped|helping|persuade|persuades|persuaded|persuading|convince|convinces|convinced|convincing|let|lets|letting)\\s+that\\s+(?:I|you|he|she|it|we|they|people|someone|somebody|everyone|everybody|nobody|no one|anyone|anybody)\\b",
+"\\b(?:how|and how)\\s+many\\s+years\\s+(?:do|does|did)\\s+(?:you|he|she|they|we|it|your|his|her|their|our|the|this|that|my)\\s+(?:have|has|had)\\b",
+"\\b(?:how|and how)\\s+many\\s+years\\s+(?:have|has|had)\\s+(?:you|he|she|they|we|it|your|his|her|their|our|the|this|that|my)\\b",
+"\\b(?:make|makes|made|making)\\s+(?:a |the )?lack\\b",
+"\\b(?:make|makes|made|making)\\s+(?:a |one )?question\\s+of\\b",
+"\\b(?:make|makes|made|making)\\s+(?:\\d+|many|several|few|two|three|five|ten)\\s+years\\s+(?:that|since)\\b",
+"\\b(?:make|makes|made|making)\\s+(?:the )?will\\s+of\\b",
+"\\b(?:make|makes|made|making)\\s+(?:an? )?interviews?\\s+(?:with|to)\\b",
+"\\b(?:make|makes|made|making)\\s+(?:a |the |my |your |his |her )?work\\s+(?:for|of|about)\\s+(?:school|the school|university|the course|the class)\\b",
+"\\b(?:make|makes|made|making)\\s+(?:a |one )?company\\s+(?:to|for)\\b",
+"\\b(?:pass|passes|passed|passing)\\s+(?:a |the )?(?:cloth|rag|broom|iron|vacuum|mop)\\s+(?:on|in|at|over)\\b",
+"\\b(?:I|you|we|they|he|she)\\s+(?:am|is|are|was|were)?\\s*(?:pass|passes|passed|passing)\\s+(?:bad|badly|well|good)\\b"
+],
+"repls": [],
+"message": "'%s' is a Portuguese collocation calque. English rephrases it: 'want him to go' (quero que ele v\u00e1), 'how old are you' (quantos anos voc\u00ea tem), 'be missed' (fazer falta), 'insist on' (fazer quest\u00e3o), 'it has been N years' (faz N anos), 'do what he wants' (fazer a vontade), 'do an interview' (fazer uma entrevista), 'do an assignment' (fazer um trabalho), 'keep company' (fazer companhia)."
+},
+{
+"file": "Collocations/PutAttention.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(put|place) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"(puts|places) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"(putting|placing) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"(placed) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)"
+],
+"repls": [
+{
+"pat": "(Put|place) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"rep": "Pay $2"
+},
+{
+"pat": "(?i)(put|place) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"rep": "pay $2"
+},
+{
+"pat": "(?i)(puts|places) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"rep": "pays $2"
+},
+{
+"pat": "(?i)(putting|placing) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"rep": "paying $2"
+},
+{
+"pat": "(?i)(placed) (attention|more attention|much attention|a lot of attention|some attention|no attention|close attention|special attention|little attention|full attention|your attention|my attention|his attention|her attention|their attention|our attention)",
+"rep": "paid $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/SayMe.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(say) (me|us|him|her|them) ",
+"(says) (me|us|him|her|them) ",
+"(said) (me|us|him|her|them) ",
+"(saying) (me|us|him|her|them) ",
+"(explain|explains|explained|explaining|describe|describes|described|describing|suggest|suggests|suggested|suggesting|recommend|recommends|recommended|recommending|propose|proposes|proposed|proposing|mention|mentions|mentioned|mentioning|announce|announces|announced|announcing|introduce|introduces|introduced|introducing|repeat|repeats|repeated|repeating|report|reports|reported|reporting|prove|proves|proved|proving|demonstrate|demonstrates|demonstrated|demonstrating|confess|confesses|confessed|confessing|admit|admits|admitted|admitting|reply|replies|replied|replying|respond|responds|responded|responding|complain|complains|complained|complaining|apologize|apologizes|apologized|apologizing|apologise|apologises|apologised|apologising|listen|listens|listened|listening|speak|speaks|spoke|speaking|talk|talks|talked|talking|refer|refers|referred|referring|belong|belongs|belonged|belonging|happen|happens|happened|happening) (me|us|him|her|them) "
+],
+"repls": [
+{
+"pat": "(Say) (me|us|him|her|them) ",
+"rep": "Tell $2 "
+},
+{
+"pat": "(?i)(say) (me|us|him|her|them) ",
+"rep": "tell $2 "
+},
+{
+"pat": "(?i)(says) (me|us|him|her|them) ",
+"rep": "tells $2 "
+},
+{
+"pat": "(?i)(said) (me|us|him|her|them) ",
+"rep": "told $2 "
+},
+{
+"pat": "(?i)(saying) (me|us|him|her|them) ",
+"rep": "telling $2 "
+},
+{
+"pat": "(?i)(explain|explains|explained|explaining|describe|describes|described|describing|suggest|suggests|suggested|suggesting|recommend|recommends|recommended|recommending|propose|proposes|proposed|proposing|mention|mentions|mentioned|mentioning|announce|announces|announced|announcing|introduce|introduces|introduced|introducing|repeat|repeats|repeated|repeating|report|reports|reported|reporting|prove|proves|proved|proving|demonstrate|demonstrates|demonstrated|demonstrating|confess|confesses|confessed|confessing|admit|admits|admitted|admitting|reply|replies|replied|replying|respond|responds|responded|responding|complain|complains|complained|complaining|apologize|apologizes|apologized|apologizing|apologise|apologises|apologised|apologising|listen|listens|listened|listening|speak|speaks|spoke|speaking|talk|talks|talked|talking|refer|refers|referred|referring|belong|belongs|belonged|belonging|happen|happens|happened|happening) (me|us|him|her|them) ",
+"rep": "$1 to $2 "
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/TakeDecision.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(take) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"(takes) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"(took) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"(taking) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)"
+],
+"repls": [
+{
+"pat": "(Take) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"rep": "Make $2$3"
+},
+{
+"pat": "(?i)(take) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"rep": "make $2$3"
+},
+{
+"pat": "(?i)(takes) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"rep": "makes $2$3"
+},
+{
+"pat": "(?i)(took) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"rep": "made $2$3"
+},
+{
+"pat": "(?i)(taking) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)",
+"rep": "making $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/TellMe.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(tell|tells|told|telling) to (me|us|him|her|them|you)"
+],
+"repls": [
+{
+"pat": "(?i)(tell|tells|told|telling) to (me|us|him|her|them|you)",
+"rep": "$1 $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinBaby.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (a |one )?(baby|child|son|daughter)",
+"(wins) (a |one )?(baby|child|son|daughter)",
+"(won) (a |one )?(baby|child|son|daughter)",
+"(winning) (a |one )?(baby|child|son|daughter)"
+],
+"repls": [
+{
+"pat": "(Win) (a |one )?(baby|child|son|daughter)",
+"rep": "Have $2$3"
+},
+{
+"pat": "(?i)(win) (a |one )?(baby|child|son|daughter)",
+"rep": "have $2$3"
+},
+{
+"pat": "(?i)(wins) (a |one )?(baby|child|son|daughter)",
+"rep": "has $2$3"
+},
+{
+"pat": "(?i)(won) (a |one )?(baby|child|son|daughter)",
+"rep": "had $2$3"
+},
+{
+"pat": "(?i)(winning) (a |one )?(baby|child|son|daughter)",
+"rep": "having $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinDiscount.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (a discount|discounts)",
+"(wins) (a discount|discounts)",
+"(won) (a discount|discounts)",
+"(winning) (a discount|discounts)"
+],
+"repls": [
+{
+"pat": "(Win) (a discount|discounts)",
+"rep": "Get $2"
+},
+{
+"pat": "(?i)(win) (a discount|discounts)",
+"rep": "get $2"
+},
+{
+"pat": "(?i)(wins) (a discount|discounts)",
+"rep": "gets $2"
+},
+{
+"pat": "(?i)(won) (a discount|discounts)",
+"rep": "got $2"
+},
+{
+"pat": "(?i)(winning) (a discount|discounts)",
+"rep": "getting $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinExperience.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (experience)",
+"(wins) (experience)",
+"(won) (experience)",
+"(winning) (experience)"
+],
+"repls": [
+{
+"pat": "(Win) (experience)",
+"rep": "Gain $2"
+},
+{
+"pat": "(?i)(win) (experience)",
+"rep": "gain $2"
+},
+{
+"pat": "(?i)(wins) (experience)",
+"rep": "gains $2"
+},
+{
+"pat": "(?i)(won) (experience)",
+"rep": "gained $2"
+},
+{
+"pat": "(?i)(winning) (experience)",
+"rep": "gaining $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinGift.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"(wins) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"(won) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"(winning) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)"
+],
+"repls": [
+{
+"pat": "(Win) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"rep": "Get $2$3"
+},
+{
+"pat": "(?i)(win) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"rep": "get $2$3"
+},
+{
+"pat": "(?i)(wins) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"rep": "gets $2$3"
+},
+{
+"pat": "(?i)(won) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"rep": "got $2$3"
+},
+{
+"pat": "(?i)(winning) (a |one |the |some )?(gift|gifts|present|presents)(?!\\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\\b)",
+"rep": "getting $2$3"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinLiving.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (my |your |his |her |their |our |the )?(living|life)",
+"(wins) (my |your |his |her |their |our |the )?(living|life)",
+"(won) (my |your |his |her |their |our |the )?(living|life)",
+"(winning) (my |your |his |her |their |our |the )?(living|life)"
+],
+"repls": [
+{
+"pat": "(Win) (my |your |his |her |their |our |the )?(living|life)",
+"rep": "Make a living"
+},
+{
+"pat": "(?i)(win) (my |your |his |her |their |our |the )?(living|life)",
+"rep": "make a living"
+},
+{
+"pat": "(?i)(wins) (my |your |his |her |their |our |the )?(living|life)",
+"rep": "makes a living"
+},
+{
+"pat": "(?i)(won) (my |your |his |her |their |our |the )?(living|life)",
+"rep": "made a living"
+},
+{
+"pat": "(?i)(winning) (my |your |his |her |their |our |the )?(living|life)",
+"rep": "making a living"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinMoney.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"(wins) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"(won) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"(winning) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)"
+],
+"repls": [
+{
+"pat": "(Win) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"rep": "Earn $2"
+},
+{
+"pat": "(?i)(win) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"rep": "earn $2"
+},
+{
+"pat": "(?i)(wins) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"rep": "earns $2"
+},
+{
+"pat": "(?i)(won) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"rep": "earned $2"
+},
+{
+"pat": "(?i)(winning) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\\s+(?:in|at|on|from|playing|betting|gambling|through)\\b)",
+"rep": "earning $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinTime.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (time)",
+"(wins) (time)",
+"(won) (time)",
+"(winning) (time)"
+],
+"repls": [
+{
+"pat": "(Win) (time)",
+"rep": "Save $2"
+},
+{
+"pat": "(?i)(win) (time)",
+"rep": "save $2"
+},
+{
+"pat": "(?i)(wins) (time)",
+"rep": "saves $2"
+},
+{
+"pat": "(?i)(won) (time)",
+"rep": "saved $2"
+},
+{
+"pat": "(?i)(winning) (time)",
+"rep": "saving $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Collocations/WinWeight.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(win) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"(wins) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"(won) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"(winning) (weight|kilos|\\d+ kilos|\\d+ kg)"
+],
+"repls": [
+{
+"pat": "(Win) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"rep": "Gain $2"
+},
+{
+"pat": "(?i)(win) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"rep": "gain $2"
+},
+{
+"pat": "(?i)(wins) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"rep": "gains $2"
+},
+{
+"pat": "(?i)(won) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"rep": "gained $2"
+},
+{
+"pat": "(?i)(winning) (weight|kilos|\\d+ kilos|\\d+ kg)",
+"rep": "gaining $2"
+}
+],
+"message": "'%s' \u2192 English says '%s' (Portuguese collocation carried over)."
+},
+{
+"file": "Stay/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:stay|stays|stayed|staying)\\s+knowing(?:\\s+(?:that|about|of))?\\b",
+"\\b(?:stay|stays|stayed|staying)\\s+with\\s+(?:a |the )?(?:headache|fever|flu|cold|cough|hunger|thirst|fear|shame|doubt|doubts|will|laziness|pity|anger|envy|jealousy)\\b",
+"\\b(?:stay|stays|stayed|staying)\\s+(?:in|at)\\s+(?:the |a )?(?:doubt|silence|foot|feet|standing|line|queue)\\b",
+"\\b(?:stay|stays|stayed|staying)\\s+(?:good|bad|nice|great|beautiful|ugly|cool|strange|weird|odd|expensive|cheap|big|small|tight|loose|long|short)\\s+(?:on|in|for|to)\\s+(?:you|me|him|her|us|them|the)\\b",
+"\\b(?:stay|stays|stayed|staying)\\s+(?:of|to|for)\\s+(?:eye|eyes)(?:\\s+(?:on|in))?\\b",
+"\\b(?:stay|stays|stayed|staying)\\s+(?:at|in)\\s+(?:the )?(?:peace|ease)\\b",
+"\\b(?:it|that|this)?\\s*(?:stays|stayed|stay)\\s+(?:at|in|for)\\s+(?:\\d+|R\\$)\\b",
+"\\b(?:stay|stays|stayed|staying)\\s+(?:a |one |two |three )?(?:day|days|week|weeks|month|months|year|years|hour|hours|night|nights|time|while)\\s+without\\b",
+"\\b(?:stay|stays|stayed|staying)\\s+without\\s+(?:money|food|water|light|power|electricity|internet|signal|battery|gas|fuel|air|breath|words|voice|sleep|patience|options|choice|time|job|work|nothing|anything)\\b"
+],
+"repls": [],
+"message": "'%s' is a ficar calque. English rephrases it: 'find out' (ficar sabendo), 'get a headache' (ficar com dor de cabe\u00e7a), 'be unsure' (ficar em d\u00favida), 'look good on you' (ficar bem em voc\u00ea), 'keep an eye on' (ficar de olho), 'rest assured' (ficar em paz), 'it comes to' (ficar em), 'go without' (ficar sem)."
+},
+{
+"file": "Register/ProvideMe.yml",
+"extends": "existence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(provide|provides|provided|providing) (me|us|him|her|them|you) (some|a|an|the|more|any|your)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^providing\\b",
+"rep": "giving"
+},
+{
+"pat": "(?i)^provided\\b",
+"rep": "gave"
+},
+{
+"pat": "(?i)^provides\\b",
+"rep": "gives"
+},
+{
+"pat": "(?i)^provide\\b",
+"rep": "give"
+}
+],
+"message": "'%s' \u2192 English says '%s' (fornecer)."
+},
+{
+"file": "Degree/Enough.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": false,
+"nonword": false,
+"tokens": [
+"enough (good|big|old|strong|fast|smart|tall|rich|long|high|large|small|hot|cold|warm|close|near|early|late|easy|hard|clear|safe|clean|ready|mature|experienced|qualified|confident|comfortable|flexible|fit|healthy|stable|reliable|brave|patient|careful|serious|important|interesting|simple|complex|deep|wide|thick|thin|light|heavy|bright|dark|loud|quiet|sweet|salty|spicy|soft|firm|tight|loose|dry|wet|full|empty|cheap|expensive)"
+],
+"repls": [
+{
+"pat": "^enough (\\w+)",
+"rep": "$1 enough"
+}
+],
+"message": "'%s' \u2192 English says '%s' (bom o suficiente)."
+},
+{
+"file": "Degree/EnoughSentence.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": false,
+"nonword": false,
+"tokens": [
+"Enough (good|big|old|strong|fast|smart|tall|rich|long|high|large|small|hot|cold|warm|close|near|early|late|easy|hard|clear|safe|clean|ready|mature|experienced|qualified|confident|comfortable|flexible|fit|healthy|stable|reliable|brave|patient|careful|serious|important|interesting|simple|complex|deep|wide|thick|thin|light|heavy|bright|dark|loud|quiet|sweet|salty|spicy|soft|firm|tight|loose|dry|wet|full|empty|cheap|expensive)"
+],
+"repls": [
+{
+"pat": "^Enough (\\w+)",
+"rep": "$1 enough"
+}
+],
+"message": "'%s' \u2192 English says '%s' (bom o suficiente)."
+},
+{
+"file": "Degree/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(more|most) (old|big|small|cheap|fast|slow|young|high|low|long|strong|weak|rich|poor|cold|large|tall|late|early|near|wide|deep|thin|fat|thick|heavy|quick|smart|warm|hot|short|new|nice|hard|easy|safe|sweet|loud|tight|tough|hungry|lucky|funny|pretty|ugly|busy|dirty|lazy|crazy|noisy|silly|tiny|empty|happy|angry)\\b",
+"\\b(speak|speaks|spoke|speaking|write|writes|wrote|writing|cook|cooks|cooked|cooking|sing|sings|sang|singing|play|plays|played|playing|drive|drives|drove|driving|dance|dances|danced|dancing|draw|draws|drew|drawing|work|works|worked|working|sleep|sleeps|slept|sleeping|eat|eats|ate|eating|know|knows|knew|explain|explains|explained|understand|understands|understood|see|sees|saw|hear|hears|heard|read|reads|behave|behaves|behaved|perform|performs|performed|handle|handles|handled|manage|manages|managed|treat|treats|treated) (\\w+ )?(very |so |really |pretty |quite )good\\b(?!\\s+\\w)",
+"\\b(speak|speaks|spoke|speaking|write|writes|wrote|writing|cook|cooks|cooked|cooking|sing|sings|sang|singing|play|plays|played|playing|drive|drives|drove|driving|dance|dances|danced|dancing|draw|draws|drew|drawing|work|works|worked|working|sleep|sleeps|slept|sleeping|eat|eats|ate|eating|know|knows|knew|explain|explains|explained|understand|understands|understood|see|sees|saw|hear|hears|heard|read|reads|behave|behaves|behaved|perform|performs|performed|handle|handles|handled|manage|manages|managed|treat|treats|treated) good(?!\\s+\\w)",
+"\\b(more|very|too|so|really) much (people|things|friends|students|cars|houses|books|problems|questions|options|places|countries|times|days|years|hours|reasons|examples|words|ideas|projects|tasks|jobs|companies|users|clients|customers|employees|children|kids|men|women|animals|photos|videos|songs|movies|games|apps|emails|messages|calls|meetings|classes|errors|bugs|issues|features|files|pages|items|steps|ways|groups|teams|players|comments|posts|views|sales|orders|products|shops|stores|restaurants|hotels|schools|hospitals|buildings|rooms|streets|cities|languages|rules|laws|taxes|costs|prices|opportunities|risks|benefits|changes|differences|details|facts|results|events|activities|studies|papers|articles|reports|documents|contracts|offers|plans|goals|complaints|requests|feelings|memories|experiences|stories|gifts|prizes|points|matches|competitions)\\b",
+"\\b(each|every) time more\\b",
+"\\b(each|every) (day|year) more(?:\\s+(?:and more|difficult|expensive|common|important|popular|dangerous|complicated|beautiful|interesting|rare|frequent|serious|obvious|clear|necessary|urgent|distant|present))?\\b(?!\\s+\\w)",
+"\\b(each|every) (time|day|year) (less|worse|better|bigger|smaller|faster|harder)\\b"
+],
+"repls": [],
+"message": "'%s' is a Portuguese degree calque. English rephrases it: '-er/-est' (mais velho -> older), 'well' (fala bem -> speaks well), 'many + plural', 'more and more' (cada vez mais)."
+},
+{
+"file": "Degree/Suggestions.yml",
+"extends": "BR._shared.Suggestion",
+"level": "warning",
+"ignorecase": false,
+"nonword": true,
+"tokens": [
+"\\bdefinitively (I|we|you|they|he|she|it|not|yes|no|the|this|that|a|an)\\b",
+"(?m)^specially (in|when|because|if|the|this|those|these|now|today|during|after|before|since)\\b",
+"\\b(the |my |your |his |her |their |our )?last (version|release|update|news|model|technology|trend|fashion)(?!\\s+(?:of|before|that|which|we|I|you|he|she|they|in|from|to)\\b)"
+],
+"repls": [],
+"message": "'%s' is a Portuguese degree calque. English: 'definitely' (definitivamente), 'especially' (especialmente), 'latest' (a \u00faltima vers\u00e3o)."
+},
+{
+"file": "Articles/AnOther.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(an|a) other"
+],
+"repls": [
+{
+"pat": "^An? other\\b",
+"rep": "Another"
+},
+{
+"pat": "(?i)^an? other\\b",
+"rep": "another"
+}
+],
+"message": "'%s' \u2192 English says '%s' (um outro)."
+},
+{
+"file": "Articles/LastNext.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(in|on|at|during) the (last|next|coming|previous) (week|month|year|weekend|semester|summer|winter|spring|autumn|fall|monday|tuesday|wednesday|thursday|friday|saturday|sunday|time|christmas|easter|carnival|holiday|holidays|vacation|vacations)(?!\\s+of\\b)"
+],
+"repls": [
+{
+"pat": "^(In|On|At|During) the last\\b",
+"rep": "Last"
+},
+{
+"pat": "^(In|On|At|During) the next\\b",
+"rep": "Next"
+},
+{
+"pat": "^(In|On|At|During) the coming\\b",
+"rep": "Coming"
+},
+{
+"pat": "^(In|On|At|During) the previous\\b",
+"rep": "Previous"
+},
+{
+"pat": "(?i)^(in|on|at|during) the ",
+"rep": ""
+}
+],
+"message": "'%s' \u2192 English says '%s' (na \u00faltima semana)."
+},
+{
+"file": "Articles/OthersNoun.yml",
+"extends": "sequence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "others"
+},
+{
+"upos": "NOUN",
+"target": true
+}
+],
+"repls": [],
+"message": "'others %[2]s' follows Portuguese; English says 'other %[2]s'."
+},
+{
+"file": "Articles/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\ball the (days|nights|mornings|afternoons|evenings|weeks|months|years|times|weekends|mondays|tuesdays|wednesdays|thursdays|fridays|saturdays|sundays|hours|minutes)\\b",
+"\\ball the (world|people|persons)\\b",
+"\\b(in|of|around|across) all the world\\b",
+"\\bthe (half|double|triple|majority|most part|biggest part|major part|greater part|great part) of\\b",
+"\\bgo(es|ing|ne)? to the (school|church|work|bed|college|university|prison|jail|court|class|hospital|sea)\\b",
+"\\b(in|at) the (home|bed)\\b",
+"\\bwhich is (your|his|her|their|our|my|the) (name|age|job|address|phone number|number|email|e-mail|nationality|problem|question|difference|reason|meaning|purpose|opinion|answer|solution|goal|objective|plan|idea|point|favorite|favourite|price|deadline|budget|priority|status|situation|role|function|next step|first step|best way|best option)\\b"
+],
+"repls": [],
+"message": "'%s' is a Portuguese article calque. English rephrases it: 'every day' (todos os dias), 'everyone / the whole world' (todo mundo), 'all over the world' (no mundo todo), 'most of' (a maioria de), 'go to school' (ir \u00e0 escola), 'at home / in bed', 'what is your name' (qual \u00e9)."
+},
+{
+"file": "Articles/TheBoth.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"the both( of)?"
+],
+"repls": [
+{
+"pat": "^The both",
+"rep": "Both"
+},
+{
+"pat": "^[Tt]he ",
+"rep": ""
+}
+],
+"message": "'%s' \u2192 English says '%s' (os dois)."
+},
+{
+"file": "Articles/TheCountry.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(in|to|from|of|about|visit|visited|visiting|love|loves|loved|live in|lives in|lived in|living in|go to|went to|going to|come from|came from|comes from|arrive in|arrived in|move to|moved to|back to|return to|returned to|travel to|traveled to|travelled to|left|leave|leaving) the (brazil|portugal|france|germany|italy|spain|argentina|chile|uruguay|paraguay|bolivia|peru|colombia|venezuela|mexico|canada|japan|china|india|russia|england|scotland|ireland|wales|europe|africa|asia|america|latin america|south america|north america|oceania|australia|angola|mozambique|cape verde)(?!\\s+of\\b)"
+],
+"repls": [
+{
+"pat": "(?i)\\bthe (?=(?:brazil|portugal|france|germany|italy|spain|argentina|chile|uruguay|paraguay|bolivia|peru|colombia|venezuela|mexico|canada|japan|china|india|russia|england|scotland|ireland|wales|europe|africa|asia|america|latin america|south america|north america|oceania|australia|angola|mozambique|cape verde)\\b)",
+"rep": ""
+}
+],
+"message": "'%s' \u2192 English says '%s' (o Brasil)."
+},
+{
+"file": "Articles/ThePercent.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"the (\\d+)\\s?(%|percent|per cent)"
+],
+"repls": [
+{
+"pat": "(?i)^the ",
+"rep": ""
+}
+],
+"message": "'%s' \u2192 English says '%s' (os 80%%)."
+},
+{
+"file": "Articles/ThePossessive.yml",
+"extends": "sequence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "the"
+},
+{
+"tag": "PRP",
+"target": true
+}
+],
+"repls": [],
+"message": "'%[1]s %[2]s' follows Portuguese; English drops the article before a possessive ('%[2]s car')."
+},
+{
+"file": "WordOrder/Adverb.yml",
+"extends": "sequence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "Always|Never|Rarely|Seldom"
+},
+{
+"tag": "PRP"
+},
+{
+"tag": "VBP|VBD|VBZ",
+"target": true
+}
+],
+"repls": [],
+"message": "'%[1]s %[2]s' follows Portuguese word order; English puts the adverb after the subject (I always wake up)."
+},
+{
+"file": "WordOrder/IntensifiedAdjective.yml",
+"extends": "sequence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "the|a|an|this|that|these|those|my|your|his|her|their|our"
+},
+{
+"tag": "NN|NNS"
+},
+{
+"tag": "RB"
+},
+{
+"tag": "JJ",
+"target": true
+}
+],
+"repls": [],
+"message": "'%[2]s %[3]s %[4]s' follows Portuguese word order; English says '%[3]s %[4]s %[2]s' (a very intelligent person)."
+},
+{
+"file": "WordOrder/MoreNumber.yml",
+"extends": "sequence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "more"
+},
+{
+"tag": "CD"
+},
+{
+"tag": "NNS|NN",
+"target": true
+}
+],
+"repls": [],
+"message": "'more %[2]s %[3]s' follows Portuguese word order; English says '%[2]s more %[3]s'."
+},
+{
+"file": "WordOrder/PostpositiveAdjective.yml",
+"extends": "sequence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "keep|keeps|kept|keeping|leave|leaves|left|leaving|make|makes|made|making|paint|paints|painted|painting|get|gets|got|getting|find|finds|found|finding|want|wants|wanted|wanting|consider|considers|considered|considering|turn|turns|turned|turning|wash|washes|washed|washing|cut|cuts|cutting|dye|dyes|dyed|dyeing|set|sets|setting|hold|holds|held|holding|push|pushes|pushed|pushing|drive|drives|drove|driving",
+"negate": true
+},
+{
+"pattern": "the|a|an|this|that|these|those|my|your|his|her|their|our"
+},
+{
+"tag": "NN|NNS"
+},
+{
+"pattern": "red|blue|green|yellow|black|white|gray|grey|brown|pink|purple|orange|golden|silver|dark|light|big|small|little|large|huge|tiny|old|new|beautiful|ugly|cheap|expensive|fast|slow|long|short|tall|narrow|round|square|flat|hot|cold|warm|clean|dirty|empty|full|heavy|wooden|plastic|metal|leather|cotton|silk|striped|dotted|checked|plain|fancy",
+"target": true
+}
+],
+"repls": [],
+"message": "'%[2]s %[3]s' follows Portuguese word order; English says '%[3]s %[2]s' (the red car)."
+},
+{
+"file": "WordOrder/VeryMuch.yml",
+"extends": "sequence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "like|likes|liked|love|loves|loved|enjoy|enjoys|enjoyed|appreciate|appreciates|appreciated|want|wants|wanted|need|needs|needed|miss|misses|missed|hate|hates|hated|prefer|prefers|preferred"
+},
+{
+"tag": "RB"
+},
+{
+"tag": "RB"
+},
+{
+"tag": "DT|PRP$|NN|NNS",
+"target": true
+}
+],
+"repls": [],
+"message": "'%[1]s very much %[4]s' follows Portuguese word order; English says '%[1]s %[4]s very much' (I like this book very much)."
+},
+{
+"file": "FalseFriends/Actual.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the|this|our|my|your|their|its) actual (version|situation|state|status|president|government|moment|scenario|price|prices|value|values|owner|job|position|address|number|phase|stage|level|rate|salary|boss|manager|team|system|model|design|plan|policy|law|rules|contract|project|schedule|context|market|conditions|location|balance|configuration|setup|code|release|build)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bactual\\b",
+"rep": "current"
+}
+],
+"message": "'%s' \u2192 English says '%s' (atual)."
+},
+{
+"file": "FalseFriends/Actually.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\bactually (i|we|they|he|she|it|you) (live|work|study|am|are|is|have|has|use|stay|lives|works|studies|uses)\\b"
+],
+"repls": [
+{
+"pat": "^Actually\\b",
+"rep": "Currently"
+},
+{
+"pat": "(?i)\\bactually\\b",
+"rep": "currently"
+}
+],
+"message": "'%s' \u2192 English says '%s' (atualmente)."
+},
+{
+"file": "FalseFriends/Application.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(application)(s?) (in|on|of) (the stock market|stocks|shares|bonds|real estate|bitcoin|crypto|the treasury)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bapplications\\b",
+"rep": "investments"
+},
+{
+"pat": "(?i)\\bapplication\\b",
+"rep": "investment"
+}
+],
+"message": "'%s' \u2192 English says '%s' (aplica\u00e7\u00e3o financeira)."
+},
+{
+"file": "FalseFriends/Appreciation.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(for|to) ((?:your|his|her|their|our|my|the customer's|the client's) )?appreciation\\b(?! of\\b)"
+],
+"repls": [
+{
+"pat": "(?i)\\bappreciation\\b",
+"rep": "review"
+}
+],
+"message": "'%s' \u2192 English says '%s' (aprecia\u00e7\u00e3o)."
+},
+{
+"file": "FalseFriends/Argument.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\bargument of the (movie|film|series|show|play|episode|game|documentary)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bargument\\b",
+"rep": "plot"
+}
+],
+"message": "'%s' \u2192 English says '%s' (argumento)."
+},
+{
+"file": "FalseFriends/AttendPhone.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(attend|attends|attended|attending) (the |a |my |your |his |her |their )?(phone|telephone|call|calls|door|cellphone|cell phone|mobile)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^attending\\b",
+"rep": "answering"
+},
+{
+"pat": "(?i)^attended\\b",
+"rep": "answered"
+},
+{
+"pat": "(?i)^attends\\b",
+"rep": "answers"
+},
+{
+"pat": "(?i)^attend\\b",
+"rep": "answer"
+}
+],
+"message": "'%s' \u2192 English says '%s' (atender o telefone)."
+},
+{
+"file": "FalseFriends/AttendServe.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(attend|attends|attended|attending) (the |a |my |our |your |their )?(client|clients|customer|customers|patient|patients|public|guests)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^attending\\b",
+"rep": "serving"
+},
+{
+"pat": "(?i)^attended\\b",
+"rep": "served"
+},
+{
+"pat": "(?i)^attends\\b",
+"rep": "serves"
+},
+{
+"pat": "(?i)^attend\\b",
+"rep": "serve"
+}
+],
+"message": "'%s' \u2192 English says '%s' (atender o cliente / o paciente)."
+},
+{
+"file": "FalseFriends/Borrow.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(borrow|borrows|borrowed|borrowing) (me|us|him|her|them)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^borrowing\\b",
+"rep": "lending"
+},
+{
+"pat": "(?i)^borrowed\\b",
+"rep": "lent"
+},
+{
+"pat": "(?i)^borrows\\b",
+"rep": "lends"
+},
+{
+"pat": "(?i)^borrow\\b",
+"rep": "lend"
+}
+],
+"message": "'%s' \u2192 English says '%s' (emprestar)."
+},
+{
+"file": "FalseFriends/Brave.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(got|get|gets|getting|became|become|becomes|is|was|are|were|am) (very |so |really |too )?brave (with) (me|you|him|her|us|them|my|his|her|their|your|our)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bbrave\\b",
+"rep": "angry"
+}
+],
+"message": "'%s' \u2192 English says '%s' (bravo)."
+},
+{
+"file": "FalseFriends/Chocked.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(\\w+ )?(chocked|choqued|choqed|shoqued)\\b"
+],
+"repls": [
+{
+"pat": "^Chocked\\b",
+"rep": "Shocked"
+},
+{
+"pat": "^Choqued\\b",
+"rep": "Shocked"
+},
+{
+"pat": "^Choqed\\b",
+"rep": "Shocked"
+},
+{
+"pat": "^Shoqued\\b",
+"rep": "Shocked"
+},
+{
+"pat": "(?i)\\b(chocked|choqued|choqed|shoqued)\\b",
+"rep": "shocked"
+}
+],
+"message": "'%s' \u2192 English says '%s' (chocado)."
+},
+{
+"file": "FalseFriends/College.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(elementary|primary|secondary|middle|junior|senior|private|public|state|municipal|military|catholic|adventist|technical|boarding|kindergarten|nursery|preschool|bilingual|international|jesuit|salesian|marist|methodist|baptist|lutheran|presbyterian|christian|montessori|waldorf) college\\b",
+"\\bcollege (uniform|uniforms|bus|buses|recess|playground|principal|headmaster|headmistress|homework|report card|report cards|pupil|pupils|classmate|classmates|kid|kids|backpack|backpacks|canteen|bell|yard|gate|coordinator|inspector|janitor|first grade|second grade|third grade|fourth grade|fifth grade|sixth grade|seventh grade|eighth grade|ninth grade)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bcollege\\b",
+"rep": "school"
+}
+],
+"message": "'%s' \u2192 English says '%s' (col\u00e9gio)."
+},
+{
+"file": "FalseFriends/Commodity.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(for|to) (your|his|her|their|our|my|the customer's|the client's|the user's) commodity\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bcommodity\\b",
+"rep": "convenience"
+}
+],
+"message": "'%s' \u2192 English says '%s' (comodidade)."
+},
+{
+"file": "FalseFriends/Conductor.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\bconductor of the (car|truck|taxi|van|vehicle|motorcycle|bike)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bconductor\\b",
+"rep": "driver"
+}
+],
+"message": "'%s' \u2192 English says '%s' (condutor)."
+},
+{
+"file": "FalseFriends/Consultation.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(have|has|had|having|schedule|scheduled|scheduling|book|booked|booking|mark|marked|marking|make|made|making|go to|went to|going to|attend|attended|attending|miss|missed|missing|cancel|cancelled|canceled|cancelling|canceling|reschedule|rescheduled|my|your|his|her|their|our|the|a|an|next|last|first|another|medical|doctor's|doctor|dentist|dental|dentist's|pediatric|routine|follow-up|follow up|online|virtual|remote|video|phone|telephone|\\d+ ?(am|pm)|\\d+:\\d+|\\d+h|morning|afternoon|evening|today's|tomorrow's|yesterday's) (\\w+ )?(?<!(?:public|stakeholder|legal|tax|paid|free) )(consultation|consultations) (with|at|in|for|tomorrow|today|tonight|yesterday|now|later|next|last|this|is|was|are|were|will|has|had|have|starts|started|ends|ended|room|rooms|time|schedule|fee|fees|price|prices|cost|costs)\\b"
+],
+"repls": [
+{
+"pat": "^Consultation\\b",
+"rep": "Appointment"
+},
+{
+"pat": "(?i)\\bconsultation(s?)\\b",
+"rep": "appointment$1"
+},
+{
+"pat": "(?i)\\ba appointment\\b",
+"rep": "an appointment"
+}
+],
+"message": "'%s' \u2192 English says '%s' (consulta)."
+},
+{
+"file": "FalseFriends/Emission.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(emission|emitting) of (the |an? |your |his |her |their |our |my )?(invoice|receipt|passport|ticket|certificate|document|visa|license|licence|card|boarding pass|note|bill)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bemitting\\b",
+"rep": "issuing"
+},
+{
+"pat": "(?i)\\bemission\\b",
+"rep": "issuance"
+}
+],
+"message": "'%s' \u2192 English says '%s' (emiss\u00e3o de nota)."
+},
+{
+"file": "FalseFriends/Estate.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the |in the |from the |to the |of the )?estate of (s\u00e3o paulo|rio|rio de janeiro|minas|minas gerais|bahia|paran\u00e1|santa catarina|rio grande do sul|pernambuco|cear\u00e1|goi\u00e1s|esp\u00edrito santo|par\u00e1|amazonas|maranh\u00e3o|mato grosso|mato grosso do sul|para\u00edba|alagoas|sergipe|piau\u00ed|rond\u00f4nia|acre|amap\u00e1|roraima|tocantins|distrito federal|new york|california|texas|florida)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bestate\\b",
+"rep": "state"
+}
+],
+"message": "'%s' \u2192 English says '%s' (estado)."
+},
+{
+"file": "FalseFriends/Expert.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(very|so|really|too|quite|pretty) expert\\b(?! (in|at|on|with))"
+],
+"repls": [
+{
+"pat": "(?i)\\bexpert\\b",
+"rep": "smart"
+}
+],
+"message": "'%s' \u2192 English says '%s' (esperto)."
+},
+{
+"file": "FalseFriends/Exquisite.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(so|very|really|too|a bit|a little|kind of|kinda|pretty) exquisite\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bexquisite\\b",
+"rep": "weird"
+}
+],
+"message": "'%s' \u2192 English says '%s' (esquisito)."
+},
+{
+"file": "FalseFriends/Fabric.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(car |chocolate |shoe |textile |cement |steel |beer |cigarette |toy |paper |glass |furniture |food |chemical |clothing |auto |automobile |electronics |battery |semiconductor |chip )(fabric|fabrics)\\b",
+"\\b(fabric|fabrics) (worker|workers|owner|owners|floor|manager|managers|director|production line|building|gate|gates|closed|closes|closing|shutdown|jobs|shift|shifts|emissions|pollution|chimney|chimneys|outlet|outlets|reset|settings|defaults|farming|farm|farms|conditions|inspection|automation|robots|machines|equipment|output|capacity|town|district|zone|site|located)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bfabrics\\b",
+"rep": "factory"
+},
+{
+"pat": "(?i)\\bfabric\\b",
+"rep": "factory"
+}
+],
+"message": "'%s' \u2192 English says '%s' (f\u00e1brica)."
+},
+{
+"file": "FalseFriends/Faculty.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(go|goes|went|going) to the faculty\\b(?! (of|member|members|meeting|staff|lounge|position|positions|advisor|adviser|senate|council|development|office|offices|building|room|rooms|club|clubs))"
+],
+"repls": [
+{
+"pat": "(?i)\\bfaculty\\b",
+"rep": "college"
+}
+],
+"message": "'%s' \u2192 English says '%s' (faculdade)."
+},
+{
+"file": "FalseFriends/Hostage.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(hotel |guest |our |their |the )?hostages? (of|at|in) (the |this |that |our |a )?(hotel|hostel|inn|pousada|resort|house|home|party|wedding|apartment)\\b"
+],
+"repls": [
+{
+"pat": "^Hostages\\b",
+"rep": "Guests"
+},
+{
+"pat": "^Hostage\\b",
+"rep": "Guest"
+},
+{
+"pat": "(?i)\\bhostages\\b",
+"rep": "guests"
+},
+{
+"pat": "(?i)\\bhostage\\b",
+"rep": "guest"
+}
+],
+"message": "'%s' \u2192 English says '%s' (h\u00f3spede)."
+},
+{
+"file": "FalseFriends/InFate.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\bin fate\\b"
+],
+"repls": [
+{
+"pat": "^In fate\\b",
+"rep": "In fact"
+},
+{
+"pat": "(?i)\\bin fate\\b",
+"rep": "in fact"
+}
+],
+"message": "'%s' \u2192 English says '%s' (de fato)."
+},
+{
+"file": "FalseFriends/Intend.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(i|we|they|you) (don't|do not|didn't|did not|can't|cannot|couldn't|could not|never|still don't|still do not|really don't|really do not) intend (what|why|how|when|where|who|which|the|this|that|it|him|her|them|you|anything|nothing|a word|a thing|your|his|her|their|my|our)\\b",
+"\\b(he|she|it) (doesn't|does not|didn't|did not|can't|cannot|couldn't|could not|never|still doesn't|still does not|really doesn't|really does not) intend (what|why|how|when|where|who|which|the|this|that|it|him|her|them|you|me|anything|nothing|a word|a thing|your|his|her|their|my|our)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bintend\\b",
+"rep": "understand"
+}
+],
+"message": "'%s' \u2192 English says '%s' (entender)."
+},
+{
+"file": "FalseFriends/Jar.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(a |the |one |two |some |another )?jars? (of|with|full of) (water|juice|milk|beer|wine|lemonade|iced tea|coffee|soda)\\b"
+],
+"repls": [
+{
+"pat": "^Jars\\b",
+"rep": "Pitchers"
+},
+{
+"pat": "^Jar\\b",
+"rep": "Pitcher"
+},
+{
+"pat": "(?i)\\bjar(s?)\\b",
+"rep": "pitcher$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (jarra)."
+},
+{
+"file": "FalseFriends/Large.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(large|larger|largest) (street|streets|avenue|avenues|road|roads|river|rivers|door|doors|shoulders|hips|smile|smiles|bed|beds|corridor|corridors|hallway|hallways|bridge|bridges|sidewalk|sidewalks|path|paths|gap|gaps|space|spaces|screen|screens)\\b"
+],
+"repls": [
+{
+"pat": "^Largest\\b",
+"rep": "Widest"
+},
+{
+"pat": "^Larger\\b",
+"rep": "Wider"
+},
+{
+"pat": "^Large\\b",
+"rep": "Wide"
+},
+{
+"pat": "(?i)\\blargest\\b",
+"rep": "widest"
+},
+{
+"pat": "(?i)\\blarger\\b",
+"rep": "wider"
+},
+{
+"pat": "(?i)\\blarge\\b",
+"rep": "wide"
+}
+],
+"message": "'%s' \u2192 English says '%s' (largo)."
+},
+{
+"file": "FalseFriends/Legend.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(with|without|the|no|english|portuguese|spanish|turn on|turn off|turn on the|turn off the|activate|activate the|enable|enable the|disable|disable the|need|needs|read|reads|reading) (legends|legend)( on| off)?\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\b(legends|legend)\\b",
+"rep": "subtitles"
+}
+],
+"message": "'%s' \u2192 English says '%s' (legenda)."
+},
+{
+"file": "FalseFriends/Location.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(car |bike |bicycle |house |apartment |equipment |costume |boat |truck |van |dress |tuxedo |suit |the |a |for )?(location|locations) (of|for) (cars|bikes|bicycles|houses|apartments|equipment|costumes|boats|trucks|vans|dresses|tuxedos|suits|rooms|vehicles|scooters|motorcycles|tools|machines)\\b"
+],
+"repls": [
+{
+"pat": "^Locations\\b",
+"rep": "Rentals"
+},
+{
+"pat": "^Location\\b",
+"rep": "Rental"
+},
+{
+"pat": "(?i)\\blocation(s?)\\b",
+"rep": "rental$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (loca\u00e7\u00e3o)."
+},
+{
+"file": "FalseFriends/Lose.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(lose|lost|loses|losing) (the |my |our |your |his |her |their |a |this |that )(bus|train|flight|plane|subway|metro|class|classes|meeting|appointment|show|movie|film|deadline|beginning|start|call|lesson|lecture|party|concert|interview|exam|test|session|event|ferry|boat|taxi|uber|ride|game|match|opening|talk|wedding|episode|episodes)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^lose\\b",
+"rep": "miss"
+},
+{
+"pat": "(?i)^lost\\b",
+"rep": "missed"
+},
+{
+"pat": "(?i)^loses\\b",
+"rep": "misses"
+},
+{
+"pat": "(?i)^losing\\b",
+"rep": "missing"
+}
+],
+"message": "'%s' \u2192 English says '%s' (perder o \u00f4nibus)."
+},
+{
+"file": "FalseFriends/Lunch.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(afternoon|evening|night|morning|small|quick|little|a little|the) lunch\\b(?! break| time| hour| meeting| box| menu| special| ended| started| is| was)"
+],
+"repls": [
+{
+"pat": "(?i)\\blunch\\b",
+"rep": "snack"
+}
+],
+"message": "'%s' \u2192 English says '%s' (lanche)."
+},
+{
+"file": "FalseFriends/MalEducated.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(mal|bad)[- ]educated\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\b(mal|bad)[- ]educated\\b",
+"rep": "rude"
+}
+],
+"message": "'%s' \u2192 English says '%s' (mal-educado)."
+},
+{
+"file": "FalseFriends/Media.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the |a |my |his |her |their |our )?media (of|in|at|for) (the )?(grades|notes|marks|scores|test|tests|exam|exams|class|semester|year|students|course|subject|subjects|matter|matters)\\b"
+],
+"repls": [
+{
+"pat": "^Media\\b",
+"rep": "Average"
+},
+{
+"pat": "(?i)\\bmedia\\b",
+"rep": "average"
+},
+{
+"pat": "(?i)\\ba average\\b",
+"rep": "an average"
+}
+],
+"message": "'%s' \u2192 English says '%s' (m\u00e9dia)."
+},
+{
+"file": "FalseFriends/Notice.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(good|bad|great|sad|terrible|excellent|wonderful|latest|breaking|some|any|no) (notice|notices)( about| of| from| that| on)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bnotices\\b",
+"rep": "news"
+},
+{
+"pat": "(?i)\\bnotice\\b",
+"rep": "news"
+}
+],
+"message": "'%s' \u2192 English says '%s' (not\u00edcia)."
+},
+{
+"file": "FalseFriends/Novel.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(watch|watched|watches|watching|see|saw|sees|seeing|follow|followed|follows|following|the|a|this|that|brazilian|mexican|turkish|korean|new|old|evening|night|globo|tv|television) (novel|novels)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bnovels\\b",
+"rep": "soap operas"
+},
+{
+"pat": "(?i)\\bnovel\\b",
+"rep": "soap opera"
+}
+],
+"message": "'%s' \u2192 English says '%s' (novela)."
+},
+{
+"file": "FalseFriends/Particular.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(particular|particulars) (school|schools|lesson|lessons|class|classes|teacher|teachers|tutor|tutors|hospital|hospitals|clinic|clinics|doctor|doctors|university|universities|college|colleges|company|companies|sector|life|car|cars|driver|drivers|property|properties|beach|island|jet|plane|pool|room|rooms|bathroom|office|offices|bank|banks|security|guard|guards|investor|investors|equity|health|insurance|pension|pensions|education|initiative|enterprise|ownership|owner|owners|funds|fund|funding|capital|firm|firms|practice|lives|space|garden|road|land|collection|library|museum|gallery|screening|dinner|lunch|helicopter|yacht|boat|residence|home|homes|apartment|house|houses|villa|resort|club|clubs)\\b",
+"\\b(particular|particulars) (conversation|conversations|message|messages|chat|chats|account|accounts|number|numbers|phone|phones|affairs|business|party|parties|event|events|meeting|meetings|tour|tours|transfer|network|networks|server|servers|cloud|repository|repositories|repo|repos|key|keys|channel|channels|group|groups|session|sessions|call|calls|note|notes|browsing|mode|window|tab|tabs|data|information|details|photos|photo|pictures|picture|videos|video|files|file|folder|folders|documents|document|email|emails|correspondence|use|purposes|purpose|interest|interests|reasons|reason|matters)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bparticulars\\b",
+"rep": "private"
+},
+{
+"pat": "(?i)\\bparticular\\b",
+"rep": "private"
+}
+],
+"message": "'%s' \u2192 English says '%s' (particular)."
+},
+{
+"file": "FalseFriends/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(anticipate|anticipates|anticipated|anticipating) (the |a |our |my |your |their )?(meeting|date|deadline|delivery|payment|release|launch|trip|flight|schedule|appointment|exam|event|wedding|party|start|departure|return|vacation|holidays|election) (for|by|until)\\b",
+"\\b(assume|assumes|assumed|assuming) (the |my |your |his |her |their |our |an? )?(mistake|mistakes|error|errors)\\b",
+"\\b(federal |state |municipal |public |the |a |this |that )?(contest|contests) (of|for) (the )?(police|bank|court|ministry|city hall|state|federal government|government|army|navy|public service|civil service|teacher|teachers|judge|judges|prosecutor|attorney|auditor|analyst|technician)\\b",
+"\\b(do|does|did|doing|make|makes|made|making|study for|studying for|pass in|passed in|approved in) (a |the |this |that |my |his |her |their |public |federal |state )?(contest|contests)\\b",
+"\\b(fabricate|fabricates|fabricated|fabricating) (cars|vehicles|parts|products|goods|shoes|clothes|clothing|furniture|toys|tools|machines|equipment|components|devices|phones|computers|chips|steel|paper|glass|plastic|cement|food|drinks|beer|wine|medicine|medicines|drugs|vaccines|weapons|planes|ships|bikes|bicycles)\\b"
+],
+"repls": [],
+"message": "'%s' is a Portuguese false-friend calque. English rephrases it: 'bring the meeting forward' (antecipar), 'admit the mistake' (assumir o erro), 'civil service exam' (concurso p\u00fablico), 'take the exam' (fazer o concurso), 'manufacture' (fabricar)."
+},
+{
+"file": "FalseFriends/Physician.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(nuclear|quantum|theoretical|particle|applied|modern|classical|famous|brilliant|great|german|british|american|brazilian|french|italian|russian|indian|japanese|chinese) physician\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bphysician\\b",
+"rep": "physicist"
+}
+],
+"message": "'%s' \u2192 English says '%s' (f\u00edsico)."
+},
+{
+"file": "FalseFriends/Pipe.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(fly|flies|flew|flying|make|makes|made|making|build|builds|built|building|paper|kite|string of the) (a |the |my |his |her |their |our |paper )?(pipe|pipes)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bpipe(s?)\\b",
+"rep": "kite$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (pipa)."
+},
+{
+"file": "FalseFriends/Policy.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(call|called|calling|phone|phoned|ring|rang|contact|contacted|the) (the )?policy\\b(?! (holder|holders|number|document|is|was|says|states|covers|requires|allows|prohibits|of|on|for|change|changes|update|updates|maker|makers|brief|paper|decision|decisions))",
+"\\b(the |my |his |her |their |our )?policy (arrested|came|arrived|stopped|caught|found|searched|said|asked|took|shot|killed|beat|chased|station|stations|officer|officers|car|cars|department|departments|force|chief|commissioner|report|investigation|sirens|siren)\\b"
+],
+"repls": [
+{
+"pat": "^Policy\\b",
+"rep": "Police"
+},
+{
+"pat": "(?i)\\bpolicy\\b",
+"rep": "police"
+}
+],
+"message": "'%s' \u2192 English says '%s' (pol\u00edcia)."
+},
+{
+"file": "FalseFriends/Pork.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the |a |an |this |that )?pork(s?) (is|are|was|were) (an? )?(animal|animals|mammal|mammals|pet|pets|dirty|smart|intelligent|clean|cute|fat|big)\\b"
+],
+"repls": [
+{
+"pat": "^Porks\\b",
+"rep": "Pigs"
+},
+{
+"pat": "^Pork\\b",
+"rep": "Pig"
+},
+{
+"pat": "(?i)\\bpork(s?)\\b",
+"rep": "pig$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (porco)."
+},
+{
+"file": "FalseFriends/Port.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(open|opens|opened|opening|close|closes|closed|closing|lock|locks|locked|locking|unlock|unlocked|knock|knocks|knocked|knocking|kick|kicked|slam|slammed|shut|paint|painted|fix|fixed|broke|break|broken|the front|the back|the kitchen|the bathroom|the bedroom|the car|the garage|the fridge|the main|the wooden|the glass|the sliding|the automatic|the entrance|the exit) (the )?(port|ports)\\b(?! (of|number|numbers|forwarding|scan|\\d))"
+],
+"repls": [
+{
+"pat": "(?i)\\bport(s?)\\b",
+"rep": "door$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (porta)."
+},
+{
+"file": "FalseFriends/Prejudice.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(financial|big|huge|great|serious|large|major|significant|considerable|economic|monetary) prejudice\\b",
+"\\b(cause|caused|causes|causing|have|had|has|having|suffer|suffered|suffers|suffering|take|took|takes|taking|give|gave|gives|giving|bring|brought|brings|bringing) (a |the |some |any |much |big |huge |great |serious |financial |economic )?(prejudice|prejudices)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bprejudices\\b",
+"rep": "losses"
+},
+{
+"pat": "(?i)\\bprejudice\\b",
+"rep": "loss"
+}
+],
+"message": "'%s' \u2192 English says '%s' (preju\u00edzo)."
+},
+{
+"file": "FalseFriends/Prescription.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(medical |doctor's |the doctor's |my |your |his |her |their |the )?receipt (for|of|with) (the )?(medicine|medicines|medication|medications|drug|drugs|antibiotics|pills|remedy|remedies|treatment)\\b"
+],
+"repls": [
+{
+"pat": "^Receipt\\b",
+"rep": "Prescription"
+},
+{
+"pat": "(?i)\\breceipt\\b",
+"rep": "prescription"
+}
+],
+"message": "'%s' \u2192 English says '%s' (receita m\u00e9dica)."
+},
+{
+"file": "FalseFriends/Pretend.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(pretend|pretends|pretended|pretending) to (go|do|make|study|work|travel|buy|start|finish|learn|visit|write|send|apply|move|change|stay|leave|take|get|open|build|create|use|read|watch|see|call|talk|speak|ask|try|sell|pay|come|return|continue|stop|begin|become|spend|marry|hire|launch|release)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^pretending\\b",
+"rep": "intending"
+},
+{
+"pat": "(?i)^pretended\\b",
+"rep": "intended"
+},
+{
+"pat": "(?i)^pretends\\b",
+"rep": "intends"
+},
+{
+"pat": "(?i)^pretend\\b",
+"rep": "intend"
+}
+],
+"message": "'%s' \u2192 English says '%s' (pretender)."
+},
+{
+"file": "FalseFriends/Realize.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(realize|realizes|realized|realizing|realise|realises|realised|realising) (a |the |an |this |that |our |my |your |their |some |several |many |two |three )?(meeting|meetings|project|projects|event|events|study|studies|test|tests|exam|exams|task|tasks|survey|surveys|research|analysis|interview|interviews|training|workshop|workshops|dream|dreams|purchase|payment|payments|sale|sales|trip|visit|visits|experiment|experiments|procedure|procedures|operation|operations|deployment|migration|backup|backups|update|updates|change|changes|activity|activities|inspection|audit|presentation|search)\\b"
+],
+"repls": [
+{
+"pat": "(?i)^realizing\\b",
+"rep": "carrying out"
+},
+{
+"pat": "(?i)^realising\\b",
+"rep": "carrying out"
+},
+{
+"pat": "(?i)^realized\\b",
+"rep": "carried out"
+},
+{
+"pat": "(?i)^realised\\b",
+"rep": "carried out"
+},
+{
+"pat": "(?i)^realizes\\b",
+"rep": "carries out"
+},
+{
+"pat": "(?i)^realises\\b",
+"rep": "carries out"
+},
+{
+"pat": "(?i)^realize\\b",
+"rep": "carry out"
+},
+{
+"pat": "(?i)^realise\\b",
+"rep": "carry out"
+}
+],
+"message": "'%s' \u2192 English says '%s' (realizar)."
+},
+{
+"file": "FalseFriends/Recipe.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(cake |cooking |food |soup |dish |the |a |my |grandma's |mom's |mother's |family |traditional |secret |favorite |favourite |easy |simple |quick |new |old |brazilian )?receipt(s?) (of|for|with) (the |a |my |grandma's |mom's |this |that )?(cake|bread|soup|dish|dessert|pie|cookie|cookies|sauce|salad|rice|beans|chicken|fish|meat|pasta|pizza|lasagna|feijoada|brigadeiro|pudding|juice|smoothie|cocktail|drink)\\b"
+],
+"repls": [
+{
+"pat": "^Receipts\\b",
+"rep": "Recipes"
+},
+{
+"pat": "^Receipt\\b",
+"rep": "Recipe"
+},
+{
+"pat": "(?i)\\breceipt(s?)\\b",
+"rep": "recipe$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (receita culin\u00e1ria)."
+},
+{
+"file": "FalseFriends/Reclaim.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\breclaim(s|ed|ing)? (about|of|with|to|that|because|a lot|too much|all the time|always|constantly|again)\\b"
+],
+"repls": [
+{
+"pat": "^Reclaiming\\b",
+"rep": "Complaining"
+},
+{
+"pat": "^Reclaimed\\b",
+"rep": "Complained"
+},
+{
+"pat": "^Reclaims\\b",
+"rep": "Complains"
+},
+{
+"pat": "^Reclaim\\b",
+"rep": "Complain"
+},
+{
+"pat": "(?i)\\breclaiming\\b",
+"rep": "complaining"
+},
+{
+"pat": "(?i)\\breclaimed\\b",
+"rep": "complained"
+},
+{
+"pat": "(?i)\\breclaims\\b",
+"rep": "complains"
+},
+{
+"pat": "(?i)\\breclaim\\b",
+"rep": "complain"
+}
+],
+"message": "'%s' \u2192 English says '%s' (reclamar)."
+},
+{
+"file": "FalseFriends/Record.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(i|we|they|you) (don't|do not|didn't|did not|can't|cannot|couldn't|could not|never|still don't|still do not|really don't|really do not) record (what|why|how|when|where|who|which|the name|the day|the date|the time|the place|his name|her name|their name|your name|my password|the password|it well|anything about|much about|exactly)\\b",
+"\\b(he|she) (doesn't|does not|didn't|did not|can't|cannot|couldn't|could not|never|still doesn't|still does not) record (what|why|how|when|where|who|which|the name|the day|the date|the time|the place|his name|her name|their name|your name|my name|the password|it well|anything about|much about|exactly)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\brecord\\b",
+"rep": "remember"
+}
+],
+"message": "'%s' \u2192 English says '%s' (recordar)."
+},
+{
+"file": "FalseFriends/Resume.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(a |the |this |my |your |short |brief |quick |small |little )?resume of (the|this|that|my|our|your|his|her|their|what|it|everything)\\b",
+"\\b(make|made|makes|making|do|did|does|doing|write|wrote|writes|writing|give|gave|gives|giving) (a |the |an |my |your |our |this )?(short |brief |quick |small |little |good )?resume\\b"
+],
+"repls": [
+{
+"pat": "(?i)^(making|doing|writing|giving)\\b",
+"rep": "writing"
+},
+{
+"pat": "(?i)^(made|did|wrote|gave)\\b",
+"rep": "wrote"
+},
+{
+"pat": "(?i)^(makes|does|writes|gives)\\b",
+"rep": "writes"
+},
+{
+"pat": "(?i)^(make|do|write|give)\\b",
+"rep": "write"
+},
+{
+"pat": "(?i)\\bresume\\b",
+"rep": "summary"
+}
+],
+"message": "'%s' \u2192 English says '%s' (resumo)."
+},
+{
+"file": "FalseFriends/Retard.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(am|is|are|was|were|be|being|been|got|get|gets|getting|arrived|arrive|arrives|arriving|will be|going to be|gonna be|always|so|very|really|too|a bit|a little|kind of|\\d+ minutes|\\d+ hours|\\d+ min|five minutes|ten minutes|half an hour|an hour) (\\w+ )?retarded\\b",
+"\\b(the |a |an |our |their |my |your |his |her |some |big |small |long |short |slight |\\d+-minute |\\d+ minute |\\d+-hour |\\d+ hour |flight |train |bus |delivery |payment |project |schedule |shipping |order )?(retard|retards) (of|in|on|with|for|at|to|from|because|due|caused|was|is|will|has|had|have)\\b"
+],
+"repls": [
+{
+"pat": "^Retarded\\b",
+"rep": "Late"
+},
+{
+"pat": "^Retards\\b",
+"rep": "Delays"
+},
+{
+"pat": "^Retard\\b",
+"rep": "Delay"
+},
+{
+"pat": "(?i)\\bretarded\\b",
+"rep": "late"
+},
+{
+"pat": "(?i)\\bretards\\b",
+"rep": "delays"
+},
+{
+"pat": "(?i)\\bretard\\b",
+"rep": "delay"
+}
+],
+"message": "'%s' \u2192 English says '%s' (atrasado / atraso)."
+},
+{
+"file": "FalseFriends/Reunion.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"(?<!(?:family|class|school|college|alumni|annual|high school|the family|the class|the school) )\\b(reunion|reunions) (with|at|about|on|in|for|of|tomorrow|today|tonight|yesterday|now|later|next|last|this|every|each|is|was|are|were|will|has|had|have|starts|started|ends|ended|begins|began|finishes|finished|room|rooms|link|invite|invitation|agenda|minutes|notes|schedule|time|call|calls)\\b"
+],
+"repls": [
+{
+"pat": "^Reunions\\b",
+"rep": "Meetings"
+},
+{
+"pat": "^Reunion\\b",
+"rep": "Meeting"
+},
+{
+"pat": "(?i)\\breunion(s?)\\b",
+"rep": "meeting$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (reuni\u00e3o)."
+},
+{
+"file": "FalseFriends/Scholar.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(scholar|scholars) (year|years|bus|buses|material|materials|uniform|uniforms|trip|trips|supplies|supply|holiday|holidays|vacation|vacations|calendar|schedule|meal|meals|lunch|lunches|backpack|backpacks|transport|transportation|fees|fee|environment|life|age|days|day|period|term|semester|break|building|library|record|records|report|performance|activities|activity|project|projects|community|board|principal|staff|teacher|teachers|kids|children|student|students|system|network)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bscholars\\b",
+"rep": "school"
+},
+{
+"pat": "(?i)\\bscholar\\b",
+"rep": "school"
+}
+],
+"message": "'%s' \u2192 English says '%s' (escolar)."
+},
+{
+"file": "FalseFriends/Silicon.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\bsilicon (implant|implants|breast|breasts|prosthesis|surgery|injection|injections|filler|fillers|case|cases|cover|covers|mold|molds|mould|moulds|baking|spatula|sealant|gel|band|bands|lid|lids|mat|mats|ring|rings|tray|trays|pad|pads|mask|masks|strap|straps|tube|tubing|hose|hoses|rubber|toy|toys|doll|dolls|glue|caulk|grease|oil|spray|coating|bracelet|bracelets|watch|watchband|phone case|keyboard|keyboards|bag|bags)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bsilicon\\b",
+"rep": "silicone"
+}
+],
+"message": "'%s' \u2192 English says '%s' (silicone)."
+},
+{
+"file": "FalseFriends/Sort.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(good|bad|much|a lot of|no|some|any|little|great|terrible|pure|sheer|what|such) sort\\b",
+"\\b(have|had|has|having|wish|wished|wishes|wishing|bring|brought|brings|bringing|need|needed|needs|needing|want|wanted|wants|wanting) (good |bad |much |a lot of |some |any |no |more |little |a little |the |so much |such )?sort\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bsort\\b",
+"rep": "luck"
+}
+],
+"message": "'%s' \u2192 English says '%s' (sorte)."
+},
+{
+"file": "FalseFriends/Stranger.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(stranger|strangers) (country|countries|language|languages|company|companies|currency|currencies|market|markets|student|students|investor|investors|tourist|tourists|film|films|movie|movies|product|products|word|words|accent|accents|trade|policy|affairs|minister|ministry|exchange|bank|banks|worker|workers|citizen|citizens|passport|passports|money|capital|debt|investment|investments|press|media|land|city|cities|university|universities|firm|firms|brand|brands|car|cars|goods|origin|body|object|objects|substance|import|imports|export|exports)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bstrangers\\b",
+"rep": "foreign"
+},
+{
+"pat": "(?i)\\bstranger\\b",
+"rep": "foreign"
+}
+],
+"message": "'%s' \u2192 English says '%s' (estrangeiro)."
+},
+{
+"file": "FalseFriends/Suggestions.yml",
+"extends": "BR._shared.Suggestion",
+"level": "warning",
+"ignorecase": false,
+"nonword": true,
+"tokens": [
+"\\b(court |judicial |the |a |an |my |his |her |their )?audience (with|in|at|before) (the )?(judge|court|justice|tribunal|hearing)\\b",
+"\\b(compromise|compromises) (at|on|in|with|tomorrow|today|tonight|later|this|next)\\b",
+"\\b(federal|state|the|a) (deputy|deputies)(?! (manager|director|head|chief|leader|editor|mayor|governor|minister|secretary|chair|chairman|commander|officer|assistant|principal|superintendent|warden|sheriff|marshal|constable))\\b",
+"\\b(devolve|devolves|devolved|devolving) (the |a |my |your |his |her |their |our |this |that |it|them|him|her|me|us)\\b",
+"\\b(has|have|had|got|with) no education\\b",
+"\\b(I |we |you |they |he |she )?equivocated\\b",
+"\\b(with|have|has|had|got|make|made|obtain|obtained|achieve|achieved|great|much|no|little|some) (a |an |the )?(great |much |little |some |no |a lot of |big )?exit\\b(?! (door|sign|row|ramp|strategy|poll|polls|interview|code|the))",
+"\\b(very|so|too|really|quite|a bit|kind of|sort of) fastidious\\b",
+"\\b(the |a |an )?faculty of (medicine|law|engineering|economics|architecture|pharmacy|dentistry|nursing|psychology|education|letters|arts|sciences|business|administration)\\b",
+"\\b(distant|far|close|near|all the|all my|all our|many|some|several|few|a few|other|my other|the other|remote) parents\\b",
+"\\b(my |your |his |her |their |our |the |all the |all my |visit |visiting |visited |see |seeing |saw )?parents (and|or|,) (friends|neighbors|neighbours|cousins|uncles|aunts|relatives|family)\\b"
+],
+"repls": [],
+"message": "'%s' may be a Portuguese false-friend calque. If the Portuguese sense was meant, English says: 'hearing' (audi\u00eancia), 'appointment' (compromisso), 'congressman' (deputado), 'return / give back' (devolver), 'no manners' (sem educa\u00e7\u00e3o), 'was mistaken' (se equivocou), 'success' (\u00eaxito), 'tedious' (fastidioso), 'medical school' (faculdade de medicina)."
+},
+{
+"file": "FalseFriends/Tax.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(take|takes|took|taking|call|calls|called|calling|get|gets|got|getting|by|catch|catches|caught|catching|a|the|my) (a |the |my )?tax( driver| drivers| ride| stand| home| to the airport| to| back)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\btax\\b",
+"rep": "taxi"
+}
+],
+"message": "'%s' \u2192 English says '%s' (t\u00e1xi)."
+},
+{
+"file": "FalseFriends/Tenant.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\btenant (colonel|general|commander|governor|coronel)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\btenant\\b",
+"rep": "lieutenant"
+}
+],
+"message": "'%s' \u2192 English says '%s' (tenente)."
+},
+{
+"file": "FalseFriends/Tent.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(I|we|you|they|he|she|let me|let's|will|would|could|can|should|must|going to|gonna|want to|wanna|try to|have to|need to) (\\w+ )?tent (to|again|it|this|that|one more time|once more|later|tomorrow|harder|my best)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\btent\\b",
+"rep": "try"
+}
+],
+"message": "'%s' \u2192 English says '%s' (tentar)."
+},
+{
+"file": "FalseFriends/Traduce.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\btraduce(s|d|ing)? (the|this|that|a|an|it|them|to|from|into|for|my|your|his|her|their|our|everything|all|what|text|texts|document|documents|book|books|article|articles|page|pages|sentence|sentences|word|words|phrase|phrases)\\b",
+"\\b(traduction|traductions|traductor|traductors)\\b"
+],
+"repls": [
+{
+"pat": "^Traducing\\b",
+"rep": "Translating"
+},
+{
+"pat": "^Traduced\\b",
+"rep": "Translated"
+},
+{
+"pat": "^Traduces\\b",
+"rep": "Translates"
+},
+{
+"pat": "^Traduce\\b",
+"rep": "Translate"
+},
+{
+"pat": "^Traductions\\b",
+"rep": "Translations"
+},
+{
+"pat": "^Traduction\\b",
+"rep": "Translation"
+},
+{
+"pat": "^Traductors\\b",
+"rep": "Translators"
+},
+{
+"pat": "^Traductor\\b",
+"rep": "Translator"
+},
+{
+"pat": "(?i)\\btraducing\\b",
+"rep": "translating"
+},
+{
+"pat": "(?i)\\btraduced\\b",
+"rep": "translated"
+},
+{
+"pat": "(?i)\\btraduces\\b",
+"rep": "translates"
+},
+{
+"pat": "(?i)\\btraduce\\b",
+"rep": "translate"
+},
+{
+"pat": "(?i)\\btraductions\\b",
+"rep": "translations"
+},
+{
+"pat": "(?i)\\btraduction\\b",
+"rep": "translation"
+},
+{
+"pat": "(?i)\\btraductors\\b",
+"rep": "translators"
+},
+{
+"pat": "(?i)\\btraductor\\b",
+"rep": "translator"
+}
+],
+"message": "'%s' \u2192 English says '%s' (traduzir / tradu\u00e7\u00e3o / tradutor)."
+},
+{
+"file": "FalseFriends/Trainer.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the |our |their |brazil's |the team's |a |new |former |head |football |soccer |national |the club's |the national team's )?trainer of (the (team|club|selection|squad|boys|girls|u-20|under-20|women|men)|brazil|flamengo|corinthians|palmeiras|santos|s\u00e3o paulo|gr\u00eamio|internacional|cruzeiro|atl\u00e9tico|vasco|fluminense|botafogo|barcelona|real madrid|manchester|liverpool|chelsea|arsenal|juventus|milan|bayern|psg)\\b"
+],
+"repls": [
+{
+"pat": "^Trainer\\b",
+"rep": "Coach"
+},
+{
+"pat": "(?i)\\btrainer\\b",
+"rep": "coach"
+}
+],
+"message": "'%s' \u2192 English says '%s' (treinador)."
+},
+{
+"file": "FalseFriends/Turn.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(morning|afternoon|evening|night|day|work|working|double|first|second|third|extra|long|short|the|my|your|his|her|their|our|a|an|this|that|next|last|each|every|per|\\d+-hour|\\d+ hour|eight-hour|12-hour|twelve-hour) (\\w+ )?(turn|turns) (of work|at work|at the hospital|at the factory|at the store|at the office|starts|started|ends|ended|begins|began|is from|was from|from \\d)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bturn(s?)\\b",
+"rep": "shift$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (turno)."
+},
+{
+"file": "Agreement/Born.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(I|he|she) (have|has|had) born",
+"(you|we|they) have born"
+],
+"repls": [
+{
+"pat": "(?i)^(I|he|she) (?:have|has|had) born\\b",
+"rep": "$1 was born"
+},
+{
+"pat": "(?i)^(you|we|they) have born\\b",
+"rep": "$1 were born"
+}
+],
+"message": "'%s' \u2192 English says '%s' (nasci)."
+},
+{
+"file": "Agreement/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(everybody|everyone|nobody|no one|somebody|someone|anybody|anyone|each one|each person|every person) (are|were|have|do|don't|like|want|need|think|say|go|know|live|work|feel|love|hate|believe)\\b"
+],
+"repls": [],
+"message": "'%s' is a Portuguese agreement calque. English uses singular: 'everyone is / has / does' (todo mundo \u00e9)."
+},
+{
+"file": "Agreement/PolicePast.yml",
+"extends": "sequence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "police"
+},
+{
+"pattern": "was|wasn't",
+"target": true
+}
+],
+"repls": [],
+"message": "'the police %[2]s' is singular; English uses the plural verb (the police were)."
+},
+{
+"file": "Agreement/PolicePresent.yml",
+"extends": "sequence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "police"
+},
+{
+"tag": "VBZ",
+"target": true
+}
+],
+"repls": [],
+"message": "'the police %[2]s' is singular; English uses the plural verb (the police are/have/do)."
+},
+{
+"file": "Agreement/ThereIs.yml",
+"extends": "sequence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "there"
+},
+{
+"pattern": "is"
+},
+{
+"tag": "JJ"
+},
+{
+"tag": "NNS",
+"target": true
+}
+],
+"repls": [],
+"message": "'there is %[3]s %[4]s' is singular; English says 'there are %[3]s %[4]s'."
+},
+{
+"file": "Prepositions/NounToIng.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (do|be|go|see|find|work|study|learn|teach|travel|buy|sell|pay|grow|build|read|speak|talk|say|tell|ask|answer|help|start|finish|try|play|watch|listen|meet|know|understand|think|feel|want|need|avoid|fix|develop|join|stay|return|open|walk|fly|cook|eat|drink|sleep|rest|relax|train|succeed|fail|protect|search|design|test|check|verify|lead|follow|offer|deliver|send|accept|reject|allow|cancel|delay|wait|expect|book|order|spend|invest|earn|afford|connect|add|repeat|copy|print|upload|download|install|debug|program|deploy)",
+"(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (mak|hav|com|tak|giv|us|liv|los|chang|improv|creat|writ|continu|lov|lik|choos|decid|solv|reduc|increas|leav|mov|clos|driv|exercis|sav|participat|compet|explor|measur|compar|analyz|evaluat|describ|defin|organiz|manag|provid|receiv|refus|approv|postpon|prepar|schedul|reserv|wast|shar|remov|includ|replac|updat|configur|upgrad|cod|delet|arrang)e",
+"(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (stop|run|begin|plan|prefer|admit|commit|forget|drop|chat|shop|swim|sit|get|put|cut|hit|fit|win|dig|rob|jog|nod|beg|clap|slip|skip|trip|plug|drag|grab|rip|tap|ban|scan|trap|wrap|stir|spot|step|hop|refer|quit|set|let|hug)",
+"(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (die|lie|tie)"
+],
+"repls": [
+{
+"pat": "(?i)\\bto (d|l|t)ie\\b",
+"rep": "of $1ying"
+},
+{
+"pat": "(?i)\\bto (sto|ru|begi|pla|prefe|admi|commi|forge|dro|cha|sho|swi|si|ge|pu|cu|hi|fi|wi|di|ro|jo|no|be|cla|sli|ski|tri|plu|dra|gra|ri|ta|ba|sca|tra|wra|sti|spo|ste|ho|refe|qui|se|le|hu)(p|n|t|m|r|g|b|d)\\b",
+"rep": "of $1$2$2ing"
+},
+{
+"pat": "(?i)\\bto (mak|hav|com|tak|giv|us|liv|los|chang|improv|creat|writ|continu|lov|lik|choos|decid|solv|reduc|increas|leav|mov|clos|driv|exercis|sav|participat|compet|explor|measur|compar|analyz|evaluat|describ|defin|organiz|manag|provid|receiv|refus|approv|postpon|prepar|schedul|reserv|wast|shar|remov|includ|replac|updat|configur|upgrad|cod|delet|arrang)e\\b",
+"rep": "of $1ing"
+},
+{
+"pat": "(?i)\\bto (do|be|go|see|find|work|study|learn|teach|travel|buy|sell|pay|grow|build|read|speak|talk|say|tell|ask|answer|help|start|finish|try|play|watch|listen|meet|know|understand|think|feel|want|need|avoid|fix|develop|join|stay|return|open|walk|fly|cook|eat|drink|sleep|rest|relax|train|succeed|fail|protect|search|design|test|check|verify|lead|follow|offer|deliver|send|accept|reject|allow|cancel|delay|wait|expect|book|order|spend|invest|earn|afford|connect|add|repeat|copy|print|upload|download|install|debug|program|deploy)\\b",
+"rep": "of $1ing"
+}
+],
+"message": "'%s' \u2192 English says '%s' (possibilidade de fazer)."
+},
+{
+"file": "Prepositions/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:there is|there are|it has|has|have)\\s+(?:\\d+|two|three|four|five|ten|twenty|many|several|some)\\s+(?:days|weeks|months|years)\\s+(?:that|since|ago)\\b",
+"\\bin the (?:truth|reality|practice|real life|daily|day to day|day-to-day|routine)\\b",
+"\\bof (?:truth|fact|new|nothing)\\b",
+"\\bof (?:this|that|the same|certain|any|which|what)\\s+(?:form|way|manner)\\b",
+"\\bin the (?:maximum|minimum)\\b"
+],
+"repls": [],
+"message": "'%s' is a preposition calque. English rephrases it: 'it has been N years' (faz N anos), 'actually / in practice' (na verdade / na pr\u00e1tica), 'really / in fact / again' (de verdade / de fato / de novo), 'this way / likewise' (desta forma), 'at most / at least' (no m\u00e1ximo / no m\u00ednimo)."
+},
+{
+"file": "Brazilianisms/Academy.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(go|goes|went|going|to|at|in|from|near|next to|close to|in front of|behind|the|a|an|my|your|his|her|their|our|new|old|good|bad|great|cheap|expensive|nearest|closest|local|neighborhood|neighbourhood|24-hour|24h|women's|crossfit|boxing|pilates|yoga|dance|jiu-jitsu|judo|karate|muay thai|swimming|climbing|bodybuilding|fitness|smart fit|smartfit|bluefit|bio ritmo|bodytech) (academy|academies)\\b(?! (award|awards|of|for|member|members|membership|graduate|graduates|student|students|teacher|teachers|professor|professors|program|programme|course|courses|class|classes|lecture|lectures|school|schools|preparatory|prep|military|naval|air force|police|fire|coast guard|and|or))"
+],
+"repls": [
+{
+"pat": "(?i)\\bacademies\\b",
+"rep": "gyms"
+},
+{
+"pat": "(?i)\\bacademy\\b",
+"rep": "gym"
+}
+],
+"message": "'%s' \u2192 English says '%s' (academia)."
+},
+{
+"file": "Brazilianisms/Advocate.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(hire|hired|hiring|call|called|calling|talk to|talked to|consult|consulted|need|needed|find|found|looking for|look for|get|got|see|saw|meet|met|pay|paid|ask|asked|be|become|became|am|is|are|was|were|work as|works as|worked as|study to be|studying to be|want to be|wanted to be) (an? |the |my |your |his |her |their |our |a good |a great |an expensive |a cheap |a famous |an experienced |a young |a labor |a labour |a criminal |a civil |a family |a divorce |a tax |a corporate |a business |a real estate |an immigration |a defense |a defence |a public |a private )?(advocate|advocates)\\b(?! (for|of|against|that|this|these|those|the|a|an|his|her|their|our|my|your|its|policies|policy|reform|reforms|change|changes|rights|justice|peace|equality|freedom|democracy|animal|animals|children|women|patients|consumer|consumers|human|environmental|social|climate|health|mental|education|voting|gun|immigration|refugee|refugees|homeless|disability|veteran|veterans|victim|victims|survivor|survivors|community|and|or))"
+],
+"repls": [
+{
+"pat": "(?i)\\badvocates\\b",
+"rep": "lawyers"
+},
+{
+"pat": "(?i)\\badvocate\\b",
+"rep": "lawyer"
+},
+{
+"pat": "(?i)\\ban lawyer\\b",
+"rep": "a lawyer"
+}
+],
+"message": "'%s' \u2192 English says '%s' (advogado)."
+},
+{
+"file": "Brazilianisms/AtMyHouse.yml",
+"extends": "existence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(at|in) (my|his|her|our|their|your) house\\b(?!\\s+(?:in|on|at|near|by|with|and|or|,|there|here|where))"
+],
+"repls": [
+{
+"pat": "^At (my|his|her|our|their|your) house\\b",
+"rep": "At home"
+},
+{
+"pat": "^In (my|his|her|our|their|your) house\\b",
+"rep": "At home"
+},
+{
+"pat": "(?i)\\b(at|in) (my|his|her|our|their|your) house\\b",
+"rep": "at home"
+}
+],
+"message": "'%s' \u2192 English says '%s' (na minha casa)."
+},
+{
+"file": "Brazilianisms/Attacker.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the|a|an|our|their|brazil's|the team's|the club's|the national team's|new|former|young|old|best|worst|top|main|star|starting|substitute|backup|reserve|left|right|central|lone|second|brazilian|argentine|french|english|spanish|portuguese|italian|german|dutch|uruguayan|colombian|nigerian|norwegian|polish|croatian|japanese|korean) (\\w+ )?(attacker|attackers) (of|for|from|at|in|with|scored|scores|scoring|missed|misses|played|plays|signed|signs|joined|joins|left|leaves)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\battackers\\b",
+"rep": "strikers"
+},
+{
+"pat": "(?i)\\battacker\\b",
+"rep": "striker"
+}
+],
+"message": "'%s' \u2192 English says '%s' (atacante)."
+},
+{
+"file": "Brazilianisms/Chapter.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"(?:a |an |the )?\\bchapter(s?) of (the |this |that |my |your |his |her |their |our |a |an |season \\d+ of |the first season of |the last season of |the new season of |the final season of )?(series|serie|show|shows|soap|soap opera|soap operas|novela|novelas|telenovela|telenovelas|sitcom|sitcoms|anime|animes|cartoon|cartoons|drama|dramas|dorama|doramas|season|seasons|podcast|podcasts)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bchapters\\b",
+"rep": "episodes"
+},
+{
+"pat": "(?i)\\bchapter\\b",
+"rep": "episode"
+},
+{
+"pat": "(?i)\\ba episode(s?)\\b",
+"rep": "an episode$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (cap\u00edtulo)."
+},
+{
+"file": "Brazilianisms/Chip.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(buy|bought|buying|buys|get|got|getting|gets|change|changed|changing|changes|new|old|prepaid|pre-paid|postpaid|post-paid|my|your|his|her|their|our|the|a|an|another|second|phone|cellphone|cell phone|mobile|vivo|claro|tim|oi) (a |an |the |new |old |prepaid |pre-paid |postpaid |post-paid |another |second |phone |cellphone |cell phone |mobile )?(chip|chips) (for|of|from|into|on|to|is|was|are|were|number|numbers|activation|store|stores|shop|shops)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bchips\\b",
+"rep": "SIM cards"
+},
+{
+"pat": "(?i)\\bchip\\b",
+"rep": "SIM card"
+}
+],
+"message": "'%s' \u2192 English says '%s' (chip)."
+},
+{
+"file": "Brazilianisms/Comprehension.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(thank you|thanks|grateful|thankful|appreciate|appreciated|we appreciate|i appreciate|count on|counting on|ask for|asking for|hope for|need|needs|needed|require|requires|required|request|requests|requested|expect|expects|expected|deserve|deserves|deserved|show|shows|showed|have|has|had|lack|lacks|lacked|without|with|for|of|full of|lots of|a lot of|much|more|less|some|no|little|great|deep|real|true|genuine|sincere|mutual|human|your|his|her|their|our|my|everyone's|everybody's|people's|the reader's|the customer's|the client's|the user's|the team's|the public's|management's|the company's) (\\w+ )?comprehension\\b(?! (test|tests|question|questions|exercise|exercises|skill|skills|level|levels|strategy|strategies|ability|check|quiz|passage|task|score|of the text|of the passage|of the reading|of the material|of the content|of the subject|of the topic|of the concept|of the language|of english|of portuguese|of what|of how|of why|reading|listening|written|oral|verbal|textual|exam|assessment|section|instruction|teaching|learning|difficulty|difficulties|problem|problems|deficit|disorder|impairment|and|or))"
+],
+"repls": [
+{
+"pat": "(?i)\\bcomprehension\\b",
+"rep": "understanding"
+},
+{
+"pat": "(?i)\\ba understanding\\b",
+"rep": "an understanding"
+}
+],
+"message": "'%s' \u2192 English says '%s' (compreens\u00e3o)."
+},
+{
+"file": "Brazilianisms/Datashow.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(datashow|data-show)\\b"
+],
+"repls": [
+{
+"pat": "^Datashow\\b",
+"rep": "Projector"
+},
+{
+"pat": "^Data-show\\b",
+"rep": "Projector"
+},
+{
+"pat": "(?i)\\b(datashow|data-show)\\b",
+"rep": "projector"
+}
+],
+"message": "'%s' \u2192 English says '%s' (datashow)."
+},
+{
+"file": "Brazilianisms/Expedient.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(during|after|before|until|till|outside|outside of|inside|within|throughout|in|at|by the end of|at the end of|past|beyond|normal|regular|business|office|working|work|extended|reduced|the|our|their|my|your|his|her|its|the company's|the store's|the bank's|the office's|the school's|the clinic's|the hospital's|the court's) (\\w+ )?(expedient|expedients)\\b(?! (means|measures|solution|solutions|way|ways|method|methods|to|for|of|and|or))"
+],
+"repls": [
+{
+"pat": "(?i)\\bexpedients\\b",
+"rep": "business hours"
+},
+{
+"pat": "(?i)\\bexpedient\\b",
+"rep": "business hours"
+},
+{
+"pat": "(?i)\\bthe business hours\\b",
+"rep": "business hours"
+}
+],
+"message": "'%s' \u2192 English says '%s' (expediente)."
+},
+{
+"file": "Brazilianisms/Familiar.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(familiar) (problems|problem|reasons|reason|business|businesses|life|lives|relations|relationships|relationship|members|member|meeting|meetings|dinner|dinners|lunch|lunches|trip|trips|vacation|vacations|holiday|holidays|gathering|gatherings|reunion|reunions|party|parties|celebration|celebrations|event|events|issues|issue|matters|matter|affairs|ties|bonds|values|traditions|history|background|environment|atmosphere|home|house|car|budget|income|allowance|support|therapy|counseling|counselling|doctor|lawyer|law|court|planning|structure|unit|size|name|names|tree|photo|photos|album|portrait|recipe|recipes|farm|company|companies|firm|group|nucleus|core|circle|context|situation|conflict|conflicts|violence|drama|secret|secrets|obligations|duties|responsibilities|commitments|pressure|expectations|emergency|crisis|loss|death|illness|disease|medical history|health|wealth|fortune|inheritance|heritage|legacy|estate|property|land|assets)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bfamiliar\\b",
+"rep": "family"
+}
+],
+"message": "'%s' \u2192 English says '%s' (familiar)."
+},
+{
+"file": "Brazilianisms/FiscalNote.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"(?:a |an |the )?\\b(fiscal note|fiscal notes|nota fiscal|notas fiscais)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\b(fiscal notes|notas fiscais)\\b",
+"rep": "invoices"
+},
+{
+"pat": "(?i)\\b(fiscal note|nota fiscal)\\b",
+"rep": "invoice"
+},
+{
+"pat": "(?i)\\ba invoice(s?)\\b",
+"rep": "an invoice$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (nota fiscal)."
+},
+{
+"file": "Brazilianisms/HomeOffice.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(in|on|doing|do|does|did|work in|works in|worked in|working in) home ?office\\b(?!\\s+(?:deduction|deductions|setup|desk|desks|chair|chairs|space|spaces|furniture|design|designs|ideas|decor|equipment|expenses|expense|tax|taxes))"
+],
+"repls": [
+{
+"pat": "(?i)\\bin home ?office\\b",
+"rep": "from home"
+},
+{
+"pat": "(?i)\\bon home ?office\\b",
+"rep": "from home"
+},
+{
+"pat": "(?i)\\bdoing home ?office\\b",
+"rep": "working from home"
+},
+{
+"pat": "(?i)\\b(do|does|did) home ?office\\b",
+"rep": "work from home"
+}
+],
+"message": "'%s' \u2192 English says '%s' (home office)."
+},
+{
+"file": "Brazilianisms/Judge.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the|a|an|this|that|our|their|today's|tonight's|yesterday's|the final's|the derby's|the video|the var|VAR|main|assistant|fourth|bad|good|terrible|awful|incompetent|corrupt|biased|unfair|fair|strict|lenient|experienced|controversial|polemic) (\\w+ )?(judge|judges) (of the |of this |of that |of tonight's |of today's |of yesterday's )?(game|games|match|matches|final|finals|derby|derbies|semifinal|semifinals|quarterfinal|quarterfinals|playoff|playoffs|cup|championship|tournament|league|round|fixture|first leg|second leg|first half|second half|extra time|penalties|shootout)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bjudges\\b",
+"rep": "referees"
+},
+{
+"pat": "(?i)\\bjudge\\b",
+"rep": "referee"
+}
+],
+"message": "'%s' \u2192 English says '%s' (juiz)."
+},
+{
+"file": "Brazilianisms/Justice.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(go|goes|went|going|take|takes|took|taking|taken|bring|brings|brought|appeal|appeals|appealed|resort|resorted|turn|turned|complain|complained|sue|sued|suing|in|at|by|from|to|through|before|the|brazilian|the brazilian|labor|labour|federal|state|electoral|military|civil|criminal) (\\w+ )?(to the |in the |at the |by the |from the |through the |before the )justice\\b(?! (system|systems|department|ministry|minister|secretary|league|society|movement|reform|reforms|for|of|is|was|will|would|must|should|delayed|denied|served|prevailed|done|be done|for all|and|or))"
+],
+"repls": [
+{
+"pat": "(?i)\\b(to|in|at|by|from|through|before) the justice\\b",
+"rep": "$1 court"
+}
+],
+"message": "'%s' \u2192 English says '%s' (a justi\u00e7a)."
+},
+{
+"file": "Brazilianisms/Monography.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(my|your|his|her|their|our|the|a|an|final|course|conclusion|undergraduate|master|master's|doctoral|phd|graduation) (monography|monographies)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bmonographies\\b",
+"rep": "theses"
+},
+{
+"pat": "(?i)\\bmonography\\b",
+"rep": "thesis"
+}
+],
+"message": "'%s' \u2192 English says '%s' (monografia)."
+},
+{
+"file": "Brazilianisms/Musculation.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(do|does|did|doing|done|make|makes|made|making|practice|practices|practiced|practicing|practise|practises|practised|practising|start|starts|started|starting|stop|stops|stopped|stopping|love|loves|loved|loving|like|likes|liked|liking|hate|hates|hated|hating|enjoy|enjoys|enjoyed|enjoying|prefer|prefers|preferred|preferring|recommend|recommends|recommended|recommending|teach|teaches|taught|teaching|learn|learns|learned|learnt|learning|heavy|light|intense|serious|daily|weekly|regular|some|much|a lot of|more|less|no|any|the|my|your|his|her|their|our|for|of|with|and|or) (\\w+ )?(musculation|muscula\u00e7\u00e3o)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\b(musculation|muscula\u00e7\u00e3o)\\b",
+"rep": "weight training"
+}
+],
+"message": "'%s' \u2192 English says '%s' (muscula\u00e7\u00e3o)."
+},
+{
+"file": "Brazilianisms/Notebook.yml",
+"extends": "existence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(a |the |my |our |their |his |her |your |new |old |cheap |good |fast |slow |broken |gaming |work |company |school |dell |lenovo |hp |acer |asus |samsung |apple )?(notebook|notebooks) (computer|computers|with \\d+ ?gb|with \\d+ ?ram|with an? (intel|amd|ryzen|core|i\\d|m\\d)|battery|batteries|charger|chargers|screen|screens|keyboard|keyboards|is slow|is fast|is broken|crashed|froze|died|turns on|turn on|turned on|won't turn on|boots|booted|doesn't boot|processor|processors|ram|ssd|hd|hdd|memory|graphics|gpu|cpu|windows|linux|ubuntu|macos)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bnotebooks\\b",
+"rep": "laptops"
+},
+{
+"pat": "(?i)\\bnotebook\\b",
+"rep": "laptop"
+}
+],
+"message": "'%s' \u2192 English says '%s' (notebook)."
+},
+{
+"file": "Brazilianisms/Outdoor.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(an? |the |this |that |my |your |his |her |their |our |big |huge |giant |new |old |digital |led |electronic |illuminated |roadside |highway |road |street |city |downtown |advertising |political |campaign |election |commercial |company |brand |product |movie |film |concert |show |event |festival |sale |promotional |promo |rent an? |rent the |buy an? |buy the |put up an? |put up the |install an? |install the |see an? |see the |saw an? |saw the |pass by an? |pass by the |drive by an? |drive by the )(\\w+ )?(outdoor|outdoors)\\b(?! (activities|activity|adventure|adventures|area|areas|space|spaces|seating|dining|pool|pools|furniture|kitchen|kitchens|living|lighting|lights|light|gear|equipment|clothing|clothes|shoes|sports|sport|games|game|market|markets|concert|concerts|event|events|festival|festivals|wedding|weddings|party|parties|use|enthusiast|enthusiasts|education|school|schools|learning|classroom|classrooms|play|playground|playgrounds|recreation|advertising|advertisement|advertisements|ad|ads|media|signage|sign|signs|display|displays|billboard|billboards|screen|screens|camera|cameras|speaker|speakers|unit|units|shower|showers|toilet|toilets|bathroom|bathrooms|cat|cats|dog|dogs|pet|pets|plant|plants|garden|gardens|patio|patios|deck|decks|terrace|terraces|balcony|balconies|table|tables|chair|chairs|bench|benches|rug|rugs|mat|mats|heater|heaters|fireplace|fireplaces|grill|grills|oven|ovens|storage|shed|sheds))"
+],
+"repls": [
+{
+"pat": "(?i)\\boutdoors\\b",
+"rep": "billboards"
+},
+{
+"pat": "(?i)\\boutdoor\\b",
+"rep": "billboard"
+},
+{
+"pat": "(?i)\\ban billboard(s?)\\b",
+"rep": "a billboard$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (outdoor)."
+},
+{
+"file": "Brazilianisms/PenDrive.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(pen ?drive|pen-drive|pendrive|pendrives|pen drives)\\b"
+],
+"repls": [
+{
+"pat": "^Pen ?-?[Dd]rives\\b",
+"rep": "USB sticks"
+},
+{
+"pat": "^Pen ?-?[Dd]rive\\b",
+"rep": "USB stick"
+},
+{
+"pat": "(?i)\\bpen ?-?drives\\b",
+"rep": "USB sticks"
+},
+{
+"pat": "(?i)\\bpen ?-?drive\\b",
+"rep": "USB stick"
+}
+],
+"message": "'%s' \u2192 English says '%s' (pen drive)."
+},
+{
+"file": "Brazilianisms/Personage.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(main|principal|secondary|central|title|lead|leading|the|a|an|this|that|my|your|his|her|their|our|favorite|favourite|new|famous|fictional|historical|animated|cartoon|comic|comic book|video game|book|novel|film|movie|series|tv|television|soap opera|novela|telenovela|anime|manga|disney|marvel|dc|pixar|these|those|two|three|several|many|some|all|both|other|another|each|every|female|male|child|children|kid|kids|young|old|evil|good|bad|villain|hero|tragic|funny|serious|complex|major|minor|supporting|recurring|guest|background|named|unnamed|silent|player|non-player|npc|playable|hidden|secret|boss|enemy|ally|companion|sidekick|mentor|love interest|rival|antagonist|protagonist|narrator)\\s+(\\w+\\s+)?(personage|personages)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bpersonages\\b",
+"rep": "characters"
+},
+{
+"pat": "(?i)\\bpersonage\\b",
+"rep": "character"
+}
+],
+"message": "'%s' \u2192 English says '%s' (personagem)."
+},
+{
+"file": "Brazilianisms/Personal.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(my|your|his|her|their|our|a|an|the|new|old|good|great|expensive|cheap|hire|hired|hiring|hires|have|has|had|having|get|got|getting|gets|need|needs|needed|want|wants|wanted|find|found|look for|looking for|pay|paid|paying|with|without) (\\w+ )?personal\\b(?! (trainer|trainers|training|life|data|information|details|opinion|experience|reasons|reason|matter|matters|problem|problems|issue|issues|question|questions|choice|preference|preferences|taste|style|touch|space|belongings|items|things|stuff|property|use|growth|development|goal|goals|project|projects|brand|branding|website|blog|page|account|profile|email|phone|number|computer|laptop|device|assistant|shopper|chef|driver|doctor|physician|lawyer|attorney|banker|advisor|adviser|coach|stylist|organizer|organiser|secretary|bodyguard|guard|security|protection|safety|hygiene|care|grooming|appearance|attack|attacks|insult|insults|drama|crisis|tragedy|loss|struggle|journey|story|stories|history|narrative|essay|statement|letter|note|message|call|visit|favor|favour|request|invitation|guarantee|responsibility|liability|income|finance|finances|loan|debt|savings|budget|expense|expenses|tax|taxes|pension|insurance|record|records|file|files|document|documents|identification|id|identity|name|pronouns|boundaries|limit|limits|best|worst|and|or))"
+],
+"repls": [
+{
+"pat": "(?i)\\bpersonal\\b",
+"rep": "personal trainer"
+}
+],
+"message": "'%s' \u2192 English says '%s' (personal)."
+},
+{
+"file": "Brazilianisms/Polemic.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(polemic|polemical) (topic|topics|subject|subjects|issue|issues|question|questions|decision|decisions|figure|figures|person|people|player|players|politician|politicians|statement|statements|comment|comments|opinion|opinions|law|laws|bill|bills|project|projects|film|films|movie|movies|book|books|song|songs|video|videos|post|posts|tweet|tweets|interview|interviews|speech|speeches|case|cases|episode|episodes|scene|scenes|moment|moments|goal|goals|penalty|penalties|referee|referees|judge|judges|ruling|rulings|verdict|verdicts|measure|measures|policy|policies|reform|reforms|change|changes|proposal|proposals|plan|plans|choice|choices|move|moves|act|acts|gesture|gestures|remark|remarks|joke|jokes|ad|ads|campaign|campaigns|brand|brands|company|companies|character|characters|theme|themes|matter|matters|thing|things|point|points|debate|debates|discussion|discussions|celebrity|celebrities|influencer|influencers|youtuber|youtubers|streamer|streamers|artist|artists|singer|singers|actor|actors|actress|actresses|director|directors|writer|writers|author|authors|journalist|journalists|presenter|presenters|host|hosts|coach|coaches|manager|managers|president|presidents|minister|ministers|governor|governors|mayor|mayors|senator|senators|deputy|deputies|congressman|congresswoman)\\b|\\b(very|so|really|too|quite|pretty|extremely|highly|rather|somewhat|a bit|a little|kind of|sort of|most|more|less|the most|the least|is|was|are|were|be|being|been|became|become|becomes|remains|remained|seems|seemed|sounds|sounded|looks|looked|considered|called|deemed|labeled|labelled) (\\w+ )?polemic\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bpolemical\\b",
+"rep": "controversial"
+},
+{
+"pat": "(?i)\\bpolemic\\b",
+"rep": "controversial"
+}
+],
+"message": "'%s' \u2192 English says '%s' (pol\u00eamico)."
+},
+{
+"file": "Brazilianisms/Process.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(open|opened|opening|file|filed|filing|enter|entered|entering|move|moved|moving|start|started|starting|win|won|winning|lose|lost|losing|face|faced|facing|respond to|responded to|answer|answered|have|has|had|there is|there's|there are|there was|a|an|the|this|that|my|your|his|her|their|our|another|new|ongoing|pending|labor|labour|civil|criminal|judicial|legal|court|divorce|custody|inheritance|tax|consumer|medical|malpractice|discrimination|harassment|defamation|fraud|corruption) (\\w+ )?(process|processes) (against|versus|vs\\.?|in the court|in court|in the justice|in justice|at the court|with the justice|for damages|for compensation|for defamation|for harassment|for discrimination|for fraud|for corruption|was filed|were filed|is pending|are pending|was dismissed|was won|was lost|is running|is ongoing)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bprocesses\\b",
+"rep": "lawsuits"
+},
+{
+"pat": "(?i)\\bprocess\\b",
+"rep": "lawsuit"
+}
+],
+"message": "'%s' \u2192 English says '%s' (processo)."
+},
+{
+"file": "Brazilianisms/Publicity.yml",
+"extends": "existence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(work|works|worked|working|career|job|jobs|degree|course|courses|studied|studies|studying|study|major|majored|majoring|graduated|graduate|graduating|agency|agencies|firm|firms|company|companies|professional|professionals|campaign|campaigns|department|departments|team|teams|manager|managers|director|directors|budget|budgets|industry|market|sector|world|business|strategy|strategies|piece|pieces|material|materials|photo|photos|photography|video|videos|shoot|shoots) (in|of|for|with|at|on) (the )?publicity\\b(?! (stunt|stunts|tour|tours|shot|shots|still|stills|rights|right))"
+],
+"repls": [
+{
+"pat": "(?i)\\bpublicity\\b",
+"rep": "advertising"
+}
+],
+"message": "'%s' \u2192 English says '%s' (publicidade)."
+},
+{
+"file": "Brazilianisms/SelectiveProcess.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the |a |an |our |their |my |your |his |her |internal |external |hr |human resources |company |corporate |public |open |closed |new |ongoing |current |recent |last |next |first |second |third |final |whole |entire |long |short |fast |slow |transparent |fair |unfair |rigorous |tough |hard |easy |simple |complex |multi-stage |two-stage |three-stage |online |remote |in-person |face-to-face )?(selective|selection|selective hiring|selective recruitment) (process|processes)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bselective processes\\b",
+"rep": "hiring processes"
+},
+{
+"pat": "(?i)\\bselective process\\b",
+"rep": "hiring process"
+},
+{
+"pat": "(?i)\\bselective hiring process(es)?\\b",
+"rep": "hiring process$1"
+},
+{
+"pat": "(?i)\\bselective recruitment process(es)?\\b",
+"rep": "recruitment process$1"
+},
+{
+"pat": "(?i)\\bselection process(es)?\\b",
+"rep": "hiring process$1"
+}
+],
+"message": "'%s' \u2192 English says '%s' (processo seletivo)."
+},
+{
+"file": "Brazilianisms/Serie.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(a |the |this |that |my |your |his |her |their |our |new |good |great |bad |boring |favorite |favourite |netflix |hbo |amazon |disney |korean |brazilian |american |british |spanish |turkish |crime |comedy |drama |horror |sci-fi |fantasy |animated |documentary |teen |medical |police |legal |political |historical |romantic |mini |limited |web |tv |television |streaming |cable |anime )(\\w+ )?(serie) (that|which|who|on|about|from|with|is|was|has|had|started|ended|premiered|aired|airs|released|coming|returning|renewed|cancelled|canceled|i|we|you|they|he|she)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\bserie\\b",
+"rep": "series"
+}
+],
+"message": "'%s' \u2192 English says '%s' (s\u00e9rie)."
+},
+{
+"file": "Brazilianisms/Shopping.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(go to|went to|going to|at|in|from|near|next to|the|a|new|big|the new|the big|the nearest|the closest|every|this|that|our|my) (\\w+ )?(shopping|shoppings)\\b(?! (mall|malls|center|centers|centre|centres|cart|carts|list|lists|bag|bags|spree|trip|trips|online|experience|habits|day|days|season|for|around|there|here|with|is|was|at))"
+],
+"repls": [
+{
+"pat": "(?i)\\bshoppings\\b",
+"rep": "malls"
+},
+{
+"pat": "(?i)\\bshopping\\b",
+"rep": "mall"
+}
+],
+"message": "'%s' \u2192 English says '%s' (shopping)."
+},
+{
+"file": "Brazilianisms/Smoking.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(wear|wearing|wore|wears|rent|rented|renting|rents|in|with|a|an|the|my|his|black|white|blue|elegant|new|old) (\\w+ )?smoking\\b(?! (area|areas|room|rooms|section|sections|ban|bans|cessation|habit|habits|gun|guns|hot|weed|cigarettes|cigars|a|the|is|was|kills|causes|in|at|on|outside|inside|while|and|or|zone|zones|lounge|lounges|policy|policies|cabin|cabins|car|cars|jacket))"
+],
+"repls": [
+{
+"pat": "(?i)\\bsmoking\\b",
+"rep": "tuxedo"
+}
+],
+"message": "'%s' \u2192 English says '%s' (smoking)."
+},
+{
+"file": "Brazilianisms/Technical.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(the|a|an|our|their|brazil's|flamengo's|the team's|the club's|the national team's|new|former|head|assistant|interim|first-team|youth|under-20|u-20|women's|men's) (\\w+ )?(technical|technicals) (of|for) (the |brazil|the brazilian team|the national team|the team|the club|the squad|the sele\u00e7\u00e3o|flamengo|corinthians|palmeiras|santos|s\u00e3o paulo|gr\u00eamio|internacional|cruzeiro|atl\u00e9tico|vasco|fluminense|botafogo)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\btechnicals\\b",
+"rep": "coaches"
+},
+{
+"pat": "(?i)\\btechnical\\b",
+"rep": "coach"
+}
+],
+"message": "'%s' \u2192 English says '%s' (t\u00e9cnico)."
+},
+{
+"file": "Brazilianisms/Time.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(my|your|his|her|their|our|the|which|the other|the best|the worst|the home|the away|brazilian|the brazilian|flamengo's|corinthians'|palmeiras'|santos'|s\u00e3o paulo's|gr\u00eamio's|the club's|the city's|the school's|the company's) (\\w+ )?(time|times) (won|wins|lost|loses|played|plays|scored|drew|draws|beat|beats|defeated|qualified|advanced|eliminated|relegated|promoted|signed|hired|fired|trained|is playing|are playing|was playing|were playing|will play|is winning|is losing|is leading|of football|of soccer|of basketball|of volleyball|of futsal|of handball|of rugby|of esports|of league of legends|of counter-strike|of valorant|of dota)\\b(?!\\s+by\\b)"
+],
+"repls": [
+{
+"pat": "(?i)\\btimes\\b",
+"rep": "teams"
+},
+{
+"pat": "(?i)\\btime\\b",
+"rep": "team"
+}
+],
+"message": "'%s' \u2192 English says '%s' (time)."
+},
+{
+"file": "Brazilianisms/Twist.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(I|we|you|they|he|she|everyone|everybody|people|fans|the fans|the crowd|the whole country|the whole stadium|my family|my friends|my parents|my dad|my mom|my brother|my sister|brazilians|the brazilians|all brazilians|most brazilians|who|those who|anyone who|everyone who|people who|fans who|kids who) (\\w+ )?(twist|twists|twisted|twisting) (for|against|to)\\b"
+],
+"repls": [
+{
+"pat": "(?i)\\btwisting\\b",
+"rep": "rooting"
+},
+{
+"pat": "(?i)\\btwisted\\b",
+"rep": "rooted"
+},
+{
+"pat": "(?i)\\btwists\\b",
+"rep": "roots"
+},
+{
+"pat": "(?i)\\btwist\\b",
+"rep": "root"
+}
+],
+"message": "'%s' \u2192 English says '%s' (torcer)."
+},
+{
+"file": "Give/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:give|gives|gave|giving)\\s+(?:a |one )?(?:walk|stroll|turn)\\b",
+"\\b(?:give|gives|gave|giving)\\s+(?:a |one )?jump\\s+(?:at|in|to|by)\\b",
+"\\b(?:give|gives|gave|giving)\\s+(?:a |one |some |much |a lot of )?(?:problem|problems)\\b",
+"\\b(?:gave|gives|give|giving)\\s+(?:everything |all |it )?(?:wrong|certain|right)\\b(?!\\s+(?:answers?|results?|impression|way|direction|thing|things|reasons?|amount|number|time|person|people|place|words?|choice|call|decision)\\b)",
+"\\b(?:didn't|did not|doesn't|does not|won't|will not)\\s+give\\s+(?:certain|right|wrong)\\b",
+"\\b(?:it|this|that)\\s+(?:gives|gave|give)\\s+to\\s+(?!(?:charity|the poor|the community|the church|society|others|back)\\b)\\w+",
+"\\b(?:gives|gave|give)\\s+(?:me|you|him|her|us|them)\\s+(?:fear|hunger|sleep|thirst|laziness|anger|shame|pity|will|envy|headache|luck|bad luck|profit|loss)\\b",
+"\\b(?:give|gives|gave|giving)\\s+(?:a |one )(?:time|break|pause|rest)\\b",
+"\\b(?:give|gives|gave|giving)\\s+(?:a |one )?(?:bronca|scold|scolding)\\b",
+"\\b(?:gives|give|gave|giving)\\s+(?:myself|yourself|himself|herself|ourselves|themselves)\\s+(?:well|badly|bad|good)(?:\\s+with)?\\b",
+"\\b(?:give|gives|gave|giving)\\s+the\\s+faces?\\b"
+],
+"repls": [],
+"message": "'%s' is a dar calque. English rephrases it: 'go for a walk' (dar uma volta), 'stop by' (dar um pulo), 'cause trouble' (dar problema), 'went wrong / worked' (deu errado/certo), 'it's possible' (d\u00e1 para), 'makes me \u2026' (d\u00e1 medo), 'take a break' (dar um tempo), 'find a way' (dar um jeito), 'tell off' (dar bronca), 'get along' (dar-se bem), 'show up' (dar as caras)."
+},
+{
+"file": "Questions/HowMeans.yml",
+"extends": "sequence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "\\w+",
+"negate": true
+},
+{
+"pattern": "What|How"
+},
+{
+"pattern": "means|mean",
+"target": true
+}
+],
+"repls": [],
+"message": "'%[2]s %[3]s' is a Portuguese question shape; English says 'What does ... mean?' / 'How do you say ...?'"
+},
+{
+"file": "Questions/StatementQuestion.yml",
+"extends": "existence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"(?m)^(You|He|She|They|We|It) (have|has|like|likes|want|wants|need|needs|know|knows|think|thinks|live|lives|work|works|speak|speaks|go|goes|went|did|do|does|saw|see|sees|are|is|was|were|can|could|will|would)\\b[^.!?\\n]{0,60}\\?"
+],
+"repls": [],
+"message": "'%s' is a statement with a question mark; English inverts or adds do/does/did (Do you have a car?)."
+},
+{
+"file": "Questions/WhFinite.yml",
+"extends": "sequence",
+"level": "suggestion",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+{
+"pattern": "\\w+",
+"negate": true
+},
+{
+"pattern": "What|Where|When|Why|How|Who|Which"
+},
+{
+"tag": "PRP"
+},
+{
+"tag": "VBP|VBZ|VBD",
+"target": true
+}
+],
+"repls": [],
+"message": "'%[2]s %[3]s %[4]s' is a question without an auxiliary; English adds do/does/did (What do you want?)."
+},
+{
+"file": "Relatives/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(book|books|car|cars|house|houses|thing|things|problem|problems|idea|ideas|movie|movies|film|films|song|songs|place|places|city|cities|country|countries|company|companies|project|projects|product|products|system|systems|method|methods|question|questions|answer|answers|word|words|sentence|sentences|text|texts|article|articles|paper|papers|study|studies|result|results|reason|reasons|way|ways|time|times|day|days|year|years|part|parts|piece|pieces|table|tables|chair|chairs|door|doors|window|windows|phone|phones|computer|computers|app|apps|website|websites|game|games|test|tests|exam|exams|class|classes|course|courses|lesson|lessons|meeting|meetings|trip|trips|party|parties|event|events|plan|plans|option|options|choice|choices|decision|decisions|change|changes|process|processes|story|stories|language|languages|name|names|number|numbers|price|prices|value|values|job|jobs|task|tasks|goal|goals|dream|dreams|team|teams|tool|tools|file|files|page|pages|line|lines|item|items|step|steps|form|forms|type|types|kind|kinds|level|levels|group|groups|version|versions|model|models|solution|solutions|alternative|alternatives|moment|moments|hour|hours|minute|minutes|week|weeks|month|months) (who|whom)\\b",
+"\\b(all|everything|nothing|something|anything|the only thing|the thing|the same) what\\b",
+"\\bin (the )?which (I|you|he|she|it|we|they) (live|lives|lived|work|works|worked|study|studies|studied|stay|stays|stayed|sleep|sleeps|slept|sit|sits|sat|eat|eats|ate|meet|meets|met|play|plays|played|grew up|was born|were born|are|is|was|were)\\b",
+"\\b(this|that) (kinds?|types?|sorts?) of (\\w+s)\\b",
+"\\b(these|those) (kind|type|sort) of\\b"
+],
+"repls": [],
+"message": "'%s' is a Portuguese relative-pronoun calque. English rephrases it: 'that / which' for things (o livro que -> the book that), 'who' for people, 'everything that' (tudo o que), 'where' (em que), 'this kind of thing' (esse tipo de coisa)."
+},
+{
+"file": "Complements/InsteadOf.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(instead|rather) of to",
+"(despite|in spite) of to",
+"(instead|rather) to"
+],
+"repls": [
+{
+"pat": "(?i)^(instead|rather) of to\\b",
+"rep": "$1 of"
+},
+{
+"pat": "(?i)^(despite|in spite) of to\\b",
+"rep": "$1"
+},
+{
+"pat": "(?i)^(instead|rather) to\\b",
+"rep": "$1 of"
+}
+],
+"message": "'%s' \u2192 English says '%s' (em vez de / apesar de)."
+},
+{
+"file": "Complements/KnowHowTo.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(I|you|we|they|he|she) (know|knows|knew) to (\\w+)"
+],
+"repls": [
+{
+"pat": "(?i)\\b(know|knows|knew) to\\b",
+"rep": "$1 how to"
+}
+],
+"message": "'%s' \u2192 English says '%s' (sei nadar)."
+},
+{
+"file": "Complements/MadeMeTo.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"(let|lets|letting|make|makes|made|making) (me|you|him|her|us|them) to (\\w+)"
+],
+"repls": [
+{
+"pat": "(?i)\\bto (?=\\w)",
+"rep": ""
+}
+],
+"message": "'%s' \u2192 English says '%s' (me fez esperar; no 'to')."
+},
+{
+"file": "Complements/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:must|could|should|would|can|may|might|cannot|can't|couldn't|shouldn't|wouldn't|won't|mustn't)\\s+to\\s+\\w+",
+"\\b(?:enjoy|enjoys|enjoyed|avoid|avoids|avoided|finish|finishes|finished|mind|minds|minded|consider|considers|considered|suggest|suggests|suggested|recommend|recommends|recommended|practice|practise|practices|practised|keep|keeps|kept|imagine|imagined|miss|misses|missed|deny|denied|delay|delayed|postpone|postponed|admit|admitted|appreciate|appreciated|can't stand|couldn't stand|can't help|couldn't help|look forward to|looking forward to|be used to|get used to|feel like|felt like|worth|worthwhile)\\s+to\\s+\\w+",
+"\\b(?:is|are|was|were|be|been|being)\\s+(?:not\\s+)?(?:worth|worthwhile)\\s+(?:to|of)\\b",
+"\\b(?:for|in order)\\s+(?:that|to that)\\s+(?:I|you|he|she|it|we|they)\\s+(?:can|could|may|might|will|would)\\b",
+"\\b(?:I|we|you|they|he|she)\\s+(?:wait|waits|waited|hope|hopes|hoped)\\s+(?:that|so)\\b",
+"(?m)(?:^|(?<=[.!?]\\s))(?:can|could)\\s+be(?:[.!?,]| that)",
+"(?m)(?:^|(?<=[.!?]\\s))(?:logically|obviously|clearly|naturally),?\\s+(?:yes|no|that|it|this|I|we|you|they|he|she)\\b"
+],
+"repls": [],
+"message": "'%s' is a Portuguese complementation calque. English rephrases it: 'must go' (deve ir), 'enjoy doing' (gosto de fazer), 'worth doing', 'so that', 'I hope so', 'maybe' (pode ser), 'of course' (logicamente)."
+},
+{
+"file": "Complements/ThanksGod.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": false,
+"tokens": [
+"thanks god",
+"thank to god",
+"if god (wants|want|wills|will)"
+],
+"repls": [
+{
+"pat": "(?i)^thanks god\\b",
+"rep": "Thank God"
+},
+{
+"pat": "(?i)^thank to god\\b",
+"rep": "Thank God"
+},
+{
+"pat": "(?i)^if god (?:wants|want|wills|will)\\b",
+"rep": "God willing"
+}
+],
+"message": "'%s' \u2192 English says '%s' (gra\u00e7as a Deus / se Deus quiser)."
+},
+{
+"file": "TakeOut/Phrases.yml",
+"extends": "existence",
+"level": "warning",
+"ignorecase": true,
+"nonword": true,
+"tokens": [
+"\\b(?:take|takes|took|taking)\\s+out\\s+(?:first|second|third|last)\\s+place\\b",
+"\\b(?:take|takes|took|taking)\\s+out\\s+(?:the |a |some )?(?:delay|backlog)\\b",
+"\\b(?:take|takes|took|taking)\\s+out\\s+(?:a |some |the )?(?:time|moment|minutes|day|afternoon)\\s+(?:to|for)\\b",
+"\\b(?:take|takes|took|taking)\\s+out\\s+(?:the |a )?table\\b",
+"\\b(?:take|takes|took|taking)\\s+out\\s+(?:sarro|onda)\\s+(?:of|with|from)\\b",
+"\\b(?:take|takes|took|taking)\\s+out\\s+(?:of|from)\\s+(?:the )?letter\\b"
+],
+"repls": [],
+"message": "'%s' is a tirar calque. English rephrases it: 'come in first' (tirar primeiro lugar), 'catch up' (tirar o atraso), 'set aside time' (tirar um tempo), 'clear the table' (tirar a mesa), 'make fun of' (tirar sarro), 'handle easily' (tirar de letra)."
+}
+]

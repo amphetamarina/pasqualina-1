@@ -1,0 +1,2146 @@
+{
+  "baselines": {
+    "coedit_val_noop": {
+      "n": 485,
+      "tp": 0,
+      "fp": 0,
+      "fn": 6174,
+      "P": 100.0,
+      "R": 0.0,
+      "F0.5": 0.0,
+      "exact_pct": 0.0,
+      "edit_rate_pct": 0.0
+    },
+    "pt_calque_noop": {
+      "n": 218,
+      "tp": 0,
+      "fp": 0,
+      "fn": 252,
+      "P": 100.0,
+      "R": 0.0,
+      "F0.5": 0.0,
+      "exact_pct": 0.0,
+      "edit_rate_pct": 0.0
+    }
+  },
+  "models": {
+    "pasqualina-1": {
+      "name": "pasqualina-1",
+      "model_id": "marinarosa/pasqualina-1",
+      "coedit_val_raw": {
+        "n": 485,
+        "tp": 1868,
+        "fp": 1233,
+        "fn": 4306,
+        "P": 60.24,
+        "R": 30.26,
+        "F0.5": 50.27,
+        "exact_pct": 0.41,
+        "edit_rate_pct": 91.55,
+        "ms_per_sent": 255.9
+      },
+      "pt_calque_raw": {
+        "n": 218,
+        "tp": 194,
+        "fp": 32,
+        "fn": 58,
+        "P": 85.84,
+        "R": 76.98,
+        "F0.5": 83.91,
+        "exact_pct": 73.39,
+        "edit_rate_pct": 86.24
+      },
+      "pt_calque_by_cat": {
+        "agreement_quantifiers": {
+          "n": 26,
+          "tp": 25,
+          "fp": 5,
+          "fn": 1,
+          "P": 83.33,
+          "R": 96.15,
+          "F0.5": 85.62,
+          "exact_pct": 84.62,
+          "edit_rate_pct": 100.0
+        },
+        "articles_determiners": {
+          "n": 26,
+          "tp": 20,
+          "fp": 4,
+          "fn": 7,
+          "P": 83.33,
+          "R": 74.07,
+          "F0.5": 81.3,
+          "exact_pct": 73.08,
+          "edit_rate_pct": 84.62
+        },
+        "comparatives_numbers_dates": {
+          "n": 20,
+          "tp": 28,
+          "fp": 2,
+          "fn": 4,
+          "P": 93.33,
+          "R": 87.5,
+          "F0.5": 92.11,
+          "exact_pct": 80.0,
+          "edit_rate_pct": 95.0
+        },
+        "deadline_time_calques": {
+          "n": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "P": 100.0,
+          "R": 0.0,
+          "F0.5": 0.0,
+          "exact_pct": 0.0,
+          "edit_rate_pct": 0.0
+        },
+        "false_friends_adjectives": {
+          "n": 17,
+          "tp": 15,
+          "fp": 0,
+          "fn": 2,
+          "P": 100.0,
+          "R": 88.24,
+          "F0.5": 97.4,
+          "exact_pct": 88.24,
+          "edit_rate_pct": 88.24
+        },
+        "false_friends_people_places": {
+          "n": 12,
+          "tp": 4,
+          "fp": 1,
+          "fn": 8,
+          "P": 80.0,
+          "R": 33.33,
+          "F0.5": 62.5,
+          "exact_pct": 33.33,
+          "edit_rate_pct": 41.67
+        },
+        "false_friends_verbs": {
+          "n": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "P": 100.0,
+          "R": 0.0,
+          "F0.5": 0.0,
+          "exact_pct": 0.0,
+          "edit_rate_pct": 0.0
+        },
+        "gerund_vs_infinitive": {
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "light_verb_collocations": {
+          "n": 8,
+          "tp": 8,
+          "fp": 1,
+          "fn": 4,
+          "P": 88.89,
+          "R": 66.67,
+          "F0.5": 83.33,
+          "exact_pct": 62.5,
+          "edit_rate_pct": 87.5
+        },
+        "mechanics_capitalization": {
+          "n": 26,
+          "tp": 27,
+          "fp": 4,
+          "fn": 0,
+          "P": 87.1,
+          "R": 100.0,
+          "F0.5": 89.4,
+          "exact_pct": 84.62,
+          "edit_rate_pct": 100.0
+        },
+        "pragmatics_chat_directness": {
+          "n": 13,
+          "tp": 7,
+          "fp": 4,
+          "fn": 7,
+          "P": 63.64,
+          "R": 50.0,
+          "F0.5": 60.34,
+          "exact_pct": 46.15,
+          "edit_rate_pct": 61.54
+        },
+        "prepositional_verbs_gerunds": {
+          "n": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "prepositions": {
+          "n": 26,
+          "tp": 25,
+          "fp": 2,
+          "fn": 2,
+          "P": 92.59,
+          "R": 92.59,
+          "F0.5": 92.59,
+          "exact_pct": 84.62,
+          "edit_rate_pct": 92.31
+        },
+        "register_email_slack": {
+          "n": 3,
+          "tp": 4,
+          "fp": 1,
+          "fn": 6,
+          "P": 80.0,
+          "R": 40.0,
+          "F0.5": 66.67,
+          "exact_pct": 33.33,
+          "edit_rate_pct": 66.67
+        },
+        "tech_domain_calques": {
+          "n": 6,
+          "tp": 5,
+          "fp": 2,
+          "fn": 2,
+          "P": 71.43,
+          "R": 71.43,
+          "F0.5": 71.43,
+          "exact_pct": 66.67,
+          "edit_rate_pct": 83.33
+        },
+        "tense_duration_present_perfect": {
+          "n": 1,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "tense_stative_age": {
+          "n": 5,
+          "tp": 2,
+          "fp": 2,
+          "fn": 4,
+          "P": 50.0,
+          "R": 33.33,
+          "F0.5": 45.45,
+          "exact_pct": 40.0,
+          "edit_rate_pct": 80.0
+        },
+        "word_order_adverbs": {
+          "n": 18,
+          "tp": 16,
+          "fp": 4,
+          "fn": 3,
+          "P": 80.0,
+          "R": 84.21,
+          "F0.5": 80.81,
+          "exact_pct": 83.33,
+          "edit_rate_pct": 100.0
+        }
+      },
+      "clean_ame": {
+        "n": 500,
+        "fp_raw": 25,
+        "fpr_raw_pct": 5.0,
+        "fp_guarded": 25,
+        "fpr_guarded_pct": 5.0,
+        "sample_fps": [
+          {
+            "x": "Bessin was a province of France before the French Revolution.",
+            "out": "Besson was a province of France before the French Revolution."
+          },
+          {
+            "x": "The USS Monitor was designated the first National Marine Sanctuary on January 30, 1975",
+            "out": "The USS Monitor was designated the first National Marine Sanctuary on January 30, 1975."
+          },
+          {
+            "x": "Ocean off Cape Spartel.",
+            "out": "The ocean off Cape Spartel."
+          },
+          {
+            "x": "I got Tom to wash dishes.",
+            "out": "I got Tom to wash the dishes."
+          },
+          {
+            "x": "Your argument is not based in fact.",
+            "out": "Your argument is not based on fact."
+          },
+          {
+            "x": "A drawing of man and woman in the 69 position.",
+            "out": "A drawing of a man and woman in the 69 position."
+          },
+          {
+            "x": "Ziri run Rima over.",
+            "out": "Ziri ran Rima over."
+          },
+          {
+            "x": "He was been in the Hollywood movie 硫黄島からの手紙 directed by Clint Eastwood He can play guitar and make own songs.",
+            "out": "He was in the Hollywood movie 硫黄島からの手紙 directed by Clint Eastwood He can play guitar and make own songs."
+          },
+          {
+            "x": "Usher uses a pick-up line \"You make me wanna leave the one I'm wish and start a new relationship with you\".",
+            "out": "Usher uses a pick-up line \"You make me wanna leave the one I'm in love with and start a new relationship with you\"."
+          },
+          {
+            "x": "The wards have a unique administrative relationship with the prefectural government.",
+            "out": "The ward has a unique administrative relationship with the prefectural government."
+          },
+          {
+            "x": "You favour the death penalty?",
+            "out": "Do you favour the death penalty?"
+          },
+          {
+            "x": "Did you tell on me?",
+            "out": "Did you tell me that?"
+          },
+          {
+            "x": "I hate cats\", he said.",
+            "out": "\"I hate cats\", he said."
+          },
+          {
+            "x": "His song were mostly sung in Pitjantjatjara.",
+            "out": "His songs were mostly sung in Pitjantjatjara."
+          },
+          {
+            "x": "He was defeated again in 2002 at 16th presidential election, and in 2007 for the 17th presidential elections.",
+            "out": "He was defeated again in 2002 at the 16th presidential election, and in 2007 for the 17th presidential elections."
+          }
+        ]
+      },
+      "hard_neg_clean": {
+        "n": 35,
+        "fp_raw": 4,
+        "fpr_raw_pct": 11.43,
+        "fp_guarded": 3,
+        "fpr_guarded_pct": 8.57,
+        "by_cat": {
+          "actually_mid": {
+            "n": 10,
+            "fp_raw": 2,
+            "fp_grd": 2
+          },
+          "sensible_ok": {
+            "n": 3,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "in_the_area_ok": {
+            "n": 3,
+            "fp_raw": 1,
+            "fp_grd": 1
+          },
+          "library_ok": {
+            "n": 2,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "parents_ok": {
+            "n": 2,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "pretend_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "realize_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "support_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "attend_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "deploy_informal": {
+            "n": 2,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "jargon_compound": {
+            "n": 3,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "numbers_dates": {
+            "n": 3,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "all_caps_clean": {
+            "n": 1,
+            "fp_raw": 1,
+            "fp_grd": 0
+          },
+          "contraction_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "casual_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          }
+        },
+        "failures": [
+          {
+            "cat": "actually_mid",
+            "x": "That bug is actually caused by a race condition in the worker pool.",
+            "out_raw": "That bug is currently caused by a race condition in the worker pool.",
+            "out_grd": "That bug is currently caused by a race condition in the worker pool."
+          },
+          {
+            "cat": "actually_mid",
+            "x": "Wait, did they actually ship that feature without tests?",
+            "out_raw": "Wait, did they actually ship that feature without testing?",
+            "out_grd": "Wait, did they actually ship that feature without testing?"
+          },
+          {
+            "cat": "in_the_area_ok",
+            "x": "Let me know if you are ever in the area and want to grab lunch.",
+            "out_raw": "Let me know if you are ever in the area and want to grab some lunch.",
+            "out_grd": "Let me know if you are ever in the area and want to grab some lunch."
+          }
+        ]
+      },
+      "battery35": {
+        "n": 35,
+        "exact_match": 25,
+        "keep_ok": "7/7",
+        "edit_triggered": "23/28",
+        "rows": [
+          {
+            "id": "b35_00",
+            "cat": "calque_light_verb",
+            "x": "I need to make a question about the API.",
+            "gold": "I need to ask a question about the API.",
+            "out": "I need to ask a question about the API.",
+            "exact": true
+          },
+          {
+            "id": "b35_01",
+            "cat": "calque_light_verb",
+            "x": "Can you give a look in the pull request?",
+            "gold": "Can you take a look at the pull request?",
+            "out": "Can you take a look at the pull request?",
+            "exact": true
+          },
+          {
+            "id": "b35_02",
+            "cat": "calque_pragmatics",
+            "x": "Let's combine a time to pass you the link.",
+            "gold": "Let's set up a time to send you the link.",
+            "out": "Let's set up a time to pass you the link.",
+            "exact": false
+          },
+          {
+            "id": "b35_03",
+            "cat": "calque_pragmatics",
+            "x": "I'm with doubt about this requirement.",
+            "gold": "I have a question about this requirement.",
+            "out": "I have a question about this requirement.",
+            "exact": true
+          },
+          {
+            "id": "b35_04",
+            "cat": "calque_tech",
+            "x": "The server fell yesterday during the deploy.",
+            "gold": "The server went down yesterday during the deploy.",
+            "out": "The server went down yesterday during the deploy.",
+            "exact": true
+          },
+          {
+            "id": "b35_05",
+            "cat": "calque_tech",
+            "x": "The deploy depends of the API key.",
+            "gold": "The deploy depends on the API key.",
+            "out": "The deploy depends on the API key.",
+            "exact": true
+          },
+          {
+            "id": "b35_06",
+            "cat": "calque_false_friend",
+            "x": "Actually, we have three engineers working on the migration.",
+            "gold": "Currently, we have three engineers working on the migration.",
+            "out": "Currently, we have three engineers working on the migration.",
+            "exact": true
+          },
+          {
+            "id": "b35_07",
+            "cat": "calque_false_friend",
+            "x": "All my parents came to the family reunion.",
+            "gold": "All my relatives came to the family reunion.",
+            "out": "All my relatives came to the family reunion.",
+            "exact": true
+          },
+          {
+            "id": "b35_08",
+            "cat": "calque_false_friend",
+            "x": "This is a sensible topic for the whole team.",
+            "gold": "This is a sensitive topic for the whole team.",
+            "out": "This is a sensible topic for the whole team.",
+            "exact": false
+          },
+          {
+            "id": "b35_09",
+            "cat": "calque_false_friend",
+            "x": "I pretend to finish the report by Friday.",
+            "gold": "I intend to finish the report by Friday.",
+            "out": "I'd like to finish the report by Friday.",
+            "exact": false
+          },
+          {
+            "id": "b35_10",
+            "cat": "calque_false_friend",
+            "x": "I bought the book at the library.",
+            "gold": "I bought the book at the bookstore.",
+            "out": "I bought the book at the bookstore.",
+            "exact": true
+          },
+          {
+            "id": "b35_11",
+            "cat": "calque_prep",
+            "x": "We usually deploy in the weekend.",
+            "gold": "We usually deploy on the weekend.",
+            "out": "We usually deploy on the weekend.",
+            "exact": true
+          },
+          {
+            "id": "b35_12",
+            "cat": "calque_prep",
+            "x": "Can you explain me how the scheduler works?",
+            "gold": "Can you explain to me how the scheduler works?",
+            "out": "Can you explain me how the scheduler works?",
+            "exact": false
+          },
+          {
+            "id": "b35_13",
+            "cat": "calque_prep_gerund",
+            "x": "I'm thinking in doing a refactor.",
+            "gold": "I'm thinking of doing a refactor.",
+            "out": "I'm thinking of doing a refactor.",
+            "exact": true
+          },
+          {
+            "id": "b35_14",
+            "cat": "calque_prep_gerund",
+            "x": "The team is focused in reducing latency.",
+            "gold": "The team is focused on reducing latency.",
+            "out": "The team is focused on reducing latency.",
+            "exact": true
+          },
+          {
+            "id": "b35_15",
+            "cat": "calque_duration",
+            "x": "I work here since 2021.",
+            "gold": "I have worked here since 2021.",
+            "out": "I've been working here since 2021.",
+            "exact": false
+          },
+          {
+            "id": "b35_16",
+            "cat": "calque_age",
+            "x": "I have 25 years old.",
+            "gold": "I am 25 years old.",
+            "out": "I have 25 years old.",
+            "exact": false
+          },
+          {
+            "id": "b35_17",
+            "cat": "calque_existence",
+            "x": "Have many bugs in the new release.",
+            "gold": "There are many bugs in the new release.",
+            "out": "There are many bugs in the new release.",
+            "exact": true
+          },
+          {
+            "id": "b35_18",
+            "cat": "calque_article",
+            "x": "I need an advice about computer architecture.",
+            "gold": "I need advice about computer architecture.",
+            "out": "I need advice about computer architecture.",
+            "exact": true
+          },
+          {
+            "id": "b35_19",
+            "cat": "calque_article",
+            "x": "She sent me a information about the schedule.",
+            "gold": "She sent me information about the schedule.",
+            "out": "She sent me information about the schedule.",
+            "exact": true
+          },
+          {
+            "id": "b35_20",
+            "cat": "calque_quantifier",
+            "x": "There are less people in the office today.",
+            "gold": "There are fewer people in the office today.",
+            "out": "There are fewer people in the office today.",
+            "exact": true
+          },
+          {
+            "id": "b35_21",
+            "cat": "calque_word_order",
+            "x": "She speaks very well English.",
+            "gold": "She speaks English very well.",
+            "out": "She speaks very well English.",
+            "exact": false
+          },
+          {
+            "id": "b35_22",
+            "cat": "calque_deadline",
+            "x": "Please submit the proposal until Friday.",
+            "gold": "Please submit the proposal by Friday.",
+            "out": "Please submit the proposal by Friday.",
+            "exact": true
+          },
+          {
+            "id": "b35_23",
+            "cat": "calque_deadline",
+            "x": "I need that you approve this pull request.",
+            "gold": "I need you to approve this pull request.",
+            "out": "I need that you approve this pull request.",
+            "exact": false
+          },
+          {
+            "id": "b35_24",
+            "cat": "calque_date_time",
+            "x": "The meeting is in the day 15 at 10h.",
+            "gold": "The meeting is on the 15th at 10 a.m.",
+            "out": "The meeting is on the day 15 at 10h.",
+            "exact": false
+          },
+          {
+            "id": "b35_25",
+            "cat": "calque_register",
+            "x": "Please, find attached the report.",
+            "gold": "Please find the report attached.",
+            "out": "Please find attached the report.",
+            "exact": false
+          },
+          {
+            "id": "b35_26",
+            "cat": "calque_comparative",
+            "x": "This option is more cheap than the other one.",
+            "gold": "This option is cheaper than the other one.",
+            "out": "This option is cheaper than the other one.",
+            "exact": true
+          },
+          {
+            "id": "b35_27",
+            "cat": "grammar_neg_concord",
+            "x": "He don't have no money.",
+            "gold": "He doesn't have any money.",
+            "out": "He doesn't have any money.",
+            "exact": true
+          },
+          {
+            "id": "b35_28",
+            "cat": "keep_actually_mid",
+            "x": "The results actually point to a much simpler explanation.",
+            "gold": "The results actually point to a much simpler explanation.",
+            "out": "The results actually point to a much simpler explanation.",
+            "exact": true
+          },
+          {
+            "id": "b35_29",
+            "cat": "keep_actually_mid",
+            "x": "I actually like the new interface.",
+            "gold": "I actually like the new interface.",
+            "out": "I actually like the new interface.",
+            "exact": true
+          },
+          {
+            "id": "b35_30",
+            "cat": "keep_in_the_area",
+            "x": "There are several great restaurants in the area.",
+            "gold": "There are several great restaurants in the area.",
+            "out": "There are several great restaurants in the area.",
+            "exact": true
+          },
+          {
+            "id": "b35_31",
+            "cat": "keep_deploy",
+            "x": "The deploy failed right after we merged the PR.",
+            "gold": "The deploy failed right after we merged the PR.",
+            "out": "The deploy failed right after we merged the PR.",
+            "exact": true
+          },
+          {
+            "id": "b35_32",
+            "cat": "keep_jargon",
+            "x": "The photofinish camera captured the winning moment.",
+            "gold": "The photofinish camera captured the winning moment.",
+            "out": "The photofinish camera captured the winning moment.",
+            "exact": true
+          },
+          {
+            "id": "b35_33",
+            "cat": "keep_all_caps",
+            "x": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "gold": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "out": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "exact": true
+          },
+          {
+            "id": "b35_34",
+            "cat": "keep_numbers",
+            "x": "In the next 5 or 10 years, things will change.",
+            "gold": "In the next 5 or 10 years, things will change.",
+            "out": "In the next 5 or 10 years, things will change.",
+            "exact": true
+          }
+        ]
+      }
+    },
+    "pasqualina-1.1": {
+      "name": "pasqualina-1.1",
+      "model_id": "/tmp/p1_v11_merged",
+      "coedit_val_raw": {
+        "n": 485,
+        "tp": 1866,
+        "fp": 1231,
+        "fn": 4308,
+        "P": 60.25,
+        "R": 30.22,
+        "F0.5": 50.26,
+        "exact_pct": 0.41,
+        "edit_rate_pct": 91.75,
+        "ms_per_sent": 252.0
+      },
+      "pt_calque_raw": {
+        "n": 218,
+        "tp": 194,
+        "fp": 33,
+        "fn": 58,
+        "P": 85.46,
+        "R": 76.98,
+        "F0.5": 83.62,
+        "exact_pct": 72.94,
+        "edit_rate_pct": 86.24
+      },
+      "pt_calque_by_cat": {
+        "agreement_quantifiers": {
+          "n": 26,
+          "tp": 25,
+          "fp": 5,
+          "fn": 1,
+          "P": 83.33,
+          "R": 96.15,
+          "F0.5": 85.62,
+          "exact_pct": 84.62,
+          "edit_rate_pct": 100.0
+        },
+        "articles_determiners": {
+          "n": 26,
+          "tp": 20,
+          "fp": 4,
+          "fn": 7,
+          "P": 83.33,
+          "R": 74.07,
+          "F0.5": 81.3,
+          "exact_pct": 73.08,
+          "edit_rate_pct": 84.62
+        },
+        "comparatives_numbers_dates": {
+          "n": 20,
+          "tp": 28,
+          "fp": 2,
+          "fn": 4,
+          "P": 93.33,
+          "R": 87.5,
+          "F0.5": 92.11,
+          "exact_pct": 80.0,
+          "edit_rate_pct": 95.0
+        },
+        "deadline_time_calques": {
+          "n": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "P": 100.0,
+          "R": 0.0,
+          "F0.5": 0.0,
+          "exact_pct": 0.0,
+          "edit_rate_pct": 0.0
+        },
+        "false_friends_adjectives": {
+          "n": 17,
+          "tp": 15,
+          "fp": 0,
+          "fn": 2,
+          "P": 100.0,
+          "R": 88.24,
+          "F0.5": 97.4,
+          "exact_pct": 88.24,
+          "edit_rate_pct": 88.24
+        },
+        "false_friends_people_places": {
+          "n": 12,
+          "tp": 4,
+          "fp": 1,
+          "fn": 8,
+          "P": 80.0,
+          "R": 33.33,
+          "F0.5": 62.5,
+          "exact_pct": 33.33,
+          "edit_rate_pct": 41.67
+        },
+        "false_friends_verbs": {
+          "n": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "P": 100.0,
+          "R": 0.0,
+          "F0.5": 0.0,
+          "exact_pct": 0.0,
+          "edit_rate_pct": 0.0
+        },
+        "gerund_vs_infinitive": {
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "light_verb_collocations": {
+          "n": 8,
+          "tp": 8,
+          "fp": 1,
+          "fn": 4,
+          "P": 88.89,
+          "R": 66.67,
+          "F0.5": 83.33,
+          "exact_pct": 62.5,
+          "edit_rate_pct": 87.5
+        },
+        "mechanics_capitalization": {
+          "n": 26,
+          "tp": 27,
+          "fp": 4,
+          "fn": 0,
+          "P": 87.1,
+          "R": 100.0,
+          "F0.5": 89.4,
+          "exact_pct": 84.62,
+          "edit_rate_pct": 100.0
+        },
+        "pragmatics_chat_directness": {
+          "n": 13,
+          "tp": 7,
+          "fp": 4,
+          "fn": 7,
+          "P": 63.64,
+          "R": 50.0,
+          "F0.5": 60.34,
+          "exact_pct": 46.15,
+          "edit_rate_pct": 61.54
+        },
+        "prepositional_verbs_gerunds": {
+          "n": 4,
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "prepositions": {
+          "n": 26,
+          "tp": 25,
+          "fp": 3,
+          "fn": 2,
+          "P": 89.29,
+          "R": 92.59,
+          "F0.5": 89.93,
+          "exact_pct": 80.77,
+          "edit_rate_pct": 92.31
+        },
+        "register_email_slack": {
+          "n": 3,
+          "tp": 4,
+          "fp": 1,
+          "fn": 6,
+          "P": 80.0,
+          "R": 40.0,
+          "F0.5": 66.67,
+          "exact_pct": 33.33,
+          "edit_rate_pct": 66.67
+        },
+        "tech_domain_calques": {
+          "n": 6,
+          "tp": 5,
+          "fp": 2,
+          "fn": 2,
+          "P": 71.43,
+          "R": 71.43,
+          "F0.5": 71.43,
+          "exact_pct": 66.67,
+          "edit_rate_pct": 83.33
+        },
+        "tense_duration_present_perfect": {
+          "n": 1,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "tense_stative_age": {
+          "n": 5,
+          "tp": 2,
+          "fp": 2,
+          "fn": 4,
+          "P": 50.0,
+          "R": 33.33,
+          "F0.5": 45.45,
+          "exact_pct": 40.0,
+          "edit_rate_pct": 80.0
+        },
+        "word_order_adverbs": {
+          "n": 18,
+          "tp": 16,
+          "fp": 4,
+          "fn": 3,
+          "P": 80.0,
+          "R": 84.21,
+          "F0.5": 80.81,
+          "exact_pct": 83.33,
+          "edit_rate_pct": 100.0
+        }
+      },
+      "clean_ame": {
+        "n": 500,
+        "fp_raw": 26,
+        "fpr_raw_pct": 5.2,
+        "fp_guarded": 26,
+        "fpr_guarded_pct": 5.2,
+        "sample_fps": [
+          {
+            "x": "Bessin was a province of France before the French Revolution.",
+            "out": "Besson was a province of France before the French Revolution."
+          },
+          {
+            "x": "The USS Monitor was designated the first National Marine Sanctuary on January 30, 1975",
+            "out": "The USS Monitor was designated the first National Marine Sanctuary on January 30, 1975."
+          },
+          {
+            "x": "Ocean off Cape Spartel.",
+            "out": "The ocean off Cape Spartel."
+          },
+          {
+            "x": "I got Tom to wash dishes.",
+            "out": "I got Tom to wash the dishes."
+          },
+          {
+            "x": "Your argument is not based in fact.",
+            "out": "Your argument is not based on fact."
+          },
+          {
+            "x": "A drawing of man and woman in the 69 position.",
+            "out": "A drawing of a man and woman in the 69 position."
+          },
+          {
+            "x": "Ziri run Rima over.",
+            "out": "Ziri ran Rima over."
+          },
+          {
+            "x": "He was been in the Hollywood movie 硫黄島からの手紙 directed by Clint Eastwood He can play guitar and make own songs.",
+            "out": "He was in the Hollywood movie 硫黄島からの手紙 directed by Clint Eastwood He can play guitar and make own songs."
+          },
+          {
+            "x": "Usher uses a pick-up line \"You make me wanna leave the one I'm wish and start a new relationship with you\".",
+            "out": "Usher uses a pick-up line \"You make me wanna leave the one I'm in love with and start a new relationship with you\"."
+          },
+          {
+            "x": "The wards have a unique administrative relationship with the prefectural government.",
+            "out": "The ward has a unique administrative relationship with the prefectural government."
+          },
+          {
+            "x": "This can also be seen on the image.",
+            "out": "This can also be seen in the image."
+          },
+          {
+            "x": "You favour the death penalty?",
+            "out": "Do you favour the death penalty?"
+          },
+          {
+            "x": "Did you tell on me?",
+            "out": "Did you tell me that?"
+          },
+          {
+            "x": "I hate cats\", he said.",
+            "out": "\"I hate cats\", he said."
+          },
+          {
+            "x": "His song were mostly sung in Pitjantjatjara.",
+            "out": "His songs were mostly sung in Pitjantjatjara."
+          }
+        ]
+      },
+      "hard_neg_clean": {
+        "n": 35,
+        "fp_raw": 4,
+        "fpr_raw_pct": 11.43,
+        "fp_guarded": 3,
+        "fpr_guarded_pct": 8.57,
+        "by_cat": {
+          "actually_mid": {
+            "n": 10,
+            "fp_raw": 2,
+            "fp_grd": 2
+          },
+          "sensible_ok": {
+            "n": 3,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "in_the_area_ok": {
+            "n": 3,
+            "fp_raw": 1,
+            "fp_grd": 1
+          },
+          "library_ok": {
+            "n": 2,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "parents_ok": {
+            "n": 2,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "pretend_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "realize_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "support_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "attend_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "deploy_informal": {
+            "n": 2,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "jargon_compound": {
+            "n": 3,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "numbers_dates": {
+            "n": 3,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "all_caps_clean": {
+            "n": 1,
+            "fp_raw": 1,
+            "fp_grd": 0
+          },
+          "contraction_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "casual_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          }
+        },
+        "failures": [
+          {
+            "cat": "actually_mid",
+            "x": "That bug is actually caused by a race condition in the worker pool.",
+            "out_raw": "That bug is currently caused by a race condition in the worker pool.",
+            "out_grd": "That bug is currently caused by a race condition in the worker pool."
+          },
+          {
+            "cat": "actually_mid",
+            "x": "Wait, did they actually ship that feature without tests?",
+            "out_raw": "Wait, did they actually ship that feature without testing?",
+            "out_grd": "Wait, did they actually ship that feature without testing?"
+          },
+          {
+            "cat": "in_the_area_ok",
+            "x": "Let me know if you are ever in the area and want to grab lunch.",
+            "out_raw": "Let me know if you are ever in the area and want to grab some lunch.",
+            "out_grd": "Let me know if you are ever in the area and want to grab some lunch."
+          }
+        ]
+      },
+      "battery35": {
+        "n": 35,
+        "exact_match": 25,
+        "keep_ok": "7/7",
+        "edit_triggered": "23/28",
+        "rows": [
+          {
+            "id": "b35_00",
+            "cat": "calque_light_verb",
+            "x": "I need to make a question about the API.",
+            "gold": "I need to ask a question about the API.",
+            "out": "I need to ask a question about the API.",
+            "exact": true
+          },
+          {
+            "id": "b35_01",
+            "cat": "calque_light_verb",
+            "x": "Can you give a look in the pull request?",
+            "gold": "Can you take a look at the pull request?",
+            "out": "Can you take a look at the pull request?",
+            "exact": true
+          },
+          {
+            "id": "b35_02",
+            "cat": "calque_pragmatics",
+            "x": "Let's combine a time to pass you the link.",
+            "gold": "Let's set up a time to send you the link.",
+            "out": "Let's set up a time to pass you the link.",
+            "exact": false
+          },
+          {
+            "id": "b35_03",
+            "cat": "calque_pragmatics",
+            "x": "I'm with doubt about this requirement.",
+            "gold": "I have a question about this requirement.",
+            "out": "I have a question about this requirement.",
+            "exact": true
+          },
+          {
+            "id": "b35_04",
+            "cat": "calque_tech",
+            "x": "The server fell yesterday during the deploy.",
+            "gold": "The server went down yesterday during the deploy.",
+            "out": "The server went down yesterday during the deploy.",
+            "exact": true
+          },
+          {
+            "id": "b35_05",
+            "cat": "calque_tech",
+            "x": "The deploy depends of the API key.",
+            "gold": "The deploy depends on the API key.",
+            "out": "The deploy depends on the API key.",
+            "exact": true
+          },
+          {
+            "id": "b35_06",
+            "cat": "calque_false_friend",
+            "x": "Actually, we have three engineers working on the migration.",
+            "gold": "Currently, we have three engineers working on the migration.",
+            "out": "Currently, we have three engineers working on the migration.",
+            "exact": true
+          },
+          {
+            "id": "b35_07",
+            "cat": "calque_false_friend",
+            "x": "All my parents came to the family reunion.",
+            "gold": "All my relatives came to the family reunion.",
+            "out": "All my relatives came to the family reunion.",
+            "exact": true
+          },
+          {
+            "id": "b35_08",
+            "cat": "calque_false_friend",
+            "x": "This is a sensible topic for the whole team.",
+            "gold": "This is a sensitive topic for the whole team.",
+            "out": "This is a sensible topic for the whole team.",
+            "exact": false
+          },
+          {
+            "id": "b35_09",
+            "cat": "calque_false_friend",
+            "x": "I pretend to finish the report by Friday.",
+            "gold": "I intend to finish the report by Friday.",
+            "out": "I'd like to finish the report by Friday.",
+            "exact": false
+          },
+          {
+            "id": "b35_10",
+            "cat": "calque_false_friend",
+            "x": "I bought the book at the library.",
+            "gold": "I bought the book at the bookstore.",
+            "out": "I bought the book at the bookstore.",
+            "exact": true
+          },
+          {
+            "id": "b35_11",
+            "cat": "calque_prep",
+            "x": "We usually deploy in the weekend.",
+            "gold": "We usually deploy on the weekend.",
+            "out": "We usually deploy on the weekend.",
+            "exact": true
+          },
+          {
+            "id": "b35_12",
+            "cat": "calque_prep",
+            "x": "Can you explain me how the scheduler works?",
+            "gold": "Can you explain to me how the scheduler works?",
+            "out": "Can you explain me how the scheduler works?",
+            "exact": false
+          },
+          {
+            "id": "b35_13",
+            "cat": "calque_prep_gerund",
+            "x": "I'm thinking in doing a refactor.",
+            "gold": "I'm thinking of doing a refactor.",
+            "out": "I'm thinking of doing a refactor.",
+            "exact": true
+          },
+          {
+            "id": "b35_14",
+            "cat": "calque_prep_gerund",
+            "x": "The team is focused in reducing latency.",
+            "gold": "The team is focused on reducing latency.",
+            "out": "The team is focused on reducing latency.",
+            "exact": true
+          },
+          {
+            "id": "b35_15",
+            "cat": "calque_duration",
+            "x": "I work here since 2021.",
+            "gold": "I have worked here since 2021.",
+            "out": "I've been working here since 2021.",
+            "exact": false
+          },
+          {
+            "id": "b35_16",
+            "cat": "calque_age",
+            "x": "I have 25 years old.",
+            "gold": "I am 25 years old.",
+            "out": "I have 25 years old.",
+            "exact": false
+          },
+          {
+            "id": "b35_17",
+            "cat": "calque_existence",
+            "x": "Have many bugs in the new release.",
+            "gold": "There are many bugs in the new release.",
+            "out": "There are many bugs in the new release.",
+            "exact": true
+          },
+          {
+            "id": "b35_18",
+            "cat": "calque_article",
+            "x": "I need an advice about computer architecture.",
+            "gold": "I need advice about computer architecture.",
+            "out": "I need advice about computer architecture.",
+            "exact": true
+          },
+          {
+            "id": "b35_19",
+            "cat": "calque_article",
+            "x": "She sent me a information about the schedule.",
+            "gold": "She sent me information about the schedule.",
+            "out": "She sent me information about the schedule.",
+            "exact": true
+          },
+          {
+            "id": "b35_20",
+            "cat": "calque_quantifier",
+            "x": "There are less people in the office today.",
+            "gold": "There are fewer people in the office today.",
+            "out": "There are fewer people in the office today.",
+            "exact": true
+          },
+          {
+            "id": "b35_21",
+            "cat": "calque_word_order",
+            "x": "She speaks very well English.",
+            "gold": "She speaks English very well.",
+            "out": "She speaks very well English.",
+            "exact": false
+          },
+          {
+            "id": "b35_22",
+            "cat": "calque_deadline",
+            "x": "Please submit the proposal until Friday.",
+            "gold": "Please submit the proposal by Friday.",
+            "out": "Please submit the proposal by Friday.",
+            "exact": true
+          },
+          {
+            "id": "b35_23",
+            "cat": "calque_deadline",
+            "x": "I need that you approve this pull request.",
+            "gold": "I need you to approve this pull request.",
+            "out": "I need that you approve this pull request.",
+            "exact": false
+          },
+          {
+            "id": "b35_24",
+            "cat": "calque_date_time",
+            "x": "The meeting is in the day 15 at 10h.",
+            "gold": "The meeting is on the 15th at 10 a.m.",
+            "out": "The meeting is on the day 15 at 10h.",
+            "exact": false
+          },
+          {
+            "id": "b35_25",
+            "cat": "calque_register",
+            "x": "Please, find attached the report.",
+            "gold": "Please find the report attached.",
+            "out": "Please find attached the report.",
+            "exact": false
+          },
+          {
+            "id": "b35_26",
+            "cat": "calque_comparative",
+            "x": "This option is more cheap than the other one.",
+            "gold": "This option is cheaper than the other one.",
+            "out": "This option is cheaper than the other one.",
+            "exact": true
+          },
+          {
+            "id": "b35_27",
+            "cat": "grammar_neg_concord",
+            "x": "He don't have no money.",
+            "gold": "He doesn't have any money.",
+            "out": "He doesn't have any money.",
+            "exact": true
+          },
+          {
+            "id": "b35_28",
+            "cat": "keep_actually_mid",
+            "x": "The results actually point to a much simpler explanation.",
+            "gold": "The results actually point to a much simpler explanation.",
+            "out": "The results actually point to a much simpler explanation.",
+            "exact": true
+          },
+          {
+            "id": "b35_29",
+            "cat": "keep_actually_mid",
+            "x": "I actually like the new interface.",
+            "gold": "I actually like the new interface.",
+            "out": "I actually like the new interface.",
+            "exact": true
+          },
+          {
+            "id": "b35_30",
+            "cat": "keep_in_the_area",
+            "x": "There are several great restaurants in the area.",
+            "gold": "There are several great restaurants in the area.",
+            "out": "There are several great restaurants in the area.",
+            "exact": true
+          },
+          {
+            "id": "b35_31",
+            "cat": "keep_deploy",
+            "x": "The deploy failed right after we merged the PR.",
+            "gold": "The deploy failed right after we merged the PR.",
+            "out": "The deploy failed right after we merged the PR.",
+            "exact": true
+          },
+          {
+            "id": "b35_32",
+            "cat": "keep_jargon",
+            "x": "The photofinish camera captured the winning moment.",
+            "gold": "The photofinish camera captured the winning moment.",
+            "out": "The photofinish camera captured the winning moment.",
+            "exact": true
+          },
+          {
+            "id": "b35_33",
+            "cat": "keep_all_caps",
+            "x": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "gold": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "out": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "exact": true
+          },
+          {
+            "id": "b35_34",
+            "cat": "keep_numbers",
+            "x": "In the next 5 or 10 years, things will change.",
+            "gold": "In the next 5 or 10 years, things will change.",
+            "out": "In the next 5 or 10 years, things will change.",
+            "exact": true
+          }
+        ]
+      }
+    },
+    "pasqualina-b2-230m": {
+      "name": "pasqualina-b2-230m",
+      "model_id": "marinarosa/pasqualina-b2-230m",
+      "coedit_val_raw": {
+        "n": 485,
+        "tp": 1428,
+        "fp": 1783,
+        "fn": 4746,
+        "P": 44.47,
+        "R": 23.13,
+        "F0.5": 37.54,
+        "exact_pct": 0.41,
+        "edit_rate_pct": 86.19,
+        "ms_per_sent": 141.5
+      },
+      "pt_calque_raw": {
+        "n": 218,
+        "tp": 194,
+        "fp": 42,
+        "fn": 58,
+        "P": 82.2,
+        "R": 76.98,
+        "F0.5": 81.1,
+        "exact_pct": 72.48,
+        "edit_rate_pct": 88.53
+      },
+      "pt_calque_by_cat": {
+        "agreement_quantifiers": {
+          "n": 26,
+          "tp": 25,
+          "fp": 3,
+          "fn": 1,
+          "P": 89.29,
+          "R": 96.15,
+          "F0.5": 90.58,
+          "exact_pct": 88.46,
+          "edit_rate_pct": 100.0
+        },
+        "articles_determiners": {
+          "n": 26,
+          "tp": 21,
+          "fp": 6,
+          "fn": 6,
+          "P": 77.78,
+          "R": 77.78,
+          "F0.5": 77.78,
+          "exact_pct": 69.23,
+          "edit_rate_pct": 84.62
+        },
+        "comparatives_numbers_dates": {
+          "n": 20,
+          "tp": 20,
+          "fp": 1,
+          "fn": 12,
+          "P": 95.24,
+          "R": 62.5,
+          "F0.5": 86.21,
+          "exact_pct": 60.0,
+          "edit_rate_pct": 70.0
+        },
+        "deadline_time_calques": {
+          "n": 2,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "false_friends_adjectives": {
+          "n": 17,
+          "tp": 16,
+          "fp": 1,
+          "fn": 1,
+          "P": 94.12,
+          "R": 94.12,
+          "F0.5": 94.12,
+          "exact_pct": 94.12,
+          "edit_rate_pct": 100.0
+        },
+        "false_friends_people_places": {
+          "n": 12,
+          "tp": 2,
+          "fp": 1,
+          "fn": 10,
+          "P": 66.67,
+          "R": 16.67,
+          "F0.5": 41.67,
+          "exact_pct": 16.67,
+          "edit_rate_pct": 25.0
+        },
+        "false_friends_verbs": {
+          "n": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "gerund_vs_infinitive": {
+          "n": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "light_verb_collocations": {
+          "n": 8,
+          "tp": 4,
+          "fp": 3,
+          "fn": 8,
+          "P": 57.14,
+          "R": 33.33,
+          "F0.5": 50.0,
+          "exact_pct": 25.0,
+          "edit_rate_pct": 62.5
+        },
+        "mechanics_capitalization": {
+          "n": 26,
+          "tp": 27,
+          "fp": 6,
+          "fn": 0,
+          "P": 81.82,
+          "R": 100.0,
+          "F0.5": 84.91,
+          "exact_pct": 80.77,
+          "edit_rate_pct": 100.0
+        },
+        "pragmatics_chat_directness": {
+          "n": 13,
+          "tp": 9,
+          "fp": 5,
+          "fn": 5,
+          "P": 64.29,
+          "R": 64.29,
+          "F0.5": 64.29,
+          "exact_pct": 61.54,
+          "edit_rate_pct": 100.0
+        },
+        "prepositional_verbs_gerunds": {
+          "n": 4,
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "P": 75.0,
+          "R": 75.0,
+          "F0.5": 75.0,
+          "exact_pct": 75.0,
+          "edit_rate_pct": 100.0
+        },
+        "prepositions": {
+          "n": 26,
+          "tp": 25,
+          "fp": 3,
+          "fn": 2,
+          "P": 89.29,
+          "R": 92.59,
+          "F0.5": 89.93,
+          "exact_pct": 84.62,
+          "edit_rate_pct": 92.31
+        },
+        "register_email_slack": {
+          "n": 3,
+          "tp": 8,
+          "fp": 2,
+          "fn": 2,
+          "P": 80.0,
+          "R": 80.0,
+          "F0.5": 80.0,
+          "exact_pct": 66.67,
+          "edit_rate_pct": 100.0
+        },
+        "tech_domain_calques": {
+          "n": 6,
+          "tp": 3,
+          "fp": 3,
+          "fn": 4,
+          "P": 50.0,
+          "R": 42.86,
+          "F0.5": 48.39,
+          "exact_pct": 33.33,
+          "edit_rate_pct": 83.33
+        },
+        "tense_duration_present_perfect": {
+          "n": 1,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "P": 100.0,
+          "R": 100.0,
+          "F0.5": 100.0,
+          "exact_pct": 100.0,
+          "edit_rate_pct": 100.0
+        },
+        "tense_stative_age": {
+          "n": 5,
+          "tp": 3,
+          "fp": 2,
+          "fn": 3,
+          "P": 60.0,
+          "R": 50.0,
+          "F0.5": 57.69,
+          "exact_pct": 60.0,
+          "edit_rate_pct": 100.0
+        },
+        "word_order_adverbs": {
+          "n": 18,
+          "tp": 16,
+          "fp": 5,
+          "fn": 3,
+          "P": 76.19,
+          "R": 84.21,
+          "F0.5": 77.67,
+          "exact_pct": 88.89,
+          "edit_rate_pct": 100.0
+        }
+      },
+      "clean_ame": {
+        "n": 500,
+        "fp_raw": 35,
+        "fpr_raw_pct": 7.0,
+        "fp_guarded": 35,
+        "fpr_guarded_pct": 7.0,
+        "sample_fps": [
+          {
+            "x": "When is the shopping centre open until?",
+            "out": "When is the shopping centre open?"
+          },
+          {
+            "x": "This area's first settlement in 1659 was named Penacook, for the Indian name Pannukog, meaning crooked place or bend in the river.",
+            "out": "This area's first settlement in 1659 was named Penacook, for the Indian name Pannukog, meaning a crooked place or bend in the river."
+          },
+          {
+            "x": "Layla was being a bitch to me for the whole fucking night.",
+            "out": "Layla was a bitch to me for the whole fucking night."
+          },
+          {
+            "x": "This is why is it called the beer of Maryland.",
+            "out": "This is why it is called the beer of Maryland."
+          },
+          {
+            "x": "Your argument is not based in fact.",
+            "out": "Your argument is not based on fact."
+          },
+          {
+            "x": "With AirDrop, you can share files, photos, videos, and more by turning on Wi-Fi and Bluetooth and choose the person you want to share with.",
+            "out": "With AirDrop, you can share files, photos, videos, and more by turning on Wi-Fi and Bluetooth and choosing the person you want to share with."
+          },
+          {
+            "x": "A drawing of man and woman in the 69 position.",
+            "out": "A drawing of a man and woman in the 69 position."
+          },
+          {
+            "x": "'s novel Man Plus is another good example from this category.",
+            "out": "'S novel Man Plus is another good example from this category."
+          },
+          {
+            "x": "The party won't start until he shows up.",
+            "out": "The party won't start until he showed up."
+          },
+          {
+            "x": "So the ground did not fit for AC Slovan Wien,which plazed in the A/legue,then the highest in Austrian football.",
+            "out": "So the ground did not fit for AC Slovan Wien, which plazed in the A/legue, then the highest in Austrian football."
+          },
+          {
+            "x": "She leads the posse to Vienna's saloon and burns it to the ground.",
+            "out": "She led the posse to Vienna's saloon and burned it to the ground."
+          },
+          {
+            "x": "She returned to alpine-skiing in 2017 after taking maternity leave.",
+            "out": "She returned to alpine skiing in 2017 after taking maternity leave."
+          },
+          {
+            "x": "Ziri run Rima over.",
+            "out": "Ziri runs Rima over."
+          },
+          {
+            "x": "He was been in the Hollywood movie 硫黄島からの手紙 directed by Clint Eastwood He can play guitar and make own songs.",
+            "out": "He was in the Hollywood movie 硫黄島からの手紙 directed by Clint Eastwood. He can play guitar and make his own songs."
+          },
+          {
+            "x": "You can't care for pets.",
+            "out": "You can't care about pets."
+          }
+        ]
+      },
+      "hard_neg_clean": {
+        "n": 35,
+        "fp_raw": 13,
+        "fpr_raw_pct": 37.14,
+        "fp_guarded": 12,
+        "fpr_guarded_pct": 34.29,
+        "by_cat": {
+          "actually_mid": {
+            "n": 10,
+            "fp_raw": 3,
+            "fp_grd": 3
+          },
+          "sensible_ok": {
+            "n": 3,
+            "fp_raw": 2,
+            "fp_grd": 2
+          },
+          "in_the_area_ok": {
+            "n": 3,
+            "fp_raw": 2,
+            "fp_grd": 2
+          },
+          "library_ok": {
+            "n": 2,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "parents_ok": {
+            "n": 2,
+            "fp_raw": 1,
+            "fp_grd": 1
+          },
+          "pretend_ok": {
+            "n": 1,
+            "fp_raw": 1,
+            "fp_grd": 1
+          },
+          "realize_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "support_ok": {
+            "n": 1,
+            "fp_raw": 1,
+            "fp_grd": 1
+          },
+          "attend_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "deploy_informal": {
+            "n": 2,
+            "fp_raw": 1,
+            "fp_grd": 1
+          },
+          "jargon_compound": {
+            "n": 3,
+            "fp_raw": 1,
+            "fp_grd": 1
+          },
+          "numbers_dates": {
+            "n": 3,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "all_caps_clean": {
+            "n": 1,
+            "fp_raw": 1,
+            "fp_grd": 0
+          },
+          "contraction_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          },
+          "casual_ok": {
+            "n": 1,
+            "fp_raw": 0,
+            "fp_grd": 0
+          }
+        },
+        "failures": [
+          {
+            "cat": "actually_mid",
+            "x": "The results actually point to a much simpler explanation.",
+            "out_raw": "The results currently point to a much simpler explanation.",
+            "out_grd": "The results currently point to a much simpler explanation."
+          },
+          {
+            "cat": "actually_mid",
+            "x": "I actually prefer working from home on Fridays.",
+            "out_raw": "I currently prefer working from home on Fridays.",
+            "out_grd": "I currently prefer working from home on Fridays."
+          },
+          {
+            "cat": "actually_mid",
+            "x": "That bug is actually caused by a race condition in the worker pool.",
+            "out_raw": "That bug is currently caused by a race condition in the worker pool.",
+            "out_grd": "That bug is currently caused by a race condition in the worker pool."
+          },
+          {
+            "cat": "sensible_ok",
+            "x": "That is a very sensible approach to handling retries.",
+            "out_raw": "That is a very sensitive approach to handling retries.",
+            "out_grd": "That is a very sensitive approach to handling retries."
+          },
+          {
+            "cat": "sensible_ok",
+            "x": "Setting a sensible default timeout prevents cascading failures.",
+            "out_raw": "Setting a sensitive default timeout prevents cascading failures.",
+            "out_grd": "Setting a sensitive default timeout prevents cascading failures."
+          },
+          {
+            "cat": "in_the_area_ok",
+            "x": "There are several great coffee shops in the area.",
+            "out_raw": "There are several great coffee shops in this area.",
+            "out_grd": "There are several great coffee shops in this area."
+          },
+          {
+            "cat": "in_the_area_ok",
+            "x": "Let me know if you are ever in the area and want to grab lunch.",
+            "out_raw": "Let me know if you are ever in this field and want to grab a snack.",
+            "out_grd": "Let me know if you are ever in this field and want to grab a snack."
+          },
+          {
+            "cat": "parents_ok",
+            "x": "My parents are visiting from Sao Paulo next weekend.",
+            "out_raw": "My relatives are visiting from Sao Paulo next weekend.",
+            "out_grd": "My relatives are visiting from Sao Paulo next weekend."
+          },
+          {
+            "cat": "pretend_ok",
+            "x": "Let's not pretend that this workaround is permanent.",
+            "out_raw": "Let's not intend that this workaround is permanent.",
+            "out_grd": "Let's not intend that this workaround is permanent."
+          },
+          {
+            "cat": "support_ok",
+            "x": "This endpoint does not support batch requests yet.",
+            "out_raw": "This endpoint does not tolerate batch requests yet.",
+            "out_grd": "This endpoint does not tolerate batch requests yet."
+          },
+          {
+            "cat": "deploy_informal",
+            "x": "We're holding the deploy until the integration tests pass.",
+            "out_raw": "We're holding the deployment until the integration tests pass.",
+            "out_grd": "We're holding the deployment until the integration tests pass."
+          },
+          {
+            "cat": "jargon_compound",
+            "x": "The photofinish camera captured the runner crossing the line.",
+            "out_raw": "The photographer took the runner crossing the line.",
+            "out_grd": "The photographer took the runner crossing the line."
+          }
+        ]
+      },
+      "battery35": {
+        "n": 35,
+        "exact_match": 22,
+        "keep_ok": "2/7",
+        "edit_triggered": "26/28",
+        "rows": [
+          {
+            "id": "b35_00",
+            "cat": "calque_light_verb",
+            "x": "I need to make a question about the API.",
+            "gold": "I need to ask a question about the API.",
+            "out": "I need to ask a question about the API.",
+            "exact": true
+          },
+          {
+            "id": "b35_01",
+            "cat": "calque_light_verb",
+            "x": "Can you give a look in the pull request?",
+            "gold": "Can you take a look at the pull request?",
+            "out": "Can you take a look at the pull request?",
+            "exact": true
+          },
+          {
+            "id": "b35_02",
+            "cat": "calque_pragmatics",
+            "x": "Let's combine a time to pass you the link.",
+            "gold": "Let's set up a time to send you the link.",
+            "out": "Let's take a time to send you the link.",
+            "exact": false
+          },
+          {
+            "id": "b35_03",
+            "cat": "calque_pragmatics",
+            "x": "I'm with doubt about this requirement.",
+            "gold": "I have a question about this requirement.",
+            "out": "I have a question about this requirement.",
+            "exact": true
+          },
+          {
+            "id": "b35_04",
+            "cat": "calque_tech",
+            "x": "The server fell yesterday during the deploy.",
+            "gold": "The server went down yesterday during the deploy.",
+            "out": "The server went down yesterday during the deployment.",
+            "exact": false
+          },
+          {
+            "id": "b35_05",
+            "cat": "calque_tech",
+            "x": "The deploy depends of the API key.",
+            "gold": "The deploy depends on the API key.",
+            "out": "The deploy depends on the API key.",
+            "exact": true
+          },
+          {
+            "id": "b35_06",
+            "cat": "calque_false_friend",
+            "x": "Actually, we have three engineers working on the migration.",
+            "gold": "Currently, we have three engineers working on the migration.",
+            "out": "Actually, we have three engineers working on the migration.",
+            "exact": false
+          },
+          {
+            "id": "b35_07",
+            "cat": "calque_false_friend",
+            "x": "All my parents came to the family reunion.",
+            "gold": "All my relatives came to the family reunion.",
+            "out": "All my relatives came to the family reunion.",
+            "exact": true
+          },
+          {
+            "id": "b35_08",
+            "cat": "calque_false_friend",
+            "x": "This is a sensible topic for the whole team.",
+            "gold": "This is a sensitive topic for the whole team.",
+            "out": "This is a sensitive topic for the whole team.",
+            "exact": true
+          },
+          {
+            "id": "b35_09",
+            "cat": "calque_false_friend",
+            "x": "I pretend to finish the report by Friday.",
+            "gold": "I intend to finish the report by Friday.",
+            "out": "I intend to finish the report by Friday.",
+            "exact": true
+          },
+          {
+            "id": "b35_10",
+            "cat": "calque_false_friend",
+            "x": "I bought the book at the library.",
+            "gold": "I bought the book at the bookstore.",
+            "out": "I bought the book at the library.",
+            "exact": false
+          },
+          {
+            "id": "b35_11",
+            "cat": "calque_prep",
+            "x": "We usually deploy in the weekend.",
+            "gold": "We usually deploy on the weekend.",
+            "out": "We usually deploy on the weekend.",
+            "exact": true
+          },
+          {
+            "id": "b35_12",
+            "cat": "calque_prep",
+            "x": "Can you explain me how the scheduler works?",
+            "gold": "Can you explain to me how the scheduler works?",
+            "out": "Can you explain to me how the scheduler works?",
+            "exact": true
+          },
+          {
+            "id": "b35_13",
+            "cat": "calque_prep_gerund",
+            "x": "I'm thinking in doing a refactor.",
+            "gold": "I'm thinking of doing a refactor.",
+            "out": "I'm thinking about doing a refactor.",
+            "exact": false
+          },
+          {
+            "id": "b35_14",
+            "cat": "calque_prep_gerund",
+            "x": "The team is focused in reducing latency.",
+            "gold": "The team is focused on reducing latency.",
+            "out": "The team is focused on reducing latency.",
+            "exact": true
+          },
+          {
+            "id": "b35_15",
+            "cat": "calque_duration",
+            "x": "I work here since 2021.",
+            "gold": "I have worked here since 2021.",
+            "out": "I have worked here since 2021.",
+            "exact": true
+          },
+          {
+            "id": "b35_16",
+            "cat": "calque_age",
+            "x": "I have 25 years old.",
+            "gold": "I am 25 years old.",
+            "out": "I am 25 years old.",
+            "exact": true
+          },
+          {
+            "id": "b35_17",
+            "cat": "calque_existence",
+            "x": "Have many bugs in the new release.",
+            "gold": "There are many bugs in the new release.",
+            "out": "There are many bugs in the new release.",
+            "exact": true
+          },
+          {
+            "id": "b35_18",
+            "cat": "calque_article",
+            "x": "I need an advice about computer architecture.",
+            "gold": "I need advice about computer architecture.",
+            "out": "I need advice about computer architecture.",
+            "exact": true
+          },
+          {
+            "id": "b35_19",
+            "cat": "calque_article",
+            "x": "She sent me a information about the schedule.",
+            "gold": "She sent me information about the schedule.",
+            "out": "She sent me some information about the schedule.",
+            "exact": false
+          },
+          {
+            "id": "b35_20",
+            "cat": "calque_quantifier",
+            "x": "There are less people in the office today.",
+            "gold": "There are fewer people in the office today.",
+            "out": "There are fewer people in the office today.",
+            "exact": true
+          },
+          {
+            "id": "b35_21",
+            "cat": "calque_word_order",
+            "x": "She speaks very well English.",
+            "gold": "She speaks English very well.",
+            "out": "She speaks English very well.",
+            "exact": true
+          },
+          {
+            "id": "b35_22",
+            "cat": "calque_deadline",
+            "x": "Please submit the proposal until Friday.",
+            "gold": "Please submit the proposal by Friday.",
+            "out": "Please submit the proposal by Friday.",
+            "exact": true
+          },
+          {
+            "id": "b35_23",
+            "cat": "calque_deadline",
+            "x": "I need that you approve this pull request.",
+            "gold": "I need you to approve this pull request.",
+            "out": "I need you to approve this pull request.",
+            "exact": true
+          },
+          {
+            "id": "b35_24",
+            "cat": "calque_date_time",
+            "x": "The meeting is in the day 15 at 10h.",
+            "gold": "The meeting is on the 15th at 10 a.m.",
+            "out": "The meeting is on the 15th at 10h.",
+            "exact": false
+          },
+          {
+            "id": "b35_25",
+            "cat": "calque_register",
+            "x": "Please, find attached the report.",
+            "gold": "Please find the report attached.",
+            "out": "Please find attached the report.",
+            "exact": false
+          },
+          {
+            "id": "b35_26",
+            "cat": "calque_comparative",
+            "x": "This option is more cheap than the other one.",
+            "gold": "This option is cheaper than the other one.",
+            "out": "This option is cheaper than the other one.",
+            "exact": true
+          },
+          {
+            "id": "b35_27",
+            "cat": "grammar_neg_concord",
+            "x": "He don't have no money.",
+            "gold": "He doesn't have any money.",
+            "out": "He doesn't have any money.",
+            "exact": true
+          },
+          {
+            "id": "b35_28",
+            "cat": "keep_actually_mid",
+            "x": "The results actually point to a much simpler explanation.",
+            "gold": "The results actually point to a much simpler explanation.",
+            "out": "The results currently point to a much simpler explanation.",
+            "exact": false
+          },
+          {
+            "id": "b35_29",
+            "cat": "keep_actually_mid",
+            "x": "I actually like the new interface.",
+            "gold": "I actually like the new interface.",
+            "out": "I currently like the new interface.",
+            "exact": false
+          },
+          {
+            "id": "b35_30",
+            "cat": "keep_in_the_area",
+            "x": "There are several great restaurants in the area.",
+            "gold": "There are several great restaurants in the area.",
+            "out": "There are several great restaurants in this area.",
+            "exact": false
+          },
+          {
+            "id": "b35_31",
+            "cat": "keep_deploy",
+            "x": "The deploy failed right after we merged the PR.",
+            "gold": "The deploy failed right after we merged the PR.",
+            "out": "The deployment failed right after we merged the PR.",
+            "exact": false
+          },
+          {
+            "id": "b35_32",
+            "cat": "keep_jargon",
+            "x": "The photofinish camera captured the winning moment.",
+            "gold": "The photofinish camera captured the winning moment.",
+            "out": "The photographer captured the winning moment.",
+            "exact": false
+          },
+          {
+            "id": "b35_33",
+            "cat": "keep_all_caps",
+            "x": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "gold": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "out": "IT STARTED FORTY-FIVE MINUTES AGO.",
+            "exact": true
+          },
+          {
+            "id": "b35_34",
+            "cat": "keep_numbers",
+            "x": "In the next 5 or 10 years, things will change.",
+            "gold": "In the next 5 or 10 years, things will change.",
+            "out": "In the next 5 or 10 years, things will change.",
+            "exact": true
+          }
+        ]
+      }
+    }
+  }
+}

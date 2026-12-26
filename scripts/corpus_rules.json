@@ -1,0 +1,77 @@
+[
+{
+"pat": "\\bstationed\\ at\\ a\\ coastal\\ city\\b",
+"cat": "corpus",
+"count": 3
+},
+{
+"pat": "\\bmore\\ legible\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\ba\\ llm\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\ball\\ prompt\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bso\\ i\\ can\\ copy\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bdid\\ you\\ consider\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bdo\\ knee\\ surgery\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bthan\\ gym\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bbut\\ didn't\\ work\\ out\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bin\\ layman\\ terms\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bas\\ a\\ mod\\ to\\ this\\ game\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bnarrow\\ down\\ to\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\ban\\ whatsapp\\ export\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "\\bchains\\ of\\ thoughts\\b",
+"cat": "corpus",
+"count": 2
+},
+{
+"pat": "^Actually[\\s,]",
+"cat": "cor:sentence_initial_actually",
+"count": "calque-test-gold"
+}
+]

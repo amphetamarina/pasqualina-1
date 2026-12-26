@@ -1,0 +1,61 @@
+{
+  "model_id": "marinarosa/pasqualina-1",
+  "sizes_mb": {
+    "f16_mb": 2166.54,
+    "q8_0_mb": 1153.52,
+    "q4_k_m_mb": 688.06
+  },
+  "quants": {
+    "q8_0": {
+      "size_mb": 1153.52,
+      "battery35_exact_gold": "23/35",
+      "battery35_keep": "6/7",
+      "fp16_parity": "32/35",
+      "cpu_p50_ms": 1308.9,
+      "cpu_p95_ms": 3543.8,
+      "fp16_diffs": [
+        {
+          "id": "b35_15",
+          "x": "I work here since 2021.",
+          "fp16": "I've been working here since 2021.",
+          "q8_0": "I work here since 2021."
+        },
+        {
+          "id": "b35_22",
+          "x": "Please submit the proposal until Friday.",
+          "fp16": "Please submit the proposal by Friday.",
+          "q8_0": "Please submit the proposal until Friday."
+        },
+        {
+          "id": "b35_28",
+          "x": "The results actually point to a much simpler explanation.",
+          "fp16": "The results actually point to a much simpler explanation.",
+          "q8_0": "The results currently point to a much simpler explanation."
+        }
+      ]
+    },
+    "q4_k_m": {
+      "size_mb": 688.06,
+      "battery35_exact_gold": "24/35",
+      "battery35_keep": "7/7",
+      "fp16_parity": "33/35",
+      "cpu_p50_ms": 970.4,
+      "cpu_p95_ms": 2985.7,
+      "fp16_diffs": [
+        {
+          "id": "b35_15",
+          "x": "I work here since 2021.",
+          "fp16": "I've been working here since 2021.",
+          "q4_k_m": "I work here since 2021."
+        },
+        {
+          "id": "b35_22",
+          "x": "Please submit the proposal until Friday.",
+          "fp16": "Please submit the proposal by Friday.",
+          "q4_k_m": "Please submit the proposal until Friday."
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 886.7
+}
