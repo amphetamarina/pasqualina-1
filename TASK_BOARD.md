@@ -65,38 +65,26 @@
 
 ### `T04` — Build & Verify Clean, Paragraph-Capable Commercial Corpus v2 (`notebooks/02_build_corpus_v2.ipynb`) on Colab
 - **Owner**: `pi-agent-1` (`t1d`)
-- **Status**: `IN_PROGRESS`
-- **RESUME NOTE (2026-12-26T18:31 — OpenRouter GLM-5.4 + DeepSeek-V4.1-Flash + Qwen4 Critic Mode Approved by Marina)**:
-  - Streams 1–5 (`17.0 MB`, `46,144` rows) and `epo_learner_triplets.jsonl` (`169 KB`) are ALREADY verified in `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache/`.
-  - `notebooks/02_build_corpus_v2.ipynb` now uses OpenRouter's frontier commercial-permissive open-weight ensemble (`z-ai/glm-5.4` + `deepseek/deepseek-v4.1-flash-1214` 50/50 clean-first across 86 rotated subpatterns + 10 contrastive clean trap types, 100% cross-family `temp=0` critic with `deepseek/deepseek-v4.1-flash-1214` & `qwen/qwen4-35b-a3b`, hard `$18` cap, target **22,000 verified rows**: `9,000` sent calques + `7,500` localized para calques + `5,500` contrastive clean hard negatives) — **NO GPU NEEDED!**
-  - **Run on a Colab CPU High-RAM VM**: `colab new -s p11-corpus-or --high-mem` (do NOT allocate a GPU!).
-  - Upload the 6 helper/data files listed below to `/content/pasqualina-1/` on `p11-corpus-or`.
-  - Load `HF_TOKEN` via `hf auth token` and load `OPENROUTER_API_KEY` quietly from `D:/Workspace/.env` (NEVER echo, print, or save `OPENROUTER_API_KEY` anywhere in logs or files!).
-  - Execute `notebooks/02_build_corpus_v2.ipynb` via `colab exec -s p11-corpus-or --timeout 0 --env HF_TOKEN="$HF_TOKEN_VAL" --env OPENROUTER_API_KEY="$OR_KEY_VAL" -f notebooks/02_build_corpus_v2.ipynb` with bash `timeout=3600`.
-  - Download `/tmp/corpus_v2/manifest.json` to `reports/p1_1/corpus_v2_manifest.json`, immediately `colab stop -s p11-corpus-or` (verify `colab sessions` empty), run `python ../harness/check_notebook_secrets.py notebooks/02_build_corpus_v2_output.ipynb` (confirm `0` secrets and zero raw learner rows) and move it to `notebooks/02_build_corpus_v2.ipynb`, write `reports/p1_1/T04_corpus_v2_report.md`, and report `T04 DONE` with pinned `marinarosa/pasqualina-1-1-corpus-v2@<SHA>` and total USD spend to `t1c`.
-- **Compute Authorized**: Standard 40GB **`A100`** (High-RAM OFF — do NOT pass `--high-mem`!) preferred; fallback order: `--gpu A100` -> `--gpu H100` -> `--gpu G4` -> `--gpu L4`. Use `COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15` so allocation attempts don't hang for 3.5 min each.
-  - **Fallback if ALL 4 GPUs still return HTTP 503**: Provision a Colab CPU VM (`colab new -s p11-corpus-cpu --high-mem`), run Cells 1–5 of `notebooks/02_build_corpus_v2.ipynb` (or a small driver calling the exact cell code) to build and sync Streams 1–5 + `epo_learner_triplets.jsonl` to `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache`, stop the CPU VM, and report `T04 BLOCKED (Streams 1-5 cached; GPUs still 503)` to `t13` so zero time is wasted!
-  - NEVER use a short bash timeout (always `timeout=3600` + `--timeout 0` on `colab exec`). Always `colab stop -s <name>` when finished or failed.
+- **Status**: `DONE` (2026-12-26T18:54-03:00)
+- **Deliverables verified**: `notebooks/02_build_corpus_v2.ipynb` (executed with outputs & graphs, `0` secrets, `0` raw learner rows), `reports/p1_1/corpus_v2_manifest.json`, `reports/p1_1/T04_corpus_v2_report.md`, pinned private HF dataset `marinarosa/pasqualina-1-1-corpus-v2@a5e89ba72685f7018c58dbda5c965ffd324a901f` (`67,427` rows, `25.06%` clean, `27.32%` para, `21,283` verified OpenRouter rows for `$2.7828` / `0` errors, `432` EPO learner triplets, `0/0` eval leaks, `0` CoEdit prefixes), `p11-corpus-or` stopped (`0` active sessions). All stage caches permanently stored in `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache/`.
+
+### `T04b` — Balanced Additive Corpus v2.1 Expansion to 100k Verified OpenRouter Rows + 8k EPO Triplets (`notebooks/02b_expand_corpus_v2_1.ipynb`) on Colab CPU
+- **Owner**: `pi-agent-1` (`t1d`)
+- **Status**: `READY` (awaiting Lead dispatch after Marina reviews `v2.0` sample quality)
+- **Design**: 100% additive on top of `streams_1_to_6.jsonl` (zero `v2.0` rows discarded!). Appends `+78,000` verified OpenRouter SFT rows (`7a` 30k real FineWeb-Edu general-GEC sent+para, `7b` 18k expanded 18-category PT-BR sent+para across 72 disjoint sub-patterns, `7c` 15k multi-error 3–5 sentence paragraphs, `7d` 15k clean hard-negative sent+para) + `8,000` curated EPO preference triplets (`6.5k` over-edit + `1.5k` no-op dirty) -> **`~146k` total SFT rows (`~100k` OpenRouter, `>52%` real human gold `y`, ~50/50 sent/para, ~26% clean)** + **`~8,432` EPO triplets**; hard `$15.00` cap on `02b`.
+- **Compute Authorized**: Colab CPU High-RAM (`colab new -s p11-corpus-v21 --high-mem`), NO GPU needed. Always `timeout=3600` + `--timeout 0` on `colab exec` and `colab stop -s p11-corpus-v21` when done or failed.
 - **Allowed Writes**:
-  - `pasqualina-1/notebooks/02_build_corpus_v2.ipynb` (overwrite with executed output notebook containing all cell outputs and graphs, ONLY AFTER passing `python ../harness/check_notebook_secrets.py`!)
-  - `pasqualina-1/reports/p1_1/corpus_v2_manifest.json`
-  - `pasqualina-1/reports/p1_1/T04_corpus_v2_report.md`
-- **Instructions**:
-  1. Try allocating Colab GPU session `p11-corpus-v2` in order (Standard shape, NO `--high-mem`): `--gpu A100`, then `--gpu H100`, then `--gpu G4`, then `--gpu L4` (with `COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`). Check `colab sessions` after any 503 to make sure no orphan leaked!
-  2. Upload required helper files + train-only local `learner_curated.jsonl` (NEVER print raw learner rows!) to `/content/pasqualina-1/` on the VM:
-     - `evals/metrics_v2.py` -> `/content/pasqualina-1/evals/metrics_v2.py`
-     - `src/pasqualina/__init__.py` -> `/content/pasqualina-1/src/pasqualina/__init__.py`
-     - `src/pasqualina/calque_taxonomy.py` -> `/content/pasqualina-1/src/pasqualina/calque_taxonomy.py`
-     - `scripts/p1_valerules.py` -> `/content/pasqualina-1/scripts/p1_valerules.py`
-     - `scripts/vale_rules.json` -> `/content/pasqualina-1/scripts/vale_rules.json`
-     - `data/learner_curated.jsonl` -> `/content/pasqualina-1/data/learner_curated.jsonl`
-  3. Execute `notebooks/02_build_corpus_v2.ipynb` via `colab exec -s p11-corpus-v2 --timeout 0 --env HF_TOKEN=<token> -f notebooks/02_build_corpus_v2.ipynb` (bash `timeout=3600`, NEVER short timeout!).
-     - Note: Streams 1–5, 6a, 6b, and 6c auto-cache & auto-resume via `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache`. If any cell hits an error (e.g., `gptqmodel` needed on L4), fix cleanly and resume — cached streams will NOT be recomputed!
-  4. Download `/tmp/corpus_v2/manifest.json` to `pasqualina-1/reports/p1_1/corpus_v2_manifest.json`.
-  5. Stop the Colab VM immediately: `colab stop -s p11-corpus-v2` and verify `colab sessions` shows 0 active sessions.
-  6. Run `python ../harness/check_notebook_secrets.py notebooks/02_build_corpus_v2_output.ipynb` — verify `OK: 0 secrets detected` AND verify zero raw `learner_curated` sentences appear in outputs, then move `02_build_corpus_v2_output.ipynb` to `notebooks/02_build_corpus_v2.ipynb`.
-  7. Write a concise summary report `reports/p1_1/T04_corpus_v2_report.md` with exact pinned `marinarosa/pasqualina-1-1-corpus-v2@<SHA>`, stream counts, clean %, paragraph %, per-category counts across all 18 PT-BR categories, token-length percentiles, EPO triplet count, and leakage check (`0` exact, `0` near-dup, `0` CoEdit prefixes).
-  8. Report back via `hc send t13` (`T04 DONE: ...` with pinned SHA and headline counts).
+  - `pasqualina-1/notebooks/02b_expand_corpus_v2_1.ipynb` (overwrite with executed output notebook ONLY AFTER `check_notebook_secrets.py` reports `0` secrets!)
+  - `pasqualina-1/reports/p1_1/corpus_v2_1_manifest.json`
+  - `pasqualina-1/reports/p1_1/T04b_corpus_v2_1_report.md`
+- **Instructions** (execute only after `t1c` dispatches `T04b`):
+  1. Provision Colab CPU High-RAM: `colab new -s p11-corpus-v21 --high-mem`.
+  2. Upload the 5 helper files (`evals/metrics_v2.py`, `src/pasqualina/__init__.py`, `src/pasqualina/calque_taxonomy.py`, `scripts/p1_valerules.py`, `scripts/vale_rules.json`) to `/content/pasqualina-1/` on `p11-corpus-v21`.
+  3. Load `HF_TOKEN` via `hf auth token` and `OPENROUTER_API_KEY` quietly from `D:/Workspace/.env` (NEVER echo, print, or save tokens!).
+  4. Execute `notebooks/02b_expand_corpus_v2_1.ipynb` via `colab exec -s p11-corpus-v21 --timeout 0 --env HF_TOKEN="$HF_TOKEN_VAL" --env OPENROUTER_API_KEY="$OR_KEY_VAL" -f notebooks/02b_expand_corpus_v2_1.ipynb` (bash `timeout=3600`; if `colab exec` ever approaches 1h or disconnects, simply re-run — every sub-stream `or_7a_sent`, `or_7a_para`, `or_7b_sent`, `or_7b_para`, `or_7c_multi_para`, `or_7d_clean`, `or_8_epo` auto-caches and auto-resumes from `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache/`!).
+  5. Download `/tmp/corpus_v2_1/manifest.json` to `reports/p1_1/corpus_v2_1_manifest.json`, immediately `colab stop -s p11-corpus-v21` (verify `colab sessions` empty).
+  6. Run `python ../harness/check_notebook_secrets.py notebooks/02b_expand_corpus_v2_1_output.ipynb` (confirm `0` secrets & 0 raw learner rows) and move it to `notebooks/02b_expand_corpus_v2_1.ipynb`.
+  7. Write concise `reports/p1_1/T04b_corpus_v2_1_report.md` with pinned `marinarosa/pasqualina-1-1-corpus-v2@<SHA>`, headline counts, 18-category counts, EPO triplet counts, leakage check (`0/0`), and total USD spend, then report `T04b DONE: ...` to `t1c`.
 
 ---
 
