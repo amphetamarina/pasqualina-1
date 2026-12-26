@@ -70,7 +70,7 @@
 
 ### `T04b` — Balanced Additive Corpus v2.1 Expansion to 100k Verified OpenRouter Rows + 8k EPO Triplets (`notebooks/02b_expand_corpus_v2_1.ipynb`) on Colab CPU
 - **Owner**: `pi-agent-1` (`t1d`)
-- **Status**: `READY` (awaiting Lead dispatch after Marina reviews `v2.0` sample quality)
+- **Status**: `IN_PROGRESS` (Dispatched 2026-12-26T18:58-03:00 — Approved by Marina)
 - **Design**: 100% additive on top of `streams_1_to_6.jsonl` (zero `v2.0` rows discarded!). Appends `+78,000` verified OpenRouter SFT rows (`7a` 30k real FineWeb-Edu general-GEC sent+para, `7b` 18k expanded 18-category PT-BR sent+para across 72 disjoint sub-patterns, `7c` 15k multi-error 3–5 sentence paragraphs, `7d` 15k clean hard-negative sent+para) + `8,000` curated EPO preference triplets (`6.5k` over-edit + `1.5k` no-op dirty) -> **`~146k` total SFT rows (`~100k` OpenRouter, `>52%` real human gold `y`, ~50/50 sent/para, ~26% clean)** + **`~8,432` EPO triplets**; hard `$15.00` cap on `02b`.
 - **Compute Authorized**: Colab CPU High-RAM (`colab new -s p11-corpus-v21 --high-mem`), NO GPU needed. Always `timeout=3600` + `--timeout 0` on `colab exec` and `colab stop -s p11-corpus-v21` when done or failed.
 - **Allowed Writes**:
