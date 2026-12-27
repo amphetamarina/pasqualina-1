@@ -95,8 +95,14 @@
 
 ### `T07` — GGUF Export (`F16`, `Q8_0`, `Q5_K_M`, `Q4_K_M`) & Full Eval Suite v2 Quantization Parity (`05_gguf_export_parity.ipynb`)
 - **Owner**: Lead (`t1c`) under `/goal`
-- **Status**: `IN_PROGRESS` (2026-12-27T08:36-03:00)
-- **Target private candidate repos**: `marinarosa/pasqualina-1-1-candidate` (FP16/BF16) and `marinarosa/pasqualina-1-1-GGUF-candidate` (GGUFs) — strictly PRIVATE until Marina reviews.
+- **Status**: `DONE` (2026-12-27T09:42-03:00)
+- **Deliverables verified**: `notebooks/05_gguf_export_parity.ipynb` (executed with outputs & 2-panel plot, `0` secrets), `reports/p1_1/gguf_parity_v2.json`, `reports/p1_1/T07_gguf_parity_report.md`, strictly PRIVATE candidate repos `marinarosa/pasqualina-1-1-candidate@a9342dd77e5ba479d52f38b6546ae94d5a7c88c5` and `marinarosa/pasqualina-1-1-GGUF-candidate@8750536ff180fe1682072ead58fb0b46a3d9f233`, `p11-gguf-05` stopped (`0` active sessions).
+- **Recommended quants**: `Q8_0` (`1,153.5 MB`, `97.01%` full 1,805-item F16 parity, `0.00%` HN Para FPR) and `Q5_K_M` (`786.9 MB`, `87.43` PT Sent / `89.31` PT Para, `96.82%` non-CoEdit parity); `Q4_K_M` (`688.1 MB`) shipped as ultra-compact option (`100%` Battery35/HN parity, `-3.32` CoEdit F0.5).
+
+### `T08` — Real-World OOD Stress Tests & Release Prep (Model Card + Hygiene Audit)
+- **Owner**: Lead (`t1c`) under `/goal`
+- **Status**: `IN_PROGRESS` (2026-12-27T09:44-03:00)
+- **Scope**: Side-by-side `v1.0` vs winning `1.1` on Marina's 12 session prompts, `marinarosa/brazilian-english-pre2022` (`commercial_clean`), and ephemeral aggregate-only eval of `conversations.json` followed by verified local deletion; then full secret audit, `MODEL_CARD_v1_1.md`, and clean branch commit (keeping HF repos private and GitHub unpushed).
 
 ---
 

@@ -1,0 +1,660 @@
+{
+  "winner_model_id": "marinarosa/pasqualina-1-1-epo",
+  "winner_model_revision": "15213d5f5a4518080b39de5faf9611cbf800d67f",
+  "sizes_mb": {
+    "F16": 2166.54,
+    "Q8_0": 1153.52,
+    "Q5_K_M": 786.86,
+    "Q4_K_M": 688.06
+  },
+  "quants": {
+    "F16": {
+      "size_mb": 2166.54,
+      "adds_bos": true,
+      "slices": {
+        "coedit_val": {
+          "n": 485,
+          "tp": 1380,
+          "fp": 1300,
+          "fn": 4794,
+          "P": 51.49,
+          "R": 22.35,
+          "F0.5": 40.84,
+          "exact_pct": 0.82,
+          "edit_rate_pct": 90.1,
+          "errant_runaway_skipped": 0
+        },
+        "pt_calques_sent": {
+          "n": 450,
+          "tp": 465,
+          "fp": 67,
+          "fn": 100,
+          "P": 87.41,
+          "R": 82.3,
+          "F0.5": 86.33,
+          "exact_pct": 80.67,
+          "edit_rate_pct": 92.67,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_sent": {
+          "n": 500,
+          "fpr_pct": 11.0
+        },
+        "hard_neg_sent": {
+          "n": 70,
+          "fpr_pct": 2.86
+        },
+        "battery35": {
+          "exact_strict": 28,
+          "exact_multiref": 32
+        },
+        "pt_calques_para": {
+          "n": 90,
+          "tp": 110,
+          "fp": 13,
+          "fn": 17,
+          "P": 89.43,
+          "R": 86.61,
+          "F0.5": 88.85,
+          "exact_pct": 83.33,
+          "edit_rate_pct": 94.44,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_para": {
+          "n_paragraphs": 150,
+          "para_fp": 16,
+          "para_fpr_pct": 10.67,
+          "n_sentences": 401,
+          "sent_fp": 17,
+          "sent_fpr_pct": 4.24,
+          "sample_fps": [
+            {
+              "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+              "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+            },
+            {
+              "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+              "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+            },
+            {
+              "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+              "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+            },
+            {
+              "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+              "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+            },
+            {
+              "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+              "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+            },
+            {
+              "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+              "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+            },
+            {
+              "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+              "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+            },
+            {
+              "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+              "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+            },
+            {
+              "x": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented in.",
+              "out": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented."
+            },
+            {
+              "x": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions on the circular economy in science and on the internet.",
+              "out": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions of the circular economy in science and on the internet."
+            },
+            {
+              "x": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as function of gate bias.",
+              "out": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as a function of gate bias."
+            },
+            {
+              "x": "Humans are good at pattern recognition and any shot with interesting patterns are immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands.",
+              "out": "Humans are good at pattern recognition and any shot with interesting patterns is immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands."
+            },
+            {
+              "x": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs has been made and formulated. But at who will pay the cost of these researches?",
+              "out": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs have been made and formulated. But who will pay the cost of these researches?"
+            },
+            {
+              "x": "The percentage of threatened bird species grow from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent.",
+              "out": "The percentage of threatened bird species grows from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent."
+            },
+            {
+              "x": "Any pain that persists for a prolonged period of time which can last for weeks or months is considered chronic pain. Due to chronic pain, it leads to disability and causes psychological problems such as depression and stress and is considered pain disorder.",
+              "out": "Any pain that persists for a prolonged period of time which can last for weeks or months is considered chronic pain. Due to chronic pain, it leads to disability and causes psychological problems such as depression and stress and is considered a pain disorder."
+            }
+          ]
+        },
+        "hard_neg_para": {
+          "n_paragraphs": 25,
+          "para_fp": 0,
+          "para_fpr_pct": 0.0,
+          "n_sentences": 53,
+          "sent_fp": 0,
+          "sent_fpr_pct": 0.0,
+          "sample_fps": []
+        }
+      },
+      "slice_parity_pct": {
+        "coedit_val": 100.0,
+        "pt_calques_sent": 100.0,
+        "clean_ame_sent": 100.0,
+        "hard_neg_sent": 100.0,
+        "battery35": 100.0,
+        "pt_calques_para": 100.0,
+        "clean_ame_para": 100.0,
+        "hard_neg_para": 100.0
+      },
+      "coedit_val_reg": {
+        "n": 485,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.21,
+        "length_anomaly_pct": 0.67,
+        "protected_token_loss_pct": 0.0
+      },
+      "pt_sent_macro_f05": 86.42,
+      "pt_sent_min_cat_f05": 59.09,
+      "pt_para_clean_pres": 98.39,
+      "cpu_sent_p50_ms": 1565.7,
+      "cpu_sent_p95_ms": 3510.1,
+      "cpu_para_p50_ms": 5640.5,
+      "cpu_para_p95_ms": 7200.4,
+      "cpu_vs_gpu_parity_pct": 100.0,
+      "f16_parity_pct": 100.0,
+      "elapsed_sec": 619.1
+    },
+    "Q8_0": {
+      "size_mb": 1153.52,
+      "adds_bos": true,
+      "slices": {
+        "coedit_val": {
+          "n": 485,
+          "tp": 1364,
+          "fp": 1296,
+          "fn": 4810,
+          "P": 51.28,
+          "R": 22.09,
+          "F0.5": 40.56,
+          "exact_pct": 0.82,
+          "edit_rate_pct": 90.31,
+          "errant_runaway_skipped": 0
+        },
+        "pt_calques_sent": {
+          "n": 450,
+          "tp": 465,
+          "fp": 62,
+          "fn": 100,
+          "P": 88.24,
+          "R": 82.3,
+          "F0.5": 86.98,
+          "exact_pct": 80.22,
+          "edit_rate_pct": 92.44,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_sent": {
+          "n": 500,
+          "fpr_pct": 11.0
+        },
+        "hard_neg_sent": {
+          "n": 70,
+          "fpr_pct": 2.86
+        },
+        "battery35": {
+          "exact_strict": 27,
+          "exact_multiref": 31
+        },
+        "pt_calques_para": {
+          "n": 90,
+          "tp": 110,
+          "fp": 13,
+          "fn": 17,
+          "P": 89.43,
+          "R": 86.61,
+          "F0.5": 88.85,
+          "exact_pct": 83.33,
+          "edit_rate_pct": 94.44,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_para": {
+          "n_paragraphs": 150,
+          "para_fp": 16,
+          "para_fpr_pct": 10.67,
+          "n_sentences": 401,
+          "sent_fp": 17,
+          "sent_fpr_pct": 4.24,
+          "sample_fps": [
+            {
+              "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+              "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+            },
+            {
+              "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+              "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+            },
+            {
+              "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+              "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+            },
+            {
+              "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+              "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+            },
+            {
+              "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+              "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+            },
+            {
+              "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+              "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+            },
+            {
+              "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+              "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+            },
+            {
+              "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+              "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+            },
+            {
+              "x": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented in.",
+              "out": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented."
+            },
+            {
+              "x": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions on the circular economy in science and on the internet.",
+              "out": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions of the circular economy in science and on the internet."
+            },
+            {
+              "x": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as function of gate bias.",
+              "out": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as a function of gate bias."
+            },
+            {
+              "x": "Humans are good at pattern recognition and any shot with interesting patterns are immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands.",
+              "out": "Humans are good at pattern recognition and any shot with interesting patterns is immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands."
+            },
+            {
+              "x": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs has been made and formulated. But at who will pay the cost of these researches?",
+              "out": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs have been made and formulated. But who will pay the cost of these researches?"
+            },
+            {
+              "x": "The percentage of threatened bird species grow from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent.",
+              "out": "The percentage of threatened bird species grows from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent."
+            },
+            {
+              "x": "Any pain that persists for a prolonged period of time which can last for weeks or months is considered chronic pain. Due to chronic pain, it leads to disability and causes psychological problems such as depression and stress and is considered pain disorder.",
+              "out": "Any pain that persists for a prolonged period of time which can last for weeks or months is considered chronic pain. Due to chronic pain, it leads to disability and causes psychological problems such as depression and stress and is considered a pain disorder."
+            }
+          ]
+        },
+        "hard_neg_para": {
+          "n_paragraphs": 25,
+          "para_fp": 0,
+          "para_fpr_pct": 0.0,
+          "n_sentences": 53,
+          "sent_fp": 0,
+          "sent_fpr_pct": 0.0,
+          "sample_fps": []
+        }
+      },
+      "slice_parity_pct": {
+        "coedit_val": 90.1,
+        "pt_calques_sent": 99.33,
+        "clean_ame_sent": 99.6,
+        "hard_neg_sent": 100.0,
+        "battery35": 97.14,
+        "pt_calques_para": 100.0,
+        "clean_ame_para": 100.0,
+        "hard_neg_para": 100.0
+      },
+      "coedit_val_reg": {
+        "n": 485,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.21,
+        "length_anomaly_pct": 0.67,
+        "protected_token_loss_pct": 0.0
+      },
+      "pt_sent_macro_f05": 87.19,
+      "pt_sent_min_cat_f05": 68.18,
+      "pt_para_clean_pres": 98.39,
+      "cpu_sent_p50_ms": 1210.4,
+      "cpu_sent_p95_ms": 3007.6,
+      "cpu_para_p50_ms": 3689.3,
+      "cpu_para_p95_ms": 5589.7,
+      "cpu_vs_gpu_parity_pct": 98.33,
+      "f16_parity_pct": 97.01,
+      "elapsed_sec": 390.9
+    },
+    "Q5_K_M": {
+      "size_mb": 786.86,
+      "adds_bos": true,
+      "slices": {
+        "coedit_val": {
+          "n": 485,
+          "tp": 1359,
+          "fp": 1299,
+          "fn": 4815,
+          "P": 51.13,
+          "R": 22.01,
+          "F0.5": 40.43,
+          "exact_pct": 0.82,
+          "edit_rate_pct": 90.52,
+          "errant_runaway_skipped": 0
+        },
+        "pt_calques_sent": {
+          "n": 450,
+          "tp": 469,
+          "fp": 60,
+          "fn": 97,
+          "P": 88.66,
+          "R": 82.86,
+          "F0.5": 87.43,
+          "exact_pct": 80.44,
+          "edit_rate_pct": 92.22,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_sent": {
+          "n": 500,
+          "fpr_pct": 11.2
+        },
+        "hard_neg_sent": {
+          "n": 70,
+          "fpr_pct": 4.29
+        },
+        "battery35": {
+          "exact_strict": 27,
+          "exact_multiref": 31
+        },
+        "pt_calques_para": {
+          "n": 90,
+          "tp": 112,
+          "fp": 13,
+          "fn": 15,
+          "P": 89.6,
+          "R": 88.19,
+          "F0.5": 89.31,
+          "exact_pct": 85.56,
+          "edit_rate_pct": 95.56,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_para": {
+          "n_paragraphs": 150,
+          "para_fp": 16,
+          "para_fpr_pct": 10.67,
+          "n_sentences": 401,
+          "sent_fp": 17,
+          "sent_fpr_pct": 4.24,
+          "sample_fps": [
+            {
+              "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+              "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+            },
+            {
+              "x": "The striped patterns on their body leaves no mistake about which species of dolphin you happen to be looking at. They have blue bodies with white stripes on them down the lateral part of the body and the dorsal region.",
+              "out": "The striped patterns on their body leave no mistake about which species of dolphin you happen to be looking at. They have blue bodies with white stripes on them down the lateral part of the body and the dorsal region."
+            },
+            {
+              "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+              "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+            },
+            {
+              "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+              "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+            },
+            {
+              "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+              "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+            },
+            {
+              "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+              "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+            },
+            {
+              "x": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with his hands, poured his soul into their products.",
+              "out": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with their hands, poured their soul into their products."
+            },
+            {
+              "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+              "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+            },
+            {
+              "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+              "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+            },
+            {
+              "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+              "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+            },
+            {
+              "x": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were haying their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized.",
+              "out": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were having their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized."
+            },
+            {
+              "x": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented in.",
+              "out": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented."
+            },
+            {
+              "x": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as function of gate bias.",
+              "out": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as a function of gate bias."
+            },
+            {
+              "x": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs has been made and formulated. But at who will pay the cost of these researches?",
+              "out": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs have been made and formulated. But who will pay the cost of these researches?"
+            },
+            {
+              "x": "The percentage of threatened bird species grow from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent.",
+              "out": "The percentage of threatened bird species grows from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent."
+            }
+          ]
+        },
+        "hard_neg_para": {
+          "n_paragraphs": 25,
+          "para_fp": 0,
+          "para_fpr_pct": 0.0,
+          "n_sentences": 53,
+          "sent_fp": 0,
+          "sent_fpr_pct": 0.0,
+          "sample_fps": []
+        }
+      },
+      "slice_parity_pct": {
+        "coedit_val": 67.22,
+        "pt_calques_sent": 96.22,
+        "clean_ame_sent": 97.2,
+        "hard_neg_sent": 98.57,
+        "battery35": 97.14,
+        "pt_calques_para": 96.67,
+        "clean_ame_para": 96.0,
+        "hard_neg_para": 100.0
+      },
+      "coedit_val_reg": {
+        "n": 485,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.62,
+        "length_anomaly_pct": 0.89,
+        "protected_token_loss_pct": 0.0
+      },
+      "pt_sent_macro_f05": 87.65,
+      "pt_sent_min_cat_f05": 72.73,
+      "pt_para_clean_pres": 98.39,
+      "cpu_sent_p50_ms": 1258.7,
+      "cpu_sent_p95_ms": 2700.3,
+      "cpu_para_p50_ms": 3496.0,
+      "cpu_para_p95_ms": 5481.9,
+      "cpu_vs_gpu_parity_pct": 98.33,
+      "f16_parity_pct": 88.86,
+      "elapsed_sec": 370.6
+    },
+    "Q4_K_M": {
+      "size_mb": 688.06,
+      "adds_bos": true,
+      "slices": {
+        "coedit_val": {
+          "n": 485,
+          "tp": 1346,
+          "fp": 1595,
+          "fn": 4828,
+          "P": 45.77,
+          "R": 21.8,
+          "F0.5": 37.52,
+          "exact_pct": 0.82,
+          "edit_rate_pct": 90.1,
+          "errant_runaway_skipped": 1
+        },
+        "pt_calques_sent": {
+          "n": 450,
+          "tp": 459,
+          "fp": 64,
+          "fn": 108,
+          "P": 87.76,
+          "R": 80.95,
+          "F0.5": 86.31,
+          "exact_pct": 79.78,
+          "edit_rate_pct": 92.89,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_sent": {
+          "n": 500,
+          "fpr_pct": 12.8
+        },
+        "hard_neg_sent": {
+          "n": 70,
+          "fpr_pct": 2.86
+        },
+        "battery35": {
+          "exact_strict": 28,
+          "exact_multiref": 32
+        },
+        "pt_calques_para": {
+          "n": 90,
+          "tp": 111,
+          "fp": 14,
+          "fn": 16,
+          "P": 88.8,
+          "R": 87.4,
+          "F0.5": 88.52,
+          "exact_pct": 82.22,
+          "edit_rate_pct": 95.56,
+          "errant_runaway_skipped": 0
+        },
+        "clean_ame_para": {
+          "n_paragraphs": 150,
+          "para_fp": 17,
+          "para_fpr_pct": 11.33,
+          "n_sentences": 401,
+          "sent_fp": 18,
+          "sent_fpr_pct": 4.49,
+          "sample_fps": [
+            {
+              "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+              "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+            },
+            {
+              "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+              "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+            },
+            {
+              "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+              "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+            },
+            {
+              "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+              "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+            },
+            {
+              "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+              "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+            },
+            {
+              "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+              "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have been the staple food for a while. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+            },
+            {
+              "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+              "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+            },
+            {
+              "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+              "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+            },
+            {
+              "x": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were haying their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized.",
+              "out": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were having their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized."
+            },
+            {
+              "x": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented in.",
+              "out": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented."
+            },
+            {
+              "x": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions on the circular economy in science and on the internet.",
+              "out": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions of the circular economy in science and on the internet."
+            },
+            {
+              "x": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as function of gate bias.",
+              "out": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as a function of gate bias."
+            },
+            {
+              "x": "Humans are good at pattern recognition and any shot with interesting patterns are immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands.",
+              "out": "Humans are good at pattern recognition and any shot with interesting patterns is immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands."
+            },
+            {
+              "x": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs has been made and formulated. But at who will pay the cost of these researches?",
+              "out": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs have been made and formulated. But who will pay the cost of these researches?"
+            },
+            {
+              "x": "The percentage of threatened bird species grow from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent.",
+              "out": "The percentage of threatened bird species grows from 54 percent at 2 degrees Celsius global temperature rise to 63 percent at 3 degrees Celsius global warming. The group estimates that, conversely, if climate change mitigations were implemented, it could reduce the threat to birds across the contiguous U.S. by more than 91 percent."
+            }
+          ]
+        },
+        "hard_neg_para": {
+          "n_paragraphs": 25,
+          "para_fp": 0,
+          "para_fpr_pct": 0.0,
+          "n_sentences": 53,
+          "sent_fp": 0,
+          "sent_fpr_pct": 0.0,
+          "sample_fps": []
+        }
+      },
+      "slice_parity_pct": {
+        "coedit_val": 53.2,
+        "pt_calques_sent": 92.67,
+        "clean_ame_sent": 95.0,
+        "hard_neg_sent": 100.0,
+        "battery35": 100.0,
+        "pt_calques_para": 95.56,
+        "clean_ame_para": 98.67,
+        "hard_neg_para": 100.0
+      },
+      "coedit_val_reg": {
+        "n": 485,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.41,
+        "length_anomaly_pct": 0.67,
+        "protected_token_loss_pct": 0.0
+      },
+      "pt_sent_macro_f05": 86.51,
+      "pt_sent_min_cat_f05": 61.32,
+      "pt_para_clean_pres": 98.39,
+      "cpu_sent_p50_ms": 1183.8,
+      "cpu_sent_p95_ms": 3437.8,
+      "cpu_para_p50_ms": 3042.5,
+      "cpu_para_p95_ms": 5205.7,
+      "cpu_vs_gpu_parity_pct": 98.33,
+      "f16_parity_pct": 83.88,
+      "elapsed_sec": 336.8
+    }
+  }
+}
