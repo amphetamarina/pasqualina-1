@@ -89,9 +89,14 @@
 
 ### `T06` — Post-Training A/B (`04a_epo_fixed.ipynb` vs `04b_grpo_v22.ipynb`) from Winning SFT Parent (`59d8661`)
 - **Owner**: Lead (`t1c`) under `/goal`
-- **Status**: `IN_PROGRESS` (2026-12-27T05:30-03:00)
-- **Parent SFT checkpoint**: `marinarosa/pasqualina-1-1-sft-full@59d8661df73a0eccf94cc7cf81d77d6357f4854b`
-- **Promotion gate**: Select true Pareto winner across `03b` SFT, `04a` EPO, and `04b` GRPO v2.2 on frozen Eval Suite v2 (reject any post-trained model that regresses CoEdit or PT-BR F0.5 > 0.5 pts or increases Hard-Neg FPR).
+- **Status**: `DONE` (2026-12-27T08:35-03:00)
+- **Deliverables verified**: `notebooks/04a_epo_fixed.ipynb` + `notebooks/04b_grpo_v22.ipynb` (both executed with outputs & plots, `0` secrets, `0` active Colab sessions), `reports/p1_1/exp03a_epo_fixed_eval_v2.json`, `reports/p1_1/exp03b_grpo_v22_eval_v2.json`, `reports/p1_1/T06a_epo_report.md`, `reports/p1_1/T06_post_training_summary.md`.
+- **Winner promoted**: **`04a` Bug-Fixed EPO (`marinarosa/pasqualina-1-1-epo@15213d5f5a4518080b39de5faf9611cbf800d67f`)** — strict Pareto improvement over `03b` (`+0.19` CoEdit F0.5, `-15` FP, `+3` TP, `0.00` regression everywhere else) and beats `04b` GRPO (`41.99` CoEdit).
+
+### `T07` — GGUF Export (`F16`, `Q8_0`, `Q5_K_M`, `Q4_K_M`) & Full Eval Suite v2 Quantization Parity (`05_gguf_export_parity.ipynb`)
+- **Owner**: Lead (`t1c`) under `/goal`
+- **Status**: `IN_PROGRESS` (2026-12-27T08:36-03:00)
+- **Target private candidate repos**: `marinarosa/pasqualina-1-1-candidate` (FP16/BF16) and `marinarosa/pasqualina-1-1-GGUF-candidate` (GGUFs) — strictly PRIVATE until Marina reviews.
 
 ---
 
