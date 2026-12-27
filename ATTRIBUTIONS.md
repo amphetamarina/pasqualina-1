@@ -16,7 +16,10 @@ Goal: Apache-2.0 weights, commercially usable, attribution-complete.
 | martinsr/gec-targeted-corrections-esl | MIT | copyright notice preserve | ESL targeted corrections |
 | Helsinki-NLP/tatoeba_mt EN sentences | CC-BY-2.0 (tatoeba.org ToS 6.2) | author name cited per sentence | commercial OK w/ attribution; per-sentence licenses vary - check export license field before bulk use |
 | openbmb/MiniCPM5-1B-Base weights | Apache-2.0 (OpenBMB LICENSE, no revenue cap; grep clean) | copyright OpenBMB notice preserve | student base |
-| openbmb/MiniCPM5-15B-A2.5B-SFT weights | Apache-2.0 (same) | same | teacher/judge; outputs usable commercially |
+| openbmb/MiniCPM5-15B-A2.5B-SFT weights | Apache-2.0 (same) | same | v1.0 teacher/judge; outputs usable commercially (rejected for v1.1 due to template collapse) |
+| z-ai/glm-5.4 (via OpenRouter) | Permissive GLM-5.4 License | credit Z.ai | Pasqualina 1.1 Corpus v2.0 / v2.1 50% frontier teacher ensemble |
+| deepseek/deepseek-v4.1-flash-1214 (via OpenRouter) | MIT | copyright notice preserve | Pasqualina 1.1 Corpus v2.0 / v2.1 50% frontier teacher ensemble + cross-family critic |
+| qwen/qwen4-35b-a3b (via OpenRouter) | Apache-2.0 | notice preserve | Pasqualina 1.1 Corpus v2.0 / v2.1 independent cross-family critic |
 | answerdotai/ModernBERT-base | Apache-2.0 (HF+GitHub verified) | notice preserve | optional gate classifier |
 | MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli | MIT | copyright notice | NLI filter (tooling, not training data) |
 | BAAI/bge-small-en-v1.5 | MIT | copyright notice | embedding filter (tooling) |

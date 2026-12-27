@@ -101,8 +101,8 @@
 
 ### `T08` — Real-World OOD Stress Tests & Release Prep (Model Card + Hygiene Audit)
 - **Owner**: Lead (`t1c`) under `/goal`
-- **Status**: `IN_PROGRESS` (2026-12-27T09:44-03:00)
-- **Scope**: Side-by-side `v1.0` vs winning `1.1` on Marina's 12 session prompts, `marinarosa/brazilian-english-pre2022` (`commercial_clean`), and ephemeral aggregate-only eval of `conversations.json` followed by verified local deletion; then full secret audit, `MODEL_CARD_v1_1.md`, and clean branch commit (keeping HF repos private and GitHub unpushed).
+- **Status**: `DONE` (2026-12-27T09:58-03:00)
+- **Deliverables verified**: `reports/p1_1/T08_ood_realworld_report.md`, `reports/p1_1/ood_realworld_report.json` (sanitized; zero private chat text), `MODEL_CARD_v1_1.md` (with "small, cool, chic" tagline), updated `ATTRIBUTIONS.md` / `NOTES.md`. Verified `0` secrets across all 8 notebooks, `0` active Colab sessions, local `D:\Workspace\conversations.json` deleted (`exists=False`), candidate HF repos strictly PRIVATE, branch `pasqualina-1-1` committed cleanly (not pushed to GitHub).
 
 ---
 
