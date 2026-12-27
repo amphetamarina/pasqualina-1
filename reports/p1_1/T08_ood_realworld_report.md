@@ -4,7 +4,7 @@
   - Baseline: `marinarosa/pasqualina-1@main` (`v1.0`)
   - Candidate winner: `marinarosa/pasqualina-1-1-epo@15213d5f5a4518080b39de5faf9611cbf800d67f` (`1.1`, mirrored privately at `marinarosa/pasqualina-1-1-candidate`)
 - **Raw sanitized JSON**: `reports/p1_1/ood_realworld_report.json` (contains zero raw personal chat text)
-- **Compute & privacy hygiene**: Executed ephemerally on Colab T4 (`p11-ood-eval`, 356s), `/tmp/conversations.json` deleted on Colab, `p11-ood-eval` stopped (`0` active Colab sessions), and local `D:\Workspace\conversations.json` deleted and verified absent (`Test-Path == False`).
+- **Compute & privacy hygiene**: Executed ephemerally on Colab T4 (`p11-ood-eval`, 356s), `/tmp/conversations.json` deleted on Colab, `p11-ood-eval` stopped (`0` active Colab sessions), and local `conversations.json` deleted and verified absent (`exists=False`).
 
 ---
 
@@ -67,4 +67,4 @@ Stratified OOD evaluation across **300 authentic pre-2022 sentences** (`academic
 | Empty / Role / Chatter / Prot-Token Loss | 0% / 0% / 0% / 0% | **0% / 0% / 0% / 0%** | 0% / 0% / 0% / 0% | **0% / 0% / 0% / 0%** |
 | Repeat loops / Length anomalies | 0.0% / 0.33% | 0.0% / 0.67% | 0.0% / 0.0% | 1.0% / 1.0% |
 
-- **Privacy confirmation**: `/tmp/conversations.json` deleted on Colab VM, `p11-ood-eval` terminated (`0` active sessions), and local `D:\Workspace\conversations.json` deleted and verified absent (`Test-Path D:/Workspace/conversations.json == False`).
+- **Privacy confirmation**: `/tmp/conversations.json` deleted on Colab VM, `p11-ood-eval` terminated (`0` active sessions), and local `conversations.json` deleted and verified absent (`exists=False`).

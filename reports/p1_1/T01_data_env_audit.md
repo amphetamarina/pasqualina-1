@@ -18,7 +18,7 @@
 | `marinarosa/llm-research-trackio` (Bucket) | Reachable, private, 2 files (`trackio/pi-agent-traces.db`, `-journal`) |
 | `marinarosa/pi-agent-traces` (Bucket) | Reachable, private, 15 files |
 | Pasqualina checkpoint bucket | `marinarosa/pasqualina-1-1-checkpoints` does not exist yet (only the two buckets above are listed) |
-| `learner_curated.jsonl` standalone | Not found in any `marinarosa` dataset, bucket, or local `D:\Workspace` / home search. Embedded as `source="learner_curated"` in `full_train32k.jsonl` (785 rows). |
+| `learner_curated.jsonl` standalone | Not found in any `marinarosa` dataset, bucket, or local workspace search. Embedded as `source="learner_curated"` in `full_train32k.jsonl` (785 rows). |
 
 `marinarosa` datasets relevant to Pasqualina:
 

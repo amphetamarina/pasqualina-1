@@ -1,7 +1,7 @@
 # Pasqualina 1.1 — Shared Task Board & Agent Coordination Protocol
 
-**Repository**: `D:\Workspace\llm-research\pasqualina-1` (branch: `pasqualina-1-1`)
-**Shared Harness**: `D:\Workspace\llm-research\harness\`
+**Repository**: `pasqualina-1/` (branch: `pasqualina-1-1`)
+**Shared Harness**: `../harness/`
 **Tracking Space**: `marinarosa/llm-research-trackio` (private)
 **Project Constraints (Non-Negotiable)**:
 1. **Model**: Strictly 1B (`openbmb/MiniCPM5-1B-Base`, Apache-2.0). Do not switch model size.
@@ -10,7 +10,7 @@
 4. **Compute & Local Machine Safety Policy (Authorized by Marina)**:
    - **NEVER run CPU-, RAM-, or disk-intensive operations on this local Windows device** (no large dataset streaming/filtering, no multi-thousand-doc Harper/NLP scans, no local model inference, training, mining, or GGUF quantization — keep local work strictly lightweight: file edits, git, small JSON inspection, and CLI orchestration).
    - Unlimited Colab credits are authorized — **offload ALL heavy data builds, filtering, evals, teacher synthesis, training, post-training, and GGUF exports to Google Colab**, always selecting the most effective available GPU (`H100` / `A100` preferred for 15B teacher synthesis, BF16 full-FT SFT, EPO, and GRPO rollouts; `A100` / `L4` for evals and ablations; Colab CPU VM for non-GPU heavy data filtering). Always run a fast preflight smoke test before full training runs and always `colab stop -s <name>` when a session finishes or fails.
-5. **Harness Standards** (`D:\Workspace\llm-research\AGENTS.md`):
+5. **Harness Standards** (`../AGENTS.md`):
    - All experiments, training runs, and eval runs live in Colab-compatible `.ipynb` notebooks under `notebooks/` starting from `../harness/templates/experiment.ipynb`.
    - Rolling checkpoints sync to HF Buckets (`hf://buckets/marinarosa/pasqualina-1-1-checkpoints/...`) via `../harness/hf_bucket_checkpoint_callback.py` — never Google Drive.
    - Track every run, `CONFIG`, metrics, artifacts (`hf://...`), and alerts in `marinarosa/llm-research-trackio`.
@@ -34,7 +34,7 @@
    `hc send t1c "<TASK_ID> BLOCKED: <exact error/blocker + what you tried>"`
    Write long tables/details to the task's assigned file under `reports/p1_1/` rather than pasting walls of text into `hc send`.
 3. **Strict File & Branch Ownership**:
-   - Always work on branch `pasqualina-1-1` in `D:\Workspace\llm-research\pasqualina-1`. Never switch branches, reset git, or commit/push unless `t13` explicitly asks you to.
+   - Always work on branch `pasqualina-1-1` in `pasqualina-1/`. Never switch branches, reset git, or commit/push unless `t13` explicitly asks you to.
    - Only create or edit files explicitly listed in your active task's **Allowed Writes** section.
    - Never spawn extra agents or message `t15` (`pi-agent-2`) unless instructed by `t13`.
 4. **Compute & Secret Hygiene**:
@@ -102,7 +102,7 @@
 ### `T08` — Real-World OOD Stress Tests & Release Prep (Model Card + Hygiene Audit)
 - **Owner**: Lead (`t1c`) under `/goal`
 - **Status**: `DONE` (2026-12-27T09:58-03:00)
-- **Deliverables verified**: `reports/p1_1/T08_ood_realworld_report.md`, `reports/p1_1/ood_realworld_report.json` (sanitized; zero private chat text), `MODEL_CARD_v1_1.md` (with "small, cool, chic" tagline), updated `ATTRIBUTIONS.md` / `NOTES.md`. Verified `0` secrets across all 8 notebooks, `0` active Colab sessions, local `D:\Workspace\conversations.json` deleted (`exists=False`), candidate HF repos strictly PRIVATE, branch `pasqualina-1-1` committed cleanly (not pushed to GitHub).
+- **Deliverables verified**: `reports/p1_1/T08_ood_realworld_report.md`, `reports/p1_1/ood_realworld_report.json` (sanitized; zero private chat text), `MODEL_CARD_v1_1.md` (with "small, cool, chic" tagline), updated `ATTRIBUTIONS.md` / `NOTES.md`. Verified `0` secrets across all 8 notebooks, `0` active Colab sessions, local `conversations.json` deleted (`exists=False`), candidate HF repos strictly PRIVATE until release, branch `pasqualina-1-1` committed cleanly.
 
 ---
 

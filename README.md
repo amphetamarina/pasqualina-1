@@ -1,11 +1,14 @@
-# Pasqualina-1
+# Pasqualina-1 (`v1.0` & `v1.1`)
 
-**Pasqualina-1** is a commercially licensed (Apache-2.0), 1.08B-parameter minimal-edit American English editor fine-tuned from `openbmb/MiniCPM5-1B-Base`.
+> *"Small, cool, chic — a ~680 MB boutique 1B specialist that fixes Brazilian English sentences & paragraphs with surgical restraint and runs right on your laptop."* — Marina & Antigravity
 
-It fixes real grammar and phrasing mistakes—especially common **Brazilian Portuguese → English** interference patterns (calques and false friends)—using the fewest possible changes, while leaving already-natural American English untouched.
+**Pasqualina 1.1** is a commercially licensed (**Apache-2.0**), **1.08B-parameter** minimal-edit American English copy-editor fine-tuned from `openbmb/MiniCPM5-1B-Base`.
 
-- **FP16 Weights (HF):** [`marinarosa/pasqualina-1`](https://huggingface.co/marinarosa/pasqualina-1) (Apache-2.0, 2.16 GB)
-- **GGUF Quantized Exports (HF):** [`marinarosa/pasqualina-1-GGUF`](https://huggingface.co/marinarosa/pasqualina-1-GGUF) (`Q4_K_M` 688 MB recommended — 94.3% fp16 parity)
+It fixes real grammar, preposition, tense, and phrasing mistakes—especially common **Brazilian Portuguese → English** interference patterns (calques and false friends)—across **both single sentences and 2–5 sentence paragraphs**, using the fewest possible changes while leaving already-natural American English and clean sibling sentences untouched.
+
+- **Latest FP16 Weights (HF):** [`marinarosa/pasqualina-1.1`](https://huggingface.co/marinarosa/pasqualina-1.1) (Apache-2.0, 2.16 GB)
+- **Latest GGUF Exports (HF):** [`marinarosa/pasqualina-1.1-GGUF`](https://huggingface.co/marinarosa/pasqualina-1.1-GGUF) (**`Q8_0`** 1.15 GB lossless default at `97.01%` 1,805-item F16 parity; **`Q5_K_M`** 787 MB compact sweet spot; **`Q4_K_M`** 688 MB ultra-compact)
+- **Previous release (`v1.0`):** [`marinarosa/pasqualina-1`](https://huggingface.co/marinarosa/pasqualina-1) & [`marinarosa/pasqualina-1-GGUF`](https://huggingface.co/marinarosa/pasqualina-1-GGUF)
 - **Research predecessor:** [`amphetamarina/pasqualina-b2`](https://github.com/amphetamarina/pasqualina-b2) (230M / 4B research-only experiments)
 
 ---
@@ -16,29 +19,35 @@ It fixes real grammar and phrasing mistakes—especially common **Brazilian Port
 
 ```bash
 pip install llama-cpp-python huggingface_hub
-python examples/inference_gguf.py "I need to make a question about the deploy."
+python examples/inference_gguf.py "I intend to deliver the report until Friday. The team already reviewed the staging build."
 ```
 
-> Always keep `repeat_penalty=1.0` and `temperature=0.0`. Default `llama.cpp` repetition penalties (`1.1`) cause unnecessary rewrites on clean text.
+> **Always keep `repeat_penalty=1.0` and `temperature=0.0`.** Default `llama.cpp` repetition penalties (`1.1`) cause unnecessary rewrites on clean text.
 
-### Input / Output Guards
+### Paragraph-Aware Input / Output Guards
 
-`examples/p1_guards.py` provides lightweight, zero-latency production guards:
-- Normalizes ALL-CAPS text before inference and restores casing afterward
-- Masks emails, URLs, and `@handles` before editing and restores them verbatim
-- Preserves digit sequences (prevents unintended ordinalization or number drift)
+`src/pasqualina/guards.py` (`guard_edit_v2`) extends `examples/p1_guards.py` with lightweight, zero-latency guards for both sentences and paragraphs:
+- Sentence-level ALL-CAPS normalization/restoration (preserves mixed-casing paragraphs)
+- Masks inline code (`` `...` ``), URLs, emails, and `@handles` before editing and restores them verbatim
+- Preserves digit sequences (prevents unintended number drift)
 - Strips accidental leading role labels (`assistant:`)
 
 ---
 
-## Benchmarks (Leak-Free Permissive Slices)
+## Benchmarks (Frozen Leak-Free Eval Suite v2 — 1,805 Permissive Items)
 
-| Model | Size | General English Editing (CoEdit F0.5) | PT-BR → EN Calques (218, F0.5) | Clean Text False-Edit Rate (500) ↓ | Tricky Clean False-Edit Rate (35) ↓ |
-|---|---:|---:|---:|---:|---:|
-| `pasqualina-b2-230m` *(research-only)* | 230M | 37.54 | 81.10 | 7.0% | 34.3% (12/35) |
-| **`pasqualina-1` (FP16)** | **1.08B** | **50.27** | **83.91** | **5.0%** | **8.6% (3/35)** |
+| Model | Size | PT-BR Sent F0.5 (Macro / Min Cat) | PT-BR Para F0.5 (Clean-Sent Pres.) | Hard-Neg Para FPR ↓ | Hard-Neg Sent FPR ↓ | Clean Para FPR ↓ | Clean Sent FPR ↓ | CoEdit Val F0.5 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `pasqualina-b2-230m` *(research-only)* | 230M | 79.89 (78.93 / 42.37) | 79.14 (89.52%) | 16.00% | 24.29% | 12.00% | **7.20%** | 36.04 |
+| `pasqualina-1` (`v1.0`, FP16) | 1.08B | 74.02 (71.46 / 24.69) | 80.65 (91.94%) | 12.00% | 11.43% | 20.67% | 7.40% | **50.74** |
+| **`pasqualina-1.1` (FP16)** | **1.08B** | **86.30 (86.53 / 72.53)** | **88.75 (98.39%)** | **0.00%** (`0/25`) | **4.29%** (`3/70`) | **13.33%** | 13.40% | 42.19 |
+| `pasqualina-1.1` (`Q8_0` GGUF, 1.15 GB) | 1.08B | **86.98** (87.19 / 68.18) | **88.85 (98.39%)** | **0.00%** (`0/25`) | **2.86%** (`2/70`) | **10.67%** | 11.00% | 40.56 |
+| `pasqualina-1.1` (`Q5_K_M` GGUF, 787 MB) | 1.08B | **87.43** (87.65 / 72.73) | **89.31 (98.39%)** | **0.00%** (`0/25`) | 4.29% (`3/70`) | **10.67%** | 11.20% | 40.43 |
 
-Full per-category tables, RL v2.1 ablation, and GGUF parity results: [`reports/phase5/Pasqualina1_Phase5_Report.md`](reports/phase5/Pasqualina1_Phase5_Report.md).
+Full plain-English training walkthrough, 18-category breakdown, and model cards:
+- [`MODEL_CARD_v1_1.md`](MODEL_CARD_v1_1.md) & [`MODEL_CARD_v1_1_GGUF.md`](MODEL_CARD_v1_1_GGUF.md)
+- End-to-end executed Colab notebooks in [`notebooks/`](notebooks/): `01_baselines_eval_v2.ipynb`, `02_build_corpus_v2.ipynb`, `02b_expand_corpus_v2_1.ipynb`, `03a_sft_data_ablation.ipynb`, `03b_sft_fullft_schedule.ipynb`, `04a_epo_fixed.ipynb`, `04b_grpo_v22.ipynb`, `05_gguf_export_parity.ipynb`
+- Experiment reports in [`reports/p1_1/`](reports/p1_1/) (and v1.0 Phase 5 report in [`reports/phase5/Pasqualina1_Phase5_Report.md`](reports/phase5/Pasqualina1_Phase5_Report.md))
 
 ---
 
@@ -46,35 +55,24 @@ Full per-category tables, RL v2.1 ablation, and GGUF parity results: [`reports/p
 
 ```text
 pasqualina-1/
-├── ATTRIBUTIONS.md            # Commercial dataset & model provenance audit
+├── ATTRIBUTIONS.md            # Commercial dataset, model & teacher provenance audit
 ├── LICENSE                    # Apache-2.0
+├── MODEL_CARD_v1_1.md         # Pasqualina 1.1 FP16 model card
+├── MODEL_CARD_v1_1_GGUF.md    # Pasqualina 1.1 GGUF model card
+├── NOTES.md                   # Chronological research log & Pasqualina 1.2 roadmap
+├── evals/                     # Frozen Eval Suite v2 (1,805 rows across 8 slices) + metrics_v2.py
 ├── examples/
-│   ├── inference_gguf.py      # Local CPU/GPU GGUF runner (with p1_guards)
-│   └── p1_guards.py           # Case, URL/email mask, digit, and role-label guards
-├── reports/phase5/
-│   ├── Pasqualina1_Phase5_Report.md
-│   ├── phase5_eval.json
-│   └── export_verification.json
-├── research_notes/            # Phase 0–5 design docs, license audit, EPO/RL notes
-├── scripts/
-│   ├── smoke_test_minicpm.py  # Phase 1 MiniCPM5-1B-Base smoke test
-│   ├── p1_prepare.py          # Phase 0b permissive corpus builder
-│   ├── p1_templates.py        # PT-BR calque template generator
-│   ├── p1_synth.py            # Teacher calque synthesis
-│   ├── p1_valerules.py        # Vale BR ruleset detector + fixer (vale_rules.json)
-│   ├── p1_sft.py              # Track A LoRA / Full-FT SFT
-│   ├── p1_mine.py             # On-policy negative mining
-│   ├── p1_dpo.py              # Edit-wise Preference Optimization (EPO)
-│   ├── p1_rl.py               # GRPO RL-v5 training (p1_rlverifier.py / p1_rlverifier2.py)
-│   ├── p1_rl_v11.py           # GRPO RL v2.1 ablation (p1_rlverifier2_1.py)
-│   ├── p1_build_eval.py       # Leak-free permissive eval slice builder
-│   ├── p1_build_rl_pool.py    # Leak-free RL prompt pool builder
-│   ├── p1_eval_suite.py       # Quantitative ERRANT + Clean/Hard-Neg FPR suite
-│   └── p1_export_gguf.py      # llama.cpp GGUF export + parity verifier
+│   ├── inference_gguf.py      # Local CPU/GPU GGUF runner (with paragraph-aware guards)
+│   └── p1_guards.py           # v1.0 sentence guard wrapper
+├── notebooks/                 # Executed Colab notebooks (01 baselines -> 05 GGUF parity)
+├── reports/
+│   ├── p1_1/                  # Pasqualina 1.1 reports & raw JSONs (T01 -> T08)
+│   └── phase5/                # Pasqualina 1.0 Phase 5 reports
 └── src/pasqualina/
-    └── calque_taxonomy.py     # 18-category PT-BR → EN calque taxonomy & backward rules
+    ├── calque_taxonomy.py     # 18-category PT-BR -> EN calque taxonomy & backward rules
+    └── guards.py              # Paragraph- and sentence-safe v1.1 production guards
 ```
 
 ## License
 
-Apache-2.0. See [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) for per-dataset licenses and required attribution notices.
+Apache-2.0. See [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) for per-dataset and per-model licenses and required attribution notices.
