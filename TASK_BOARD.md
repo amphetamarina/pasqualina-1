@@ -81,27 +81,17 @@
 - **Deliverables verified**: `notebooks/03a_sft_data_ablation.ipynb` (executed on L4 23.7GB BF16, `0` secrets), `reports/p1_1/exp02a_sft_lora_eval_v2.json`, `reports/p1_1/T05a_sft_lora_report.md`, pinned private model `marinarosa/pasqualina-1-1-sft-lora@07020e100438e55c7f30594704dcb2af05d18971`, `p11-sft-03a` stopped (`0` active sessions).
 - **Headline vs `v1.0`**: PT Sent **`82.76`** (`+8.74`, macro `83.04`, min `61.40`, `deadline_time_calques` `24.69 -> 93.90`!), PT Para **`87.56`** (`+6.91`, Pres `96.77%`), Hard-Neg Sent **`4.29%`** (`-7.14 pp`), Hard-Neg Para **`0.00%`** (`0/25`!), Battery35 **`29/32`** (`7/7` keep), Clean Para **`16.67%`** (`-4.00 pp`). Diagnostic gaps targeted in `T05b`: CoEdit F0.5 `44.81` (`-5.93`, recall `24.55` due to 11.2% CoEdit share) and Clean Sent FPR `12.80%` (partially genuine FineWeb typos + no Stage 2 precision phase yet).
 
-### `T05b` — Full Fine-Tuning BF16 + Two-Stage Staruch Schedule (`notebooks/03b_sft_fullft_schedule.ipynb`) on Colab GPU
-- **Owner**: `pi-agent-1` (`t1d`)
-- **Status**: `IN_PROGRESS` (Dispatched 2026-12-26T22:44-03:00)
-- **Goal**: Full-FT (`1.08B` all weights, BF16, `lr=2.5e-5`, 1.0 ep Stage 1 with `2.5x` CoEdit + `2x` ESL upsampling = `~143k` rows to recover & beat v1.0 CoEdit F0.5, followed by `0.35` ep Stage 2 Staruch cooldown at `42%` clean share / `lr=8e-6` to drive Clean Sent/Para FPR down cleanly).
-- **Compute Authorized**: Standard 40GB **`A100`** (NO `--high-mem`!) preferred; fallback order: `--gpu A100` -> `--gpu H100` -> `--gpu G4` -> `--gpu L4` -> `--gpu T4` (`COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`, verify `colab sessions` clean after any 503). Remember our rollover protocol: if `colab exec` hits 3600s, wait for the next rolling checkpoint (`save_steps=400`) to sync to `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/exp02b-sft-fullft-schedule/stage1`, then run **`colab restart-kernel -s p11-sft-03b`** (keeps the GPU VM alive!) and resume cleanly! Always `colab stop -s p11-sft-03b` when finished or failed.
-- **Allowed Writes**:
-  - `pasqualina-1/notebooks/03b_sft_fullft_schedule.ipynb` (overwrite with FULL-run executed output notebook ONLY AFTER stripping any transient Gradio/Trackio `write_token` iframe output and passing `python ../harness/check_notebook_secrets.py`!)
-  - `pasqualina-1/reports/p1_1/exp02b_sft_full_eval_v2.json`
-  - `pasqualina-1/reports/p1_1/T05b_sft_full_report.md`
-- **Instructions**:
-  1. Provision GPU session `p11-sft-03b` (NO `--high-mem`!) trying in order: `--gpu A100`, `--gpu H100`, `--gpu G4`, `--gpu L4`, `--gpu T4`.
-  2. Upload required helper files to `/content/` on `p11-sft-03b`:
-     - `../harness/hf_bucket_checkpoint_callback.py` -> `/content/harness/hf_bucket_checkpoint_callback.py`
-     - `evals/metrics_v2.py` -> `/content/pasqualina-1/evals/metrics_v2.py`
-     - `src/pasqualina/__init__.py` -> `/content/pasqualina-1/src/pasqualina/__init__.py`
-     - `src/pasqualina/guards.py` -> `/content/pasqualina-1/src/pasqualina/guards.py`
-  3. **Mandatory 5-step smoke test first**: Run `notebooks/03b_sft_fullft_schedule.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=1 --timeout 0` (bash `timeout=1800`). Verify BF16 Full-FT fits comfortably in VRAM (`bs=8x8` on L4, `bs=16x4` on A100/H100), loss moves, gradient norm finite, smoke checkpoint syncs, Eval Suite v2 runs, and delete the smoke output notebook.
-  4. **Full run on the SAME GPU VM**: Run `notebooks/03b_sft_fullft_schedule.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=0 --timeout 0` (bash `timeout=3600`). If 3600s is hit mid-Stage 1 on L4, wait until the next `checkpoint-<step>` lands in the HF Bucket, run `colab restart-kernel -s p11-sft-03b`, and resume cleanly!
-  5. Download `/tmp/p1_1-exp02b-sft-fullft-schedule_eval_v2.json` to `reports/p1_1/exp02b_sft_full_eval_v2.json`.
-  6. Stop `p11-sft-03b` IMMEDIATELY (`colab stop -s p11-sft-03b`) and confirm `colab sessions` empty!
-  7. Strip any transient Trackio Gradio `write_token` iframe output from `03b_sft_fullft_schedule_output.ipynb`, run `python ../harness/check_notebook_secrets.py notebooks/03b_sft_fullft_schedule_output.ipynb` (confirm `0` secrets!), move to `notebooks/03b_sft_fullft_schedule.ipynb`, write concise `reports/p1_1/T05b_sft_full_report.md` (pinned `marinarosa/pasqualina-1-1-sft-full@<SHA>`, GPU used, full Eval Suite v2 comparison table vs `v1.0` AND `03a`), and report `T05b DONE: ...` to `t1c`.
+### `T05b` — Full Fine-Tuning BF16/FP16 + Two-Stage Staruch Schedule (`notebooks/03b_sft_fullft_schedule.ipynb`) on Colab GPU
+- **Owner**: Lead (`t1c`, executed directly under `/goal`)
+- **Status**: `DONE` (2026-12-27T05:26-03:00)
+- **Deliverables verified**: `notebooks/03b_sft_fullft_schedule.ipynb` (executed with outputs & graphs, `0` secrets), `reports/p1_1/exp02b_sft_full_eval_v2.json`, `reports/p1_1/T05b_sft_full_report.md`, pinned private model **`marinarosa/pasqualina-1-1-sft-full@59d8661df73a0eccf94cc7cf81d77d6357f4854b`**, `p11-sft-03b-s2` stopped (`0` active sessions).
+- **Headline vs `v1.0` / `03a`**: PT Sent **`86.30`** (`+12.28` vs v1.0, macro `86.53`, min **`72.53`** — ALL 18 cats >= 72.5, two at 100.0!), PT Para **`88.75`** (`+8.10`, Pres **`98.39%`** = 100% on truly clean sibling sents), Clean Para **`13.33%`** (`-7.34 pp`), Hard-Neg Sent **`4.29%`**, Hard-Neg Para **`0.00%`** (`0/25`), Battery35 **`27/31`** (`7/7` keep), CoEdit `42.00` (`P 50.71 / R 24.89`), Clean Sent `13.40%`. Selected as winning SFT parent for `T06`.
+
+### `T06` — Post-Training A/B (`04a_epo_fixed.ipynb` vs `04b_grpo_v22.ipynb`) from Winning SFT Parent (`59d8661`)
+- **Owner**: Lead (`t1c`) under `/goal`
+- **Status**: `IN_PROGRESS` (2026-12-27T05:30-03:00)
+- **Parent SFT checkpoint**: `marinarosa/pasqualina-1-1-sft-full@59d8661df73a0eccf94cc7cf81d77d6357f4854b`
+- **Promotion gate**: Select true Pareto winner across `03b` SFT, `04a` EPO, and `04b` GRPO v2.2 on frozen Eval Suite v2 (reject any post-trained model that regresses CoEdit or PT-BR F0.5 > 0.5 pts or increases Hard-Neg FPR).
 
 ---
 
