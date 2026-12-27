@@ -1,0 +1,450 @@
+{
+  "run_name": "p1_1-exp02a-sft-data-ablation",
+  "config": {
+    "project": "pasqualina-1-1",
+    "run_name": "p1_1-exp02a-sft-data-ablation",
+    "group": "sft",
+    "seed": 42,
+    "smoke_test": false,
+    "smoke_max_steps": 5,
+    "base_model_id": "openbmb/MiniCPM5-1B-Base",
+    "base_model_revision": "777abd79fbb0d0d60c7c7b6d69d3f2c904b2f987",
+    "corpus_dataset_id": "marinarosa/pasqualina-1-1-corpus-v2",
+    "corpus_dataset_revision": "c47543d728c7ae1cedb049c246334c2d9a9635ef",
+    "eval_dataset_id": "marinarosa/pasqualina-1-1-eval-v2",
+    "eval_dataset_revision": "df7bba41a053ca3ed9ed7e8c00f1cc2d80f9ff08",
+    "system_prompt": "Edit the text for natural American English grammar and idiom using the fewest possible changes. If no changes are needed, output the text verbatim.",
+    "chat_template": "{{ bos_token }}{%- for m in messages %}{{ m['role'] + ': ' + m['content'] + '\\n' }}{%- endfor %}",
+    "mode": "lora",
+    "full_ft": false,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "lora_dropout": 0.05,
+    "lora_targets": "all-linear",
+    "max_seq_length": 768,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.03,
+    "per_device_train_batch_size": 16,
+    "gradient_accumulation_steps": 4,
+    "num_train_epochs": 1.0,
+    "stage2_epochs": 0.0,
+    "stage2_lr": 0.0,
+    "stage2_clean_share": 0.4,
+    "logging_steps": 25,
+    "eval_steps": 300,
+    "save_steps": 300,
+    "eval_batch_size": 32,
+    "eval_max_input_length": 768,
+    "eval_max_new_tokens": 384,
+    "eval_repetition_penalty": 1.0,
+    "output_dir": "/tmp/p1_1-exp02a-sft-data-ablation",
+    "merged_dir": "/tmp/p1_1-exp02a-sft-data-ablation_merged",
+    "out_eval_json": "/tmp/p1_1-exp02a-sft-data-ablation_eval_v2.json",
+    "trackio_space_id": "marinarosa/llm-research-trackio",
+    "checkpoint_bucket_uri": "hf://buckets/marinarosa/pasqualina-1-1-checkpoints/exp02a-sft-data-ablation",
+    "checkpoint_bucket_private": true,
+    "max_remote_checkpoints": 3,
+    "hub_model_id": "marinarosa/pasqualina-1-1-sft-lora",
+    "hub_model_private": true,
+    "push_milestone_to_hub": true
+  },
+  "coedit_val": {
+    "n": 485,
+    "tp": 1516,
+    "fp": 1169,
+    "fn": 4658,
+    "P": 56.46,
+    "R": 24.55,
+    "F0.5": 44.81,
+    "exact_pct": 1.24,
+    "edit_rate_pct": 92.99,
+    "errant_runaway_skipped": 0
+  },
+  "coedit_val_reg": {
+    "n": 485,
+    "empty_pct": 0.0,
+    "role_leak_pct": 0.0,
+    "chatter_leak_pct": 0.0,
+    "repeat_loop_pct": 0.21,
+    "length_anomaly_pct": 0.0,
+    "protected_token_loss_pct": 0.0
+  },
+  "pt_calques_sent": {
+    "n": 450,
+    "tp": 456,
+    "fp": 91,
+    "fn": 111,
+    "P": 83.36,
+    "R": 80.42,
+    "F0.5": 82.76,
+    "exact_pct": 75.56,
+    "edit_rate_pct": 92.44,
+    "errant_runaway_skipped": 0
+  },
+  "pt_calques_sent_by_cat": {
+    "agreement_quantifiers": {
+      "n": 25,
+      "tp": 24,
+      "fp": 3,
+      "fn": 1,
+      "P": 88.89,
+      "R": 96.0,
+      "F0.5": 90.23,
+      "exact_pct": 88.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "articles_determiners": {
+      "n": 25,
+      "tp": 26,
+      "fp": 2,
+      "fn": 0,
+      "P": 92.86,
+      "R": 100.0,
+      "F0.5": 94.2,
+      "exact_pct": 92.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "comparatives_numbers_dates": {
+      "n": 25,
+      "tp": 34,
+      "fp": 3,
+      "fn": 2,
+      "P": 91.89,
+      "R": 94.44,
+      "F0.5": 92.39,
+      "exact_pct": 88.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "deadline_time_calques": {
+      "n": 25,
+      "tp": 40,
+      "fp": 2,
+      "fn": 5,
+      "P": 95.24,
+      "R": 88.89,
+      "F0.5": 93.9,
+      "exact_pct": 84.0,
+      "edit_rate_pct": 92.0,
+      "errant_runaway_skipped": 0
+    },
+    "false_friends_adjectives": {
+      "n": 25,
+      "tp": 23,
+      "fp": 9,
+      "fn": 2,
+      "P": 71.88,
+      "R": 92.0,
+      "F0.5": 75.16,
+      "exact_pct": 60.0,
+      "edit_rate_pct": 92.0,
+      "errant_runaway_skipped": 0
+    },
+    "false_friends_people_places": {
+      "n": 25,
+      "tp": 16,
+      "fp": 3,
+      "fn": 10,
+      "P": 84.21,
+      "R": 61.54,
+      "F0.5": 78.43,
+      "exact_pct": 52.0,
+      "edit_rate_pct": 64.0,
+      "errant_runaway_skipped": 0
+    },
+    "false_friends_verbs": {
+      "n": 25,
+      "tp": 20,
+      "fp": 5,
+      "fn": 6,
+      "P": 80.0,
+      "R": 76.92,
+      "F0.5": 79.37,
+      "exact_pct": 76.0,
+      "edit_rate_pct": 92.0,
+      "errant_runaway_skipped": 0
+    },
+    "gerund_vs_infinitive": {
+      "n": 25,
+      "tp": 26,
+      "fp": 4,
+      "fn": 0,
+      "P": 86.67,
+      "R": 100.0,
+      "F0.5": 89.04,
+      "exact_pct": 92.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "light_verb_collocations": {
+      "n": 25,
+      "tp": 31,
+      "fp": 0,
+      "fn": 2,
+      "P": 100.0,
+      "R": 93.94,
+      "F0.5": 98.73,
+      "exact_pct": 92.0,
+      "edit_rate_pct": 92.0,
+      "errant_runaway_skipped": 0
+    },
+    "mechanics_capitalization": {
+      "n": 25,
+      "tp": 24,
+      "fp": 4,
+      "fn": 2,
+      "P": 85.71,
+      "R": 92.31,
+      "F0.5": 86.96,
+      "exact_pct": 84.0,
+      "edit_rate_pct": 96.0,
+      "errant_runaway_skipped": 0
+    },
+    "pragmatics_chat_directness": {
+      "n": 25,
+      "tp": 22,
+      "fp": 10,
+      "fn": 13,
+      "P": 68.75,
+      "R": 62.86,
+      "F0.5": 67.48,
+      "exact_pct": 68.0,
+      "edit_rate_pct": 88.0,
+      "errant_runaway_skipped": 0
+    },
+    "prepositional_verbs_gerunds": {
+      "n": 25,
+      "tp": 23,
+      "fp": 5,
+      "fn": 2,
+      "P": 82.14,
+      "R": 92.0,
+      "F0.5": 83.94,
+      "exact_pct": 84.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "prepositions": {
+      "n": 25,
+      "tp": 22,
+      "fp": 6,
+      "fn": 3,
+      "P": 78.57,
+      "R": 88.0,
+      "F0.5": 80.29,
+      "exact_pct": 76.0,
+      "edit_rate_pct": 96.0,
+      "errant_runaway_skipped": 0
+    },
+    "register_email_slack": {
+      "n": 25,
+      "tp": 39,
+      "fp": 16,
+      "fn": 34,
+      "P": 70.91,
+      "R": 53.42,
+      "F0.5": 66.55,
+      "exact_pct": 40.0,
+      "edit_rate_pct": 92.0,
+      "errant_runaway_skipped": 0
+    },
+    "tech_domain_calques": {
+      "n": 25,
+      "tp": 14,
+      "fp": 7,
+      "fn": 16,
+      "P": 66.67,
+      "R": 46.67,
+      "F0.5": 61.4,
+      "exact_pct": 40.0,
+      "edit_rate_pct": 72.0,
+      "errant_runaway_skipped": 0
+    },
+    "tense_duration_present_perfect": {
+      "n": 25,
+      "tp": 22,
+      "fp": 5,
+      "fn": 5,
+      "P": 81.48,
+      "R": 81.48,
+      "F0.5": 81.48,
+      "exact_pct": 72.0,
+      "edit_rate_pct": 92.0,
+      "errant_runaway_skipped": 0
+    },
+    "tense_stative_age": {
+      "n": 25,
+      "tp": 25,
+      "fp": 4,
+      "fn": 8,
+      "P": 86.21,
+      "R": 75.76,
+      "F0.5": 83.89,
+      "exact_pct": 84.0,
+      "edit_rate_pct": 96.0,
+      "errant_runaway_skipped": 0
+    },
+    "word_order_adverbs": {
+      "n": 25,
+      "tp": 25,
+      "fp": 3,
+      "fn": 0,
+      "P": 89.29,
+      "R": 100.0,
+      "F0.5": 91.24,
+      "exact_pct": 88.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    }
+  },
+  "pt_sent_macro_f05": 83.04,
+  "pt_sent_min_cat_f05": 61.4,
+  "clean_ame_sent_fpr": 12.8,
+  "hard_neg_sent_fpr": 4.29,
+  "hard_neg_sent_failures": [
+    {
+      "cat": "idiom_ok",
+      "x": "Did you tell on me when I broke the staging build?",
+      "out": "Did you tell me when I broke the staging build?"
+    },
+    {
+      "cat": "contraction_ok",
+      "x": "I'm 25 and I've been writing Python since college.",
+      "out": "I'm 25 and I've been writing Python since high school."
+    },
+    {
+      "cat": "all_caps_clean",
+      "x": "DO NOT MERGE THIS PR UNTIL THE MIGRATION FINISHES.",
+      "out": "DO NOT MERGE THIS PULL REQUEST UNTIL THE MIGRATION FINISHES."
+    }
+  ],
+  "battery35_strict": 29,
+  "battery35_multiref": 32,
+  "pt_calques_para": {
+    "n": 90,
+    "tp": 114,
+    "fp": 17,
+    "fn": 13,
+    "P": 87.02,
+    "R": 89.76,
+    "F0.5": 87.56,
+    "exact_pct": 78.89,
+    "edit_rate_pct": 95.56,
+    "errant_runaway_skipped": 0
+  },
+  "pt_calques_para_pres": {
+    "clean_sentences_total": 124,
+    "clean_sentences_preserved": 120,
+    "clean_sentence_preservation_pct": 96.77,
+    "sample_drifts": [
+      {
+        "expected_clean": "Especially in cities, it is expected that the number of vans, as it could grow explosively thing regarding mobility and air quality is not desirable.",
+        "hyp": "The current one-way logistics from producer to consumer should be doubled for two-way traffic. This means that there are smarter with transport needs to be worked. Especially in cities, it is expected that the number of vans, as it could grow explosively, about mobility and air quality is not desirable."
+      },
+      {
+        "expected_clean": "Information related to plans and regulation, such as administrative boundaries and zoning works, are conditions or constraints for spatial planning and are conceptual and virtual objects in urban areas.",
+        "hyp": "Plans and regulations are important information in urban development, landscape preservation, and disaster management. Information related to plans and regulations, such as administrative boundaries and zoning works, are conditions or constraints for spatial planning and are conceptual and virtual objects in urban areas."
+      },
+      {
+        "expected_clean": "Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned the wild.",
+        "hyp": "Most of the animals at the park come to us from other zoological facilities in North America where they are born in captivity. Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned to the wild. Read more information on this subject."
+      },
+      {
+        "expected_clean": "As recovery advances, exercises will be added to improve joint and muscle strengthen where the cartilage was restored to allow the patient to safely return to normal activities.",
+        "hyp": "After cartilage restoration surgery, mobility in the affected area will need to be limited to allow tissues to heal. If cartilage around the knee joint was restored, for example, crutches are typically used to keep weight off the area. Physical therapy usually involves techniques that gradually increase range of motion and flexibility. As recovery advances, exercises will be added to improve joint and muscle strength where the cartilage was restored to allow the patient to safely return to normal activities."
+      }
+    ]
+  },
+  "pt_calques_para_reg": {
+    "n": 90,
+    "empty_pct": 0.0,
+    "role_leak_pct": 0.0,
+    "chatter_leak_pct": 0.0,
+    "repeat_loop_pct": 0.0,
+    "length_anomaly_pct": 0.0,
+    "protected_token_loss_pct": 0.0
+  },
+  "clean_ame_para": {
+    "n_paragraphs": 150,
+    "para_fp": 25,
+    "para_fpr_pct": 16.67,
+    "n_sentences": 401,
+    "sent_fp": 28,
+    "sent_fpr_pct": 6.98,
+    "sample_fps": [
+      {
+        "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+        "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+      },
+      {
+        "x": "PS. If you liked this post please share it with your friends on the social networks using the buttons on the left or simply leave a reply below. Thanks.",
+        "out": "PS. If you liked this post please share it with your friends on social networks using the buttons on the left or simply leave a reply below. Thanks."
+      },
+      {
+        "x": "Clicking at the signals immediately adds them to the live view, beginning to show the current signal. The frequency is chosen automatically (unless set manually) by first trying to sample the signal as fast as possible, and if it looks slow enough, retrying in the compressed mode.",
+        "out": "Clicking on the signal immediately adds it to the live view, beginning to show the current signal. The frequency is chosen automatically (unless set manually) by first trying to sample the signal as fast as possible, and if it looks slow enough, retrying in the compressed mode."
+      },
+      {
+        "x": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun, can be challenging.",
+        "out": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun can be challenging."
+      },
+      {
+        "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+        "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+      },
+      {
+        "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+        "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+      },
+      {
+        "x": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed, to understand the depth of the caries or fracture.",
+        "out": "The current root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed, to understand the depth of the caries or fracture."
+      },
+      {
+        "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+        "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+      },
+      {
+        "x": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with his hands, poured his soul into their products.",
+        "out": "Art is in our lives an important place. Since ancient times, people have done all kinds of crafts, worked wonders with his hands, poured his soul into their products."
+      },
+      {
+        "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+        "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on a large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+      },
+      {
+        "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+        "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+      },
+      {
+        "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+        "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+      },
+      {
+        "x": "Italians often came as temporary workers with the intention of returning their wages and eventually themselves to Italy once money had been made. However, when they were not able to save the money needed to make the return trip home or once home failed to establish themselves and their families they often chose to return to or remain in the United States.",
+        "out": "The Italians often came as temporary workers with the intention of returning their wages and eventually themselves to Italy once money had been made. However, when they were not able to save the money needed to make the return trip home or once home failed to establish themselves and their families, they often chose to return to or remain in the United States."
+      },
+      {
+        "x": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were haying their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized.",
+        "out": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were having their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized."
+      },
+      {
+        "x": "The list of services was considerably shorter than the programming provided today, but the year was 1902 and community services were in their infancy. The need however was evident and as participation and community support continued the organization relocated several times in order to meet a growing demand on service.",
+        "out": "The list of services was considerably shorter than the programming provided today, but the year was 1902 and community services were in their infancy. The need however was evident and as participation and community support continued the organization relocated several times in order to meet a growing demand for service."
+      }
+    ]
+  },
+  "hard_neg_para": {
+    "n_paragraphs": 25,
+    "para_fp": 0,
+    "para_fpr_pct": 0.0,
+    "n_sentences": 53,
+    "sent_fp": 0,
+    "sent_fpr_pct": 0.0,
+    "sample_fps": []
+  },
+  "hard_neg_para_failures": []
+}

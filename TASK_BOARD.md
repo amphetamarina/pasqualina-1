@@ -77,25 +77,31 @@
 
 ### `T05a` — Preflight 5-Step Smoke Test + SFT Data-Only Ablation (`notebooks/03a_sft_data_ablation.ipynb`) on Colab GPU
 - **Owner**: `pi-agent-1` (`t1d`)
-- **Status**: `IN_PROGRESS` (Dispatched 2026-12-26T20:40-03:00)
-- **Goal**: Clean 1-variable ablation (`v1.0` LoRA r=32 on 31.6k vs `03a` LoRA r=32 1-epoch on `120,885`-row Corpus v2.1 @ `c47543d728c7ae1cedb049c246334c2d9a9635ef`), proving the exact Eval Suite v2 lift from Corpus v2.1 alone before launching Full-FT + Staruch Stage 2 (`03b`).
-- **Compute Authorized**: Standard 40GB **`A100`** (NO `--high-mem`!) preferred; fallback order: `--gpu A100` -> `--gpu H100` -> `--gpu G4` -> `--gpu L4` -> `--gpu T4` (use `COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`, verify `colab sessions` clean after any 503). NEVER use a short bash timeout (`timeout=3600` + `--timeout 0` on `colab exec`), and ALWAYS `colab stop -s p11-sft-03a` when finished or failed.
+- **Status**: `DONE` (2026-12-26T22:41-03:00)
+- **Deliverables verified**: `notebooks/03a_sft_data_ablation.ipynb` (executed on L4 23.7GB BF16, `0` secrets), `reports/p1_1/exp02a_sft_lora_eval_v2.json`, `reports/p1_1/T05a_sft_lora_report.md`, pinned private model `marinarosa/pasqualina-1-1-sft-lora@07020e100438e55c7f30594704dcb2af05d18971`, `p11-sft-03a` stopped (`0` active sessions).
+- **Headline vs `v1.0`**: PT Sent **`82.76`** (`+8.74`, macro `83.04`, min `61.40`, `deadline_time_calques` `24.69 -> 93.90`!), PT Para **`87.56`** (`+6.91`, Pres `96.77%`), Hard-Neg Sent **`4.29%`** (`-7.14 pp`), Hard-Neg Para **`0.00%`** (`0/25`!), Battery35 **`29/32`** (`7/7` keep), Clean Para **`16.67%`** (`-4.00 pp`). Diagnostic gaps targeted in `T05b`: CoEdit F0.5 `44.81` (`-5.93`, recall `24.55` due to 11.2% CoEdit share) and Clean Sent FPR `12.80%` (partially genuine FineWeb typos + no Stage 2 precision phase yet).
+
+### `T05b` — Full Fine-Tuning BF16 + Two-Stage Staruch Schedule (`notebooks/03b_sft_fullft_schedule.ipynb`) on Colab GPU
+- **Owner**: `pi-agent-1` (`t1d`)
+- **Status**: `IN_PROGRESS` (Dispatched 2026-12-26T22:44-03:00)
+- **Goal**: Full-FT (`1.08B` all weights, BF16, `lr=2.5e-5`, 1.0 ep Stage 1 with `2.5x` CoEdit + `2x` ESL upsampling = `~143k` rows to recover & beat v1.0 CoEdit F0.5, followed by `0.35` ep Stage 2 Staruch cooldown at `42%` clean share / `lr=8e-6` to drive Clean Sent/Para FPR down cleanly).
+- **Compute Authorized**: Standard 40GB **`A100`** (NO `--high-mem`!) preferred; fallback order: `--gpu A100` -> `--gpu H100` -> `--gpu G4` -> `--gpu L4` -> `--gpu T4` (`COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`, verify `colab sessions` clean after any 503). Remember our rollover protocol: if `colab exec` hits 3600s, wait for the next rolling checkpoint (`save_steps=400`) to sync to `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/exp02b-sft-fullft-schedule/stage1`, then run **`colab restart-kernel -s p11-sft-03b`** (keeps the GPU VM alive!) and resume cleanly! Always `colab stop -s p11-sft-03b` when finished or failed.
 - **Allowed Writes**:
-  - `pasqualina-1/notebooks/03a_sft_data_ablation.ipynb` (overwrite with FULL-run executed output notebook ONLY AFTER passing `python ../harness/check_notebook_secrets.py`!)
-  - `pasqualina-1/reports/p1_1/exp02a_sft_lora_eval_v2.json`
-  - `pasqualina-1/reports/p1_1/T05a_sft_lora_report.md`
+  - `pasqualina-1/notebooks/03b_sft_fullft_schedule.ipynb` (overwrite with FULL-run executed output notebook ONLY AFTER stripping any transient Gradio/Trackio `write_token` iframe output and passing `python ../harness/check_notebook_secrets.py`!)
+  - `pasqualina-1/reports/p1_1/exp02b_sft_full_eval_v2.json`
+  - `pasqualina-1/reports/p1_1/T05b_sft_full_report.md`
 - **Instructions**:
-  1. Provision GPU session `p11-sft-03a` (NO `--high-mem`!) trying in order: `--gpu A100`, `--gpu H100`, `--gpu G4`, `--gpu L4`, `--gpu T4` (`COLAB_CLI_ASSIGN_RETRIES=1 COLAB_CLI_RETRY_BACKOFF=15`).
-  2. Upload required helper files to `/content/` on `p11-sft-03a`:
+  1. Provision GPU session `p11-sft-03b` (NO `--high-mem`!) trying in order: `--gpu A100`, `--gpu H100`, `--gpu G4`, `--gpu L4`, `--gpu T4`.
+  2. Upload required helper files to `/content/` on `p11-sft-03b`:
      - `../harness/hf_bucket_checkpoint_callback.py` -> `/content/harness/hf_bucket_checkpoint_callback.py`
      - `evals/metrics_v2.py` -> `/content/pasqualina-1/evals/metrics_v2.py`
      - `src/pasqualina/__init__.py` -> `/content/pasqualina-1/src/pasqualina/__init__.py`
      - `src/pasqualina/guards.py` -> `/content/pasqualina-1/src/pasqualina/guards.py`
-  3. **Mandatory 5-step preflight smoke test first**: Execute `notebooks/03a_sft_data_ablation.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=1 --timeout 0` (bash `timeout=1800`). Verify: loss moves cleanly, gradient norm finite, HF Bucket smoke checkpoint uploaded, Eval Suite v2 runs cleanly, Trackio logs cleanly, and remove temporary `03a_sft_data_ablation_output.ipynb` from the smoke run. If ANY error occurs, stop `p11-sft-03a` and report `T05a BLOCKED` with the exact traceback.
-  4. **Full 1-epoch LoRA run (on the SAME GPU session!)**: Execute `notebooks/03a_sft_data_ablation.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=0 --timeout 0` (bash `timeout=3600`; note `stage1` auto-resumes from `hf://buckets/marinarosa/pasqualina-1-1-checkpoints/exp02a-sft-data-ablation/stage1` if `3600s` is ever reached on a slower GPU!).
-  5. Download `/tmp/p1_1-exp02a-sft-data-ablation_eval_v2.json` to `reports/p1_1/exp02a_sft_lora_eval_v2.json`.
-  6. Stop the GPU session IMMEDIATELY: `colab stop -s p11-sft-03a` and confirm `colab sessions` empty!
-  7. Run `python ../harness/check_notebook_secrets.py notebooks/03a_sft_data_ablation_output.ipynb` (confirm `OK: 0 secrets detected`), move it to `notebooks/03a_sft_data_ablation.ipynb`, write concise `reports/p1_1/T05a_sft_lora_report.md` (pinned `marinarosa/pasqualina-1-1-sft-lora@<SHA>`, GPU used, elapsed time, full Eval Suite v2 table vs `pasqualina-1-v1.0` baseline, bottom-3 PT-BR categories, hard-neg failures), and report `T05a DONE: ...` to `t1c`.
+  3. **Mandatory 5-step smoke test first**: Run `notebooks/03b_sft_fullft_schedule.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=1 --timeout 0` (bash `timeout=1800`). Verify BF16 Full-FT fits comfortably in VRAM (`bs=8x8` on L4, `bs=16x4` on A100/H100), loss moves, gradient norm finite, smoke checkpoint syncs, Eval Suite v2 runs, and delete the smoke output notebook.
+  4. **Full run on the SAME GPU VM**: Run `notebooks/03b_sft_fullft_schedule.ipynb` with `--env HF_TOKEN="$HF_TOKEN_VAL" --env SMOKE_TEST=0 --timeout 0` (bash `timeout=3600`). If 3600s is hit mid-Stage 1 on L4, wait until the next `checkpoint-<step>` lands in the HF Bucket, run `colab restart-kernel -s p11-sft-03b`, and resume cleanly!
+  5. Download `/tmp/p1_1-exp02b-sft-fullft-schedule_eval_v2.json` to `reports/p1_1/exp02b_sft_full_eval_v2.json`.
+  6. Stop `p11-sft-03b` IMMEDIATELY (`colab stop -s p11-sft-03b`) and confirm `colab sessions` empty!
+  7. Strip any transient Trackio Gradio `write_token` iframe output from `03b_sft_fullft_schedule_output.ipynb`, run `python ../harness/check_notebook_secrets.py notebooks/03b_sft_fullft_schedule_output.ipynb` (confirm `0` secrets!), move to `notebooks/03b_sft_fullft_schedule.ipynb`, write concise `reports/p1_1/T05b_sft_full_report.md` (pinned `marinarosa/pasqualina-1-1-sft-full@<SHA>`, GPU used, full Eval Suite v2 comparison table vs `v1.0` AND `03a`), and report `T05b DONE: ...` to `t1c`.
 
 ---
 
