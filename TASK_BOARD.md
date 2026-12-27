@@ -22,6 +22,8 @@
 ## Agent Roles & Anti-Stall Workflow
 
 - **Lead (`t1c`, Antigravity)**: Authorized by Marina to direct the entire Pasqualina 1.1 effort. Owns the research plan, experiment design, task assignments, code/result review, Git commits, and user updates.
+  - **Mid-turn steering rule (MANDATORY)**: Whenever redirecting or unsticking `pi-agent-1` (`t1d`) while `status == working`, ALWAYS run **`hc interrupt t1d`** first before `hc send t1d "..."` so `pi-agent-1` stops spiraling immediately without requiring Marina to manually abort him.
+  - **GPU retention across 60-min `colab exec` rollovers**: Use **`colab restart-kernel -s <name>`** (instead of `colab stop` + `colab new`) after confirming the latest HF Bucket checkpoint synced — keeps the allocated GPU VM & `/content/` files alive without risking Colab 503s.
 - **Worker (`t1d`, `pi-agent-1`)**: Execution, data engineering, HF Hub, and Colab compute specialist. Takes assignments from `t1c` via `hc send` and this board.
 
 ### Rules for `pi-agent-1` (`t1d`)
