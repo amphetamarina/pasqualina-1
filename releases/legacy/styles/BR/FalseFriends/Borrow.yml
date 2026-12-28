@@ -1,0 +1,15 @@
+# "emprestar" -> "lend" (borrow = tomar emprestado). Tense-preserving. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (emprestar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(borrow|borrows|borrowed|borrowing) (me|us|him|her|them)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^borrowing\b', 'lending']
+    - [regex, '(?i)^borrowed\b', 'lent']
+    - [regex, '(?i)^borrows\b', 'lends']
+    - [regex, '(?i)^borrow\b', 'lend']

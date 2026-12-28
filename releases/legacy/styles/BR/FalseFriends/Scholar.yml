@@ -1,0 +1,13 @@
+# "escolar" -> "school". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (escolar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(scholar|scholars) (year|years|bus|buses|material|materials|uniform|uniforms|trip|trips|supplies|supply|holiday|holidays|vacation|vacations|calendar|schedule|meal|meals|lunch|lunches|backpack|backpacks|transport|transportation|fees|fee|environment|life|age|days|day|period|term|semester|break|building|library|record|records|report|performance|activities|activity|project|projects|community|board|principal|staff|teacher|teachers|kids|children|student|students|system|network)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bscholars\b', 'school']
+    - [regex, '(?i)\bscholar\b', 'school']

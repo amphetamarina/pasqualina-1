@@ -1,0 +1,1 @@
+We assisted a lecture about Rust yesterday.

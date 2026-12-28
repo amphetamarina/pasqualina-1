@@ -1,0 +1,10 @@
+# Portuguese says "mais dois dias"; English says "two more days".
+extends: sequence
+message: "'more %[2]s %[3]s' follows Portuguese word order; English says '%[2]s more %[3]s'."
+level: suggestion
+ignorecase: true
+tokens:
+  - pattern: more
+  - tag: CD
+  - tag: NNS|NN
+    target: true

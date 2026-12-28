@@ -1,0 +1,14 @@
+# "datashow" -> "projector". "data show" (data + verb) is ordinary English. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (datashow)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(datashow|data-show)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Datashow\b', 'Projector']
+    - [regex, '^Data-show\b', 'Projector']
+    - [regex, '(?i)\b(datashow|data-show)\b', 'projector']

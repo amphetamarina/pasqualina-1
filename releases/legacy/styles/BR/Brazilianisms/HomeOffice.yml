@@ -1,0 +1,16 @@
+# "home office" (trabalhar em home office) -> "work from home" / "remote work".
+# The noun ("home office deduction") is real English and is excluded. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (home office)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(in|on|doing|do|does|did|work in|works in|worked in|working in) home ?office\b(?!\s+(?:deduction|deductions|setup|desk|desks|chair|chairs|space|spaces|furniture|design|designs|ideas|decor|equipment|expenses|expense|tax|taxes))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bin home ?office\b', 'from home']
+    - [regex, '(?i)\bon home ?office\b', 'from home']
+    - [regex, '(?i)\bdoing home ?office\b', 'working from home']
+    - [regex, '(?i)\b(do|does|did) home ?office\b', 'work from home']

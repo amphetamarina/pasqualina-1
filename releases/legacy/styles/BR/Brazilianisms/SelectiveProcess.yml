@@ -1,0 +1,16 @@
+# "processo seletivo" -> "hiring process" / "recruitment process". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (processo seletivo)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the |a |an |our |their |my |your |his |her |internal |external |hr |human resources |company |corporate |public |open |closed |new |ongoing |current |recent |last |next |first |second |third |final |whole |entire |long |short |fast |slow |transparent |fair |unfair |rigorous |tough |hard |easy |simple |complex |multi-stage |two-stage |three-stage |online |remote |in-person |face-to-face )?(selective|selection|selective hiring|selective recruitment) (process|processes)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bselective processes\b', 'hiring processes']
+    - [regex, '(?i)\bselective process\b', 'hiring process']
+    - [regex, '(?i)\bselective hiring process(es)?\b', 'hiring process$1']
+    - [regex, '(?i)\bselective recruitment process(es)?\b', 'recruitment process$1']
+    - [regex, '(?i)\bselection process(es)?\b', 'hiring process$1']

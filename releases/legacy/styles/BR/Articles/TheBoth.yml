@@ -1,0 +1,12 @@
+# Portuguese "os dois" keeps the article before both.
+extends: existence
+message: "'%s' → English says '%s' (os dois)."
+level: warning
+ignorecase: true
+tokens:
+  - 'the both( of)?'
+action:
+  name: edit
+  params:
+    - [regex, '^The both', 'Both']
+    - [regex, '^[Tt]he ', '']

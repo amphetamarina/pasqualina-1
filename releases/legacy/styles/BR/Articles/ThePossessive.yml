@@ -1,0 +1,10 @@
+# Portuguese keeps the definite article before a possessive ("o meu carro").
+# The tagger labels possessives PRP on 3.22, not PRP$.
+extends: sequence
+message: "'%[1]s %[2]s' follows Portuguese; English drops the article before a possessive ('%[2]s car')."
+level: warning
+ignorecase: true
+tokens:
+  - pattern: the
+  - tag: PRP
+    target: true

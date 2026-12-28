@@ -1,0 +1,12 @@
+# Portuguese puts the adverb before the subject ("Sempre eu acordo"). Only
+# always and the inversion adverbs (never/rarely/seldom) calque; sometimes,
+# usually, often, still front naturally in English.
+extends: sequence
+message: "'%[1]s %[2]s' follows Portuguese word order; English puts the adverb after the subject (I always wake up)."
+level: suggestion
+ignorecase: true
+tokens:
+  - pattern: 'Always|Never|Rarely|Seldom'
+  - tag: PRP
+  - tag: VBP|VBD|VBZ
+    target: true

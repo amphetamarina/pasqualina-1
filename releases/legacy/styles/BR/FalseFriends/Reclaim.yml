@@ -1,0 +1,19 @@
+# "reclamar" -> "complain" (not "reclaim"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (reclamar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\breclaim(s|ed|ing)? (about|of|with|to|that|because|a lot|too much|all the time|always|constantly|again)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Reclaiming\b', 'Complaining']
+    - [regex, '^Reclaimed\b', 'Complained']
+    - [regex, '^Reclaims\b', 'Complains']
+    - [regex, '^Reclaim\b', 'Complain']
+    - [regex, '(?i)\breclaiming\b', 'complaining']
+    - [regex, '(?i)\breclaimed\b', 'complained']
+    - [regex, '(?i)\breclaims\b', 'complains']
+    - [regex, '(?i)\breclaim\b', 'complain']

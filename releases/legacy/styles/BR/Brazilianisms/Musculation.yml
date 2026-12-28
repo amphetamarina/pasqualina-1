@@ -1,0 +1,12 @@
+# "musculação" -> "weight training" / "lifting". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (musculação)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(do|does|did|doing|done|make|makes|made|making|practice|practices|practiced|practicing|practise|practises|practised|practising|start|starts|started|starting|stop|stops|stopped|stopping|love|loves|loved|loving|like|likes|liked|liking|hate|hates|hated|hating|enjoy|enjoys|enjoyed|enjoying|prefer|prefers|preferred|preferring|recommend|recommends|recommended|recommending|teach|teaches|taught|teaching|learn|learns|learned|learnt|learning|heavy|light|intense|serious|daily|weekly|regular|some|much|a lot of|more|less|no|any|the|my|your|his|her|their|our|for|of|with|and|or) (\w+ )?(musculation|musculação)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\b(musculation|musculação)\b', 'weight training']

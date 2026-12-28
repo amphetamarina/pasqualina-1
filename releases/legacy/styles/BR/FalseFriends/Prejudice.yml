@@ -1,0 +1,14 @@
+# "prejuízo" -> "loss" / "damage". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (prejuízo)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(financial|big|huge|great|serious|large|major|significant|considerable|economic|monetary) prejudice\b'
+  - '\b(cause|caused|causes|causing|have|had|has|having|suffer|suffered|suffers|suffering|take|took|takes|taking|give|gave|gives|giving|bring|brought|brings|bringing) (a |the |some |any |much |big |huge |great |serious |financial |economic )?(prejudice|prejudices)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bprejudices\b', 'losses']
+    - [regex, '(?i)\bprejudice\b', 'loss']

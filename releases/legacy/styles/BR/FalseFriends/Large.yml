@@ -1,0 +1,17 @@
+# "largo" -> "wide / broad" (not "large"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (largo)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(large|larger|largest) (street|streets|avenue|avenues|road|roads|river|rivers|door|doors|shoulders|hips|smile|smiles|bed|beds|corridor|corridors|hallway|hallways|bridge|bridges|sidewalk|sidewalks|path|paths|gap|gaps|space|spaces|screen|screens)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Largest\b', 'Widest']
+    - [regex, '^Larger\b', 'Wider']
+    - [regex, '^Large\b', 'Wide']
+    - [regex, '(?i)\blargest\b', 'widest']
+    - [regex, '(?i)\blarger\b', 'wider']
+    - [regex, '(?i)\blarge\b', 'wide']

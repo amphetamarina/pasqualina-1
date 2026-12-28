@@ -1,0 +1,13 @@
+# "treinador" -> "coach" (not "trainer"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (treinador)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the |our |their |brazil''s |the team''s |a |new |former |head |football |soccer |national |the club''s |the national team''s )?trainer of (the (team|club|selection|squad|boys|girls|u-20|under-20|women|men)|brazil|flamengo|corinthians|palmeiras|santos|são paulo|grêmio|internacional|cruzeiro|atlético|vasco|fluminense|botafogo|barcelona|real madrid|manchester|liverpool|chelsea|arsenal|juventus|milan|bayern|psg)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Trainer\b', 'Coach']
+    - [regex, '(?i)\btrainer\b', 'coach']

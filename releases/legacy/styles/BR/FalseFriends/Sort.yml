@@ -1,0 +1,13 @@
+# "sorte" -> "luck". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (sorte)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(good|bad|much|a lot of|no|some|any|little|great|terrible|pure|sheer|what|such) sort\b'
+  - '\b(have|had|has|having|wish|wished|wishes|wishing|bring|brought|brings|bringing|need|needed|needs|needing|want|wanted|wants|wanting) (good |bad |much |a lot of |some |any |no |more |little |a little |the |so much |such )?sort\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bsort\b', 'luck']

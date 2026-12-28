@@ -1,0 +1,8 @@
+# Shared fragment: header for suggestion-level rules, for surfaces that are
+# real English in another sense. A child extends this, supplies tokens, and
+# may replace the message. Fragments live under _shared/ and never load.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "If the Portuguese sense was meant, English says something else: '%s'."
+level: suggestion
+ignorecase: true

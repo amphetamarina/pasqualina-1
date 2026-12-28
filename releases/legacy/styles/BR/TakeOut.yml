@@ -1,0 +1,27 @@
+# Calques of Portuguese tirar (tirar foto, tirar a roupa, tirar cópia) where
+# English drops "out" or uses another verb. One rule with a pipeline that
+# keeps the verb form, keyed on the object. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (tirar calque)."
+level: warning
+ignorecase: true
+tokens:
+  - '(take|takes|took|taking) out (a |one |some |the |my |your |his |her |their |our )?(photo|photos|picture|pictures|selfie|selfies|copy|copies|xerox|print|printout|shoes|clothes|jacket|coat|hat|glasses|shirt|pants|socks|sweater|cap|mask|ring|watch|earrings|makeup|make-up|vacation|vacations|holiday|holidays|day off|days off|leave|license|licence|nap|driver''s license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id|grade|grades|note|notes|score|mark|marks|conclusion|conclusions)'
+  - '(take|takes|took|taking) out (a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |a \d+ |\d+ )?(grade|grades|note|notes|score|mark|marks) (in|on|at)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^take out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))', 'make ']
+    - [regex, '(?i)^takes out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))', 'makes ']
+    - [regex, '(?i)^took out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))', 'made ']
+    - [regex, '(?i)^taking out (?=(?:a |one |some |the )?(?:copy|copies|xerox|print|printout))', 'making ']
+    - [regex, '(?i)^take out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver''s license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\d+ )?(?:grade|grades|note|notes|score|mark|marks)))', 'get ']
+    - [regex, '(?i)^takes out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver''s license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\d+ )?(?:grade|grades|note|notes|score|mark|marks)))', 'gets ']
+    - [regex, '(?i)^took out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver''s license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\d+ )?(?:grade|grades|note|notes|score|mark|marks)))', 'got ']
+    - [regex, '(?i)^taking out (?=(?:(?:the |a |my |his |her |their |your )?(?:driver''s license|driver license|driving license|passport|visa|document|documents|certificate|degree|diploma|ID|id)|(?:a |a good |a bad |a great |a high |a low |good |bad |great |high |low |the best |the worst |\d+ )?(?:grade|grades|note|notes|score|mark|marks)))', 'getting ']
+    - [regex, '(?i)^take out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))', 'draw ']
+    - [regex, '(?i)^takes out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))', 'draws ']
+    - [regex, '(?i)^took out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))', 'drew ']
+    - [regex, '(?i)^taking out (?=(?:a |the |some |my |your )?(?:conclusion|conclusions))', 'drawing ']
+    - [regex, '(?i)\bout\b(?= (?:the |my |your |his |her |their |our )?(?:shoes|clothes|jacket|coat|hat|glasses|shirt|pants|socks|sweater|cap|mask|ring|watch|earrings|makeup|make-up))', 'off']
+    - [regex, '(?i)\bout\b (?=(?:a |one |some |the |my |your |his |her |their |our )?(?:photo|photos|picture|pictures|selfie|selfies|vacation|vacations|holiday|holidays|day off|days off|leave|license|licence|nap))', '']

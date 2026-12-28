@@ -1,0 +1,15 @@
+# "na minha casa" -> "at home". Suggestion level; "at my house on Friday" and
+# "come to my house" are real English and stay clean. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (na minha casa)."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(at|in) (my|his|her|our|their|your) house\b(?!\s+(?:in|on|at|near|by|with|and|or|,|there|here|where))'
+action:
+  name: edit
+  params:
+    - [regex, '^At (my|his|her|our|their|your) house\b', 'At home']
+    - [regex, '^In (my|his|her|our|their|your) house\b', 'At home']
+    - [regex, '(?i)\b(at|in) (my|his|her|our|their|your) house\b', 'at home']

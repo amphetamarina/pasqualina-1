@@ -1,0 +1,13 @@
+# "assistir" -> "attend" (lecture/meeting) or "watch" (film/TV): both are right,
+# so the value carries two pipe-separated fixes. See docs/03.
+extends: substitution
+message: "Use '%s' rather than '%s' (assistir)."
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  '(assist) (a |the |this |that |my |our |your |his |her |their |some |many |every )?(class|classes|lecture|lectures|meeting|meetings|course|courses|conference|concert|movie|movies|film|films|game|games|match|show|series|talk|presentation|webinar|workshop|seminar|play|event|wedding|ceremony|lesson|lessons|tv|television|video|videos|news)': 'attend $2$3|watch $2$3'
+  '(assists) (a |the |this |that |my |our |your |his |her |their |some |many |every )?(class|classes|lecture|lectures|meeting|meetings|course|courses|conference|concert|movie|movies|film|films|game|games|match|show|series|talk|presentation|webinar|workshop|seminar|play|event|wedding|ceremony|lesson|lessons|tv|television|video|videos|news)': 'attends $2$3|watches $2$3'
+  '(assisted) (a |the |this |that |my |our |your |his |her |their |some |many |every )?(class|classes|lecture|lectures|meeting|meetings|course|courses|conference|concert|movie|movies|film|films|game|games|match|show|series|talk|presentation|webinar|workshop|seminar|play|event|wedding|ceremony|lesson|lessons|tv|television|video|videos|news)': 'attended $2$3|watched $2$3'
+  '(assisting) (a |the |this |that |my |our |your |his |her |their |some |many |every )?(class|classes|lecture|lectures|meeting|meetings|course|courses|conference|concert|movie|movies|film|films|game|games|match|show|series|talk|presentation|webinar|workshop|seminar|play|event|wedding|ceremony|lesson|lessons|tv|television|video|videos|news)': 'attending $2$3|watching $2$3'

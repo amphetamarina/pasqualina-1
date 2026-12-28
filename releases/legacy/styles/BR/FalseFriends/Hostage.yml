@@ -1,0 +1,15 @@
+# "hóspede" -> "guest" (not "hostage"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (hóspede)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(hotel |guest |our |their |the )?hostages? (of|at|in) (the |this |that |our |a )?(hotel|hostel|inn|pousada|resort|house|home|party|wedding|apartment)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Hostages\b', 'Guests']
+    - [regex, '^Hostage\b', 'Guest']
+    - [regex, '(?i)\bhostages\b', 'guests']
+    - [regex, '(?i)\bhostage\b', 'guest']

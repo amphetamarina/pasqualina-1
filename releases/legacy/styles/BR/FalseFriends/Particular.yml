@@ -1,0 +1,14 @@
+# "particular" -> "private". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (particular)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(particular|particulars) (school|schools|lesson|lessons|class|classes|teacher|teachers|tutor|tutors|hospital|hospitals|clinic|clinics|doctor|doctors|university|universities|college|colleges|company|companies|sector|life|car|cars|driver|drivers|property|properties|beach|island|jet|plane|pool|room|rooms|bathroom|office|offices|bank|banks|security|guard|guards|investor|investors|equity|health|insurance|pension|pensions|education|initiative|enterprise|ownership|owner|owners|funds|fund|funding|capital|firm|firms|practice|lives|space|garden|road|land|collection|library|museum|gallery|screening|dinner|lunch|helicopter|yacht|boat|residence|home|homes|apartment|house|houses|villa|resort|club|clubs)\b'
+  - '\b(particular|particulars) (conversation|conversations|message|messages|chat|chats|account|accounts|number|numbers|phone|phones|affairs|business|party|parties|event|events|meeting|meetings|tour|tours|transfer|network|networks|server|servers|cloud|repository|repositories|repo|repos|key|keys|channel|channels|group|groups|session|sessions|call|calls|note|notes|browsing|mode|window|tab|tabs|data|information|details|photos|photo|pictures|picture|videos|video|files|file|folder|folders|documents|document|email|emails|correspondence|use|purposes|purpose|interest|interests|reasons|reason|matters)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bparticulars\b', 'private']
+    - [regex, '(?i)\bparticular\b', 'private']

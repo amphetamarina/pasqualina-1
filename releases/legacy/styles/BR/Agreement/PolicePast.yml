@@ -1,0 +1,9 @@
+# Portuguese "a polícia foi" is singular; English "police" takes a plural verb.
+extends: sequence
+message: "'the police %[2]s' is singular; English uses the plural verb (the police were)."
+level: warning
+ignorecase: true
+tokens:
+  - pattern: police
+  - pattern: 'was|wasn''t'
+    target: true

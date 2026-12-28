@@ -1,0 +1,29 @@
+# Calques of Portuguese dar (dar uma olhada, dar erro, dar um passo) where
+# English uses another verb. One rule with a form-preserving pipeline keyed on
+# the object. Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (dar calque)."
+level: warning
+ignorecase: true
+tokens:
+  - '(give|gives|gave|given|giving) (a |one |another )?(look|looks)( at| in| on| to)'
+  - '(give|gives|gave|given|giving) (an? |one )?(error|errors|bug|bugs)'
+  - '(give|gives|gave|given|giving) (a |one |the first |the next )?steps?(?!-)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^give\b(?= (?:a |one |another )?(?:look|looks))', 'take']
+    - [regex, '(?i)^gives\b(?= (?:a |one |another )?(?:look|looks))', 'takes']
+    - [regex, '(?i)^gave\b(?= (?:a |one |another )?(?:look|looks))', 'took']
+    - [regex, '(?i)^given\b(?= (?:a |one |another )?(?:look|looks))', 'taken']
+    - [regex, '(?i)^giving\b(?= (?:a |one |another )?(?:look|looks))', 'taking']
+    - [regex, '(?i)^give\b(?= (?:an? |one )?(?:error|errors|bug|bugs))', 'throw']
+    - [regex, '(?i)^gives\b(?= (?:an? |one )?(?:error|errors|bug|bugs))', 'throws']
+    - [regex, '(?i)^gave\b(?= (?:an? |one )?(?:error|errors|bug|bugs))', 'threw']
+    - [regex, '(?i)^given\b(?= (?:an? |one )?(?:error|errors|bug|bugs))', 'thrown']
+    - [regex, '(?i)^giving\b(?= (?:an? |one )?(?:error|errors|bug|bugs))', 'throwing']
+    - [regex, '(?i)^give (?:a |one |the first |the next )?steps?', 'take a step']
+    - [regex, '(?i)^gives (?:a |one |the first |the next )?steps?', 'takes a step']
+    - [regex, '(?i)^gave (?:a |one |the first |the next )?steps?', 'took a step']
+    - [regex, '(?i)^given (?:a |one |the first |the next )?steps?', 'taken a step']
+    - [regex, '(?i)^giving (?:a |one |the first |the next )?steps?', 'taking a step']

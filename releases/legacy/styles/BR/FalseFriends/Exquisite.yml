@@ -1,0 +1,12 @@
+# "esquisito" -> "weird". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (esquisito)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(so|very|really|too|a bit|a little|kind of|kinda|pretty) exquisite\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bexquisite\b', 'weird']

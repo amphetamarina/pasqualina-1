@@ -1,0 +1,13 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - 'i (think|believe|guess|suppose|hope|expect|assume|imagine|reckon|fear|suspect|presume) that yes'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)i (think|believe|guess|suppose|hope|expect|assume|imagine|reckon|fear|suspect|presume) that yes', 'I $1 so']

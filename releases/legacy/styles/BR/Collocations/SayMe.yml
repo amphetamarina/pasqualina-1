@@ -1,0 +1,22 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(say) (me|us|him|her|them) '
+  - '(says) (me|us|him|her|them) '
+  - '(said) (me|us|him|her|them) '
+  - '(saying) (me|us|him|her|them) '
+  - '(explain|explains|explained|explaining|describe|describes|described|describing|suggest|suggests|suggested|suggesting|recommend|recommends|recommended|recommending|propose|proposes|proposed|proposing|mention|mentions|mentioned|mentioning|announce|announces|announced|announcing|introduce|introduces|introduced|introducing|repeat|repeats|repeated|repeating|report|reports|reported|reporting|prove|proves|proved|proving|demonstrate|demonstrates|demonstrated|demonstrating|confess|confesses|confessed|confessing|admit|admits|admitted|admitting|reply|replies|replied|replying|respond|responds|responded|responding|complain|complains|complained|complaining|apologize|apologizes|apologized|apologizing|apologise|apologises|apologised|apologising|listen|listens|listened|listening|speak|speaks|spoke|speaking|talk|talks|talked|talking|refer|refers|referred|referring|belong|belongs|belonged|belonging|happen|happens|happened|happening) (me|us|him|her|them) '
+action:
+  name: edit
+  params:
+    - [regex, '(Say) (me|us|him|her|them) ', 'Tell $2 ']
+    - [regex, '(?i)(say) (me|us|him|her|them) ', 'tell $2 ']
+    - [regex, '(?i)(says) (me|us|him|her|them) ', 'tells $2 ']
+    - [regex, '(?i)(said) (me|us|him|her|them) ', 'told $2 ']
+    - [regex, '(?i)(saying) (me|us|him|her|them) ', 'telling $2 ']
+    - [regex, '(?i)(explain|explains|explained|explaining|describe|describes|described|describing|suggest|suggests|suggested|suggesting|recommend|recommends|recommended|recommending|propose|proposes|proposed|proposing|mention|mentions|mentioned|mentioning|announce|announces|announced|announcing|introduce|introduces|introduced|introducing|repeat|repeats|repeated|repeating|report|reports|reported|reporting|prove|proves|proved|proving|demonstrate|demonstrates|demonstrated|demonstrating|confess|confesses|confessed|confessing|admit|admits|admitted|admitting|reply|replies|replied|replying|respond|responds|responded|responding|complain|complains|complained|complaining|apologize|apologizes|apologized|apologizing|apologise|apologises|apologised|apologising|listen|listens|listened|listening|speak|speaks|spoke|speaking|talk|talks|talked|talking|refer|refers|referred|referring|belong|belongs|belonged|belonging|happen|happens|happened|happening) (me|us|him|her|them) ', '$1 to $2 ']

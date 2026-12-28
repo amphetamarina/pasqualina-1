@@ -1,0 +1,15 @@
+# "graças a Deus" / "se Deus quiser".
+extends: existence
+message: "'%s' → English says '%s' (graças a Deus / se Deus quiser)."
+level: warning
+ignorecase: true
+tokens:
+  - 'thanks god'
+  - 'thank to god'
+  - 'if god (wants|want|wills|will)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^thanks god\b', 'Thank God']
+    - [regex, '(?i)^thank to god\b', 'Thank God']
+    - [regex, '(?i)^if god (?:wants|want|wills|will)\b', 'God willing']

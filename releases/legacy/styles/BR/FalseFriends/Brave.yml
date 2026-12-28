@@ -1,0 +1,12 @@
+# "bravo" -> "angry". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (bravo)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(got|get|gets|getting|became|become|becomes|is|was|are|were|am) (very |so |really |too )?brave (with) (me|you|him|her|us|them|my|his|her|their|your|our)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bbrave\b', 'angry']

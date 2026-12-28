@@ -1,0 +1,19 @@
+# Preposition calques that are neither place/time, by-phrase, verb, nor
+# adjective complements (em primeiro lugar, ao longo de, com 30 anos). Split
+# out of Prepositions.yml. See docs/03-brazilian-english-mistakes.md
+extends: substitution
+message: "Use '%s' rather than '%s' (the Portuguese preposition does not carry over)."
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  'in first place': 'first'
+  'in special': 'especially'
+  'to the long of': 'along'
+  'leave (it )?with me': 'leave it to me'
+  'with (\d+) years( old)? (I|he|she|we|they|you)': 'at $1 $3'
+  'according (with|to with)': 'according to'
+  'same (of|than)': 'same as'
+  'equal than': 'equal to'
+  '(prefer|prefers|preferred|preferring) (\w+ )?than': 'prefer $2to'

@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(pass) time ((?:in|at|with|on|doing|\w+ing)\b)'
+  - '(passes) time ((?:in|at|with|on|doing|\w+ing)\b)'
+  - '(passed) time ((?:in|at|with|on|doing|\w+ing)\b)'
+  - '(passing) time ((?:in|at|with|on|doing|\w+ing)\b)'
+action:
+  name: edit
+  params:
+    - [regex, '(Pass) time ((?:in|at|with|on|doing|\w+ing)\b)', 'Spend time $2']
+    - [regex, '(?i)(pass) time ((?:in|at|with|on|doing|\w+ing)\b)', 'spend time $2']
+    - [regex, '(?i)(passes) time ((?:in|at|with|on|doing|\w+ing)\b)', 'spends time $2']
+    - [regex, '(?i)(passed) time ((?:in|at|with|on|doing|\w+ing)\b)', 'spent time $2']
+    - [regex, '(?i)(passing) time ((?:in|at|with|on|doing|\w+ing)\b)', 'spending time $2']

@@ -1,0 +1,13 @@
+# "emissão de nota" -> "issuance of an invoice". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (emissão de nota)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(emission|emitting) of (the |an? |your |his |her |their |our |my )?(invoice|receipt|passport|ticket|certificate|document|visa|license|licence|card|boarding pass|note|bill)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bemitting\b', 'issuing']
+    - [regex, '(?i)\bemission\b', 'issuance']

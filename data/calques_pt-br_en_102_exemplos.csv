@@ -1,0 +1,103 @@
+﻿id,categoria,exemplo_errado,exemplo_correto,explicacao
+1,deadline_time_calques,I need to deliver the report until Friday.,I need to deliver the report by Friday.,Prazo-limite pede 'by'; 'until' descreve duração contínua ('we worked until midnight').
+2,deadline_time_calques,I've been waiting here since two weeks.,I've been waiting here for two weeks.,Duração = 'for'; 'since' marca um ponto de partida ('since Monday').
+3,deadline_time_calques,I met her two years before.,I met her two years ago.,'Há dois anos' = 'two years ago'; 'before' não cabe nesse contexto.
+4,deadline_time_calques,The store stays open by 10 p.m.,The store stays open until 10 p.m.,Caso inverso: período contínuo até um horário pede 'until'.
+5,deadline_time_calques,"During I was in college, I worked at a café.","While I was in college, I worked at a café.",'While' acompanha oração; 'during' exige substantivo ('during college').
+6,deadline_time_calques,"For many years, I live in São Paulo.","For many years, I have lived in São Paulo.",'For' + situação duradoura chama present perfect.
+7,deadline_time_calques,How long do you know Maria?,How long have you known Maria?,'Há quanto tempo você conhece?' = present perfect.
+8,false_friends_verbs,I pretend to finish the migration before lunch.,I intend to finish the migration before lunch.,'Pretend' não é pretender; planejar/intencionar = 'intend'.
+9,false_friends_verbs,I assisted the movie last night.,I watched the movie last night.,Assistir no sentido de ver = 'watch'; 'assist' = ajudar.
+10,false_friends_verbs,She attended the phone.,She answered the phone.,Atender o telefone = 'answer'; 'attend' = comparecer ('attend a meeting').
+11,false_friends_verbs,I eventually go to the gym on weekends.,I occasionally go to the gym on weekends.,"'Eventualmente' (às vezes) = 'occasionally'; em inglês 'eventually' = enfim, por fim."
+12,false_friends_verbs,"Actually, I live in Belo Horizonte.","Currently, I live in Belo Horizonte.",'Atualmente' = 'currently'; 'actually' = 'na verdade'.
+13,false_friends_verbs,I can't support this noise anymore.,I can't tolerate this noise anymore.,"Suportar barulho/aguentar = 'tolerate'; 'support' = apoiar, dar suporte."
+14,false_friends_verbs,I realized a meeting with the client yesterday.,I held a meeting with the client yesterday.,Realizar/conduzir reunião = 'hold a meeting'; 'realize' = perceber.
+15,register_email_slack,Follows attached the invoice.,Please find the invoice attached.,'Segue em anexo' não vira 'follows attached'; use 'please find attached' ou 'attached is...'.
+16,register_email_slack,I remain at your disposal for any question.,Please let me know if you have any questions.,'À disposição' literal soa burocrático; natural: 'let me know'.
+17,register_email_slack,"Attentively, Ana.","Best regards, Ana.",'Attentively' não é despedida idiomática de e-mail; use 'best regards' ou 'kind regards'.
+18,register_email_slack,I come hereby to inform you that the deadline changed.,"Just to let you know, the deadline has changed.",'Venho por meio deste informar' não vira 'hereby'; tom natural: 'just to let you know'.
+19,register_email_slack,I wait your return.,I look forward to hearing from you.,'Aguardo retorno' = 'look forward to hearing from you' ('wait your return' é calque).
+20,register_email_slack,"As we spoke, the price changed.","As discussed, the price has changed.",'Conforme conversamos' no jargão corporativo soa melhor como 'as discussed' ou 'per our conversation'.
+21,light_verb_collocations,Make a question about the deadline.,Ask a question about the deadline.,Fazer uma pergunta = 'ask a question'.
+22,light_verb_collocations,I need to make a photo of the diagram.,I need to take a photo of the diagram.,Tirar foto = 'take a photo'.
+23,light_verb_collocations,"Close the light, please.","Turn off the light, please.","Apagar a luz = 'turn off'; 'close' fecha portas, janelas, objetos."
+24,light_verb_collocations,Make me a favor.,Do me a favor.,Fazer um favor = 'do someone a favor'.
+25,light_verb_collocations,I did a mistake in the calculation.,I made a mistake in the calculation.,Cometer erro = 'make a mistake'.
+26,tense_duration_present_perfect,I work here since 2021.,I have worked here since 2021.,Ação iniciada no passado e ainda vigente = present perfect ('trabalho aqui desde').
+27,tense_duration_present_perfect,She lives here for five years.,She has lived here for five years.,'For' + período pede present perfect.
+28,tense_duration_present_perfect,I'm waiting since three o'clock.,I've been waiting since three o'clock.,Espera em curso até agora = present perfect continuous.
+29,tense_duration_present_perfect,I study English for six months.,I've been studying English for six months.,Mesmo padrão na forma progressiva.
+30,tense_duration_present_perfect,I know Sarah for five years.,I've known Sarah for five years.,Estativos como 'know' também vão para present perfect com duração.
+31,tense_duration_present_perfect,I didn't see John since morning.,I haven't seen John since morning.,'Não vejo desde...' = present perfect ('haven't seen').
+32,pragmatics_chat_directness,Send me the link. (pedido em chat de trabalho),"Could you send me the link, please?",Imperativo direto soa seco demais em contexto anglófono; use suavizadores de pedido.
+33,pragmatics_chat_directness,You can help me?,Could you help me?,Forma literal soa mecânica; 'could you...?' é o jeito educado padrão.
+34,pragmatics_chat_directness,"Yes, I can. (resposta a 'Can you do it for me?')",Sure! / Of course.,Responder citando a capacidade literal parece robótico; responda aceitando naturalmente.
+35,pragmatics_chat_directness,I'll see and I tell you.,I'll check and let you know.,'Vou ver e te aviso' = 'I'll check and let you know'.
+36,pragmatics_chat_directness,What do you want? (recebendo cliente ou aluno),How can I help you?,'O que você quer?' direto soa agressivo no atendimento; ofereça ajuda.
+37,tense_stative_age,I have 28 years old.,I am 28 years old.,"Idade em inglês é estado com 'be', não posse com 'have'."
+38,tense_stative_age,My daughter has 5 years.,My daughter is 5 years old.,Mesmo padrão na terceira pessoa.
+39,tense_stative_age,He has 90 years.,He is 90 years old.,"Idem, sem 'have'."
+40,tense_stative_age,How old do you have?,How old are you?,'Quantos anos você tem?' = 'how old are you?'.
+41,mechanics_capitalization,We have a meeting on monday.,We have a meeting on Monday.,Dias da semana são maiúsculos em inglês.
+42,mechanics_capitalization,My vacation starts in january.,My vacation starts in January.,Meses idem (em português ficam minúsculos).
+43,mechanics_capitalization,wouldnt this eval loss curve be a sign of overfitting?,wouldn't this eval loss curve be a sign of overfitting?,"Contrações exigem apóstrofo, mesmo em chat informal."
+44,mechanics_capitalization,I love brazilian food.,I love Brazilian food.,Nacionalidades são maiúsculas em inglês.
+45,mechanics_capitalization,the report is ready. (mensagem inteira começando em minúscula),The report is ready.,"Em escrita padrão, frase começa com maiúscula."
+46,false_friends_people_places,I bought this book at the library. (quis dizer livraria),I bought this book at the bookstore.,'Library' = biblioteca; livraria = 'bookstore'.
+47,false_friends_people_places,The journal reported the crime. (quis dizer jornal diário),The newspaper reported the crime.,'Journal' = periódico acadêmico; jornal comum = 'newspaper'.
+48,false_friends_people_places,The company had a big prejudice last quarter. (prejuízo),The company had a big loss last quarter.,'Prejudice' = preconceito; prejuízo financeiro = 'loss'.
+49,false_friends_people_places,There were many peoples at the party.,There were many people at the party.,"'People' já é plural; 'peoples' significa povos, etnias."
+50,false_friends_people_places,She is a school professor. (professora do ensino básico),She is a school teacher.,"Em inglês, 'professor' costuma indicar nível universitário; professora escolar = 'teacher'."
+51,false_friends_people_places,"Our personnel is very well trained. (nosso pessoal, nossa equipe)",Our staff is very well trained.,'Personnel' remete ao departamento de RH; equipe = 'staff' ou 'team'.
+52,comparatives_numbers_dates,This route is more better.,This route is much better.,Comparativo de 'better' não aceita 'more'.
+53,comparatives_numbers_dates,This is the most best option.,This is the best option.,Superlativo irregular não leva 'most'.
+54,comparatives_numbers_dates,It costs twice more than last year.,It costs twice as much as last year.,'Duas vezes mais' = 'twice as much as' (contável: 'twice as many as').
+55,comparatives_numbers_dates,The profit is the double of last year's.,The profit is double last year's.,'O dobro de' = 'double' ou 'twice that of'; 'the double of' é calque.
+56,comparatives_numbers_dates,We have 5 millions of users.,We have 5 million users.,Número + 'million' fica sem 's' e sem 'of' antes do substantivo; 'millions of users' (sem número fixo) está ok.
+57,comparatives_numbers_dates,Date: 05/12/2026.,"Date: December 5, 2026 (or 2026-12-05).",Formato numérico gera ambiguidade entre os formatos americano e britânico; prefira mês por extenso ou ISO.
+58,word_order_adverbs,I very like this feature.,I really like this feature.,Intensificador não entra aí desse jeito; alternativas: 'really like' ou 'like ... very much/a lot'.
+59,word_order_adverbs,What you mean?,What do you mean?,Perguntas pedem auxiliar 'do/does/did'.
+60,word_order_adverbs,"Explain me this part, please.","Explain this part to me, please.",'Explain' pede preposição: explicar algo A alguém.
+61,word_order_adverbs,Can you tell me what means this word?,Can you tell me what this word means?,"Pergunta embutida mantém ordem direta (sujeito + verbo), sem inversão."
+62,word_order_adverbs,I don't know nothing about it.,I don't know anything about it.,Dupla negativa não existe no inglês padrão.
+63,agreement_quantifiers,There is many people in the room.,There are many people in the room.,'People' plural pede 'are'.
+64,agreement_quantifiers,There are less people today.,There are fewer people today.,Contável = 'fewer'; 'less' fica para incontáveis ('less water').
+65,agreement_quantifiers,Everyone are welcome.,Everyone is welcome.,'Everyone/everybody' pega verbo no singular.
+66,agreement_quantifiers,Much people came to the event.,Many people came to the event.,Contável = 'many'; 'much' para incontáveis.
+67,agreement_quantifiers,I have many kind of questions.,I have many kinds of questions.,"'Many kinds' no plural, com complemento plural."
+68,agreement_quantifiers,More and more people is using AI.,More and more people are using AI.,Sujeito plural pede 'are'.
+69,articles_determiners,I am electrical engineer.,I am an electrical engineer.,Profissão contável pede artigo indefinido.
+70,articles_determiners,She gave me two informations.,She gave me two pieces of information.,'Information' é incontável; duas informações = 'two pieces of information'.
+71,articles_determiners,The life is beautiful.,Life is beautiful.,Sentido genérico não leva 'the' (mas 'the life of the artist' é específico).
+72,articles_determiners,She plays piano very well.,She plays the piano very well.,Instrumentos levam 'the' em inglês.
+73,articles_determiners,He gave a honest answer.,He gave an honest answer.,"Artigo depende do som inicial: 'honest' começa com som de vogal, logo 'an'."
+74,tech_domain_calques,We need to perform the deploy of the new version.,We need to deploy the new version.,"Jargão pode ficar ('deploy'), mas a combinação idiomática usa verbo: 'to deploy'; evite 'perform the deploy of'."
+75,tech_domain_calques,I need to make a unit test for this function.,I need to write a unit test for this function.,Devs dizem 'write/run a test'; 'make a test' soa traduzido.
+76,tech_domain_calques,I submitted my code for revision.,I submitted my code for review.,Revisão de código = 'code review'; 'revision' remete a revisão textual.
+77,tech_domain_calques,Print the screen and send it.,Take a screenshot and send it.,'Tirar print' = 'take a screenshot'; 'print' remete a imprimir.
+78,tech_domain_calques,I did an update of the system.,I updated the system.,Atualização como verbo = 'update'; 'did an update of' soa tradução.
+79,gerund_vs_infinitive,I avoid to talk about this.,I avoid talking about this.,'Avoid' pede gerúndio (-ing).
+80,gerund_vs_infinitive,She suggested to go out for dinner.,She suggested going out for dinner.,'Suggest' pede gerúndio.
+81,gerund_vs_infinitive,"Before to send the email, check the attachment.","Before sending the email, check the attachment.",Preposição + verbo exige gerúndio ('before doing').
+82,gerund_vs_infinitive,He enjoys to travel by train.,He enjoys traveling by train.,'Enjoy' pede gerúndio.
+83,gerund_vs_infinitive,"After to finish the meeting, we had lunch.","After finishing the meeting, we had lunch.",Mesmo padrão: 'after' + gerúndio.
+84,gerund_vs_infinitive,The sofa needs to clean.,The sofa needs cleaning.,'Need' + gerúndio dá sentido passivo ('precisa ser limpo'); alternativa: 'needs to be cleaned'.
+85,false_friends_adjectives,"She is very sensible, she cries easily. (sentido: sensível)","She is very sensitive, she cries easily.",'Sensible' = sensato(a); sensível = 'sensitive'.
+86,false_friends_adjectives,He is very sympathetic. (sentido: simpático),He is very friendly.,"'Sympathetic' = solidário, compreensivo; simpático = 'friendly', 'easy to talk to'."
+87,false_friends_adjectives,She is very comprehensive. (sentido: compreensiva),She is very understanding.,"'Comprehensive' = abrangente (texto, plano); compreensiva = 'understanding'."
+88,false_friends_adjectives,The dish tasted exquisite. (sentido: esquisito),The dish tasted strange.,"'Exquisite' = requintado, refinado; esquisito = 'strange', 'weird'."
+89,false_friends_adjectives,The actual results differ from the forecast. (sentido: atuais),The current results differ from the forecast.,"'Actual' = real, de fato; atual = 'current'."
+90,prepositions,The price depends of the exchange rate.,The price depends on the exchange rate.,Depender = 'depend on'.
+91,prepositions,Let's discuss about the proposal.,Let's discuss the proposal.,'Discuss' é transitivo direto; 'discutir sobre' não leva preposição.
+92,prepositions,I'm interested on the project.,I'm interested in the project.,Interessado em = 'interested in'.
+93,prepositions,She is married with a Brazilian.,She is married to a Brazilian.,Casada com = 'married to'.
+94,prepositions,The committee is composed by five members. (composto de),The committee is composed of five members.,"'Composed of' = composto de, formado por; 'by' sugeriria agente ('feito por')."
+95,prepositions,She is good in English.,She is good at English.,Bom em = 'good at'.
+96,prepositions,I spent hours listening music.,I spent hours listening to music.,'Listen' exige 'to' antes do objeto.
+97,prepositional_verbs_gerunds,He insisted in delaying the launch.,He insisted on delaying the launch.,Insistir em = 'insist on' + gerúndio.
+98,prepositional_verbs_gerunds,Do you mind to open the window?,Do you mind opening the window?,'Mind' + gerúndio ('se importar com').
+99,prepositional_verbs_gerunds,I considered to move to Curitiba.,I considered moving to Curitiba.,'Consider' + gerúndio.
+100,prepositional_verbs_gerunds,She practices to swim every morning.,She practices swimming every morning.,'Practice' + gerúndio.
+101,prepositional_verbs_gerunds,I missed to catch the bus.,I missed catching the bus.,Perder/faltar a algo = 'miss' + gerúndio.
+102,prepositional_verbs_gerunds,I couldn't stop to think about the problem.,I couldn't stop thinking about the problem.,'Parar de fazer' = 'stop doing'; 'stop to do' significa parar (algo) para fazer outra coisa.

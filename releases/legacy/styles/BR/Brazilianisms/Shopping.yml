@@ -1,0 +1,13 @@
+# "shopping" -> "mall" / "shopping center". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (shopping)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(go to|went to|going to|at|in|from|near|next to|the|a|new|big|the new|the big|the nearest|the closest|every|this|that|our|my) (\w+ )?(shopping|shoppings)\b(?! (mall|malls|center|centers|centre|centres|cart|carts|list|lists|bag|bags|spree|trip|trips|online|experience|habits|day|days|season|for|around|there|here|with|is|was|at))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bshoppings\b', 'malls']
+    - [regex, '(?i)\bshopping\b', 'mall']

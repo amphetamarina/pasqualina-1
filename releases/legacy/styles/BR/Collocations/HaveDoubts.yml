@@ -1,0 +1,13 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(have|has|had|having|got|get|gets|getting) (a |one |another |some |any |many |several |a lot of |lots of |more |a few |few |big |small |little |quick |simple |silly |stupid |basic |general |specific |technical |serious |huge |the same |two |three |four |five )?doubts (about|on|regarding|concerning|related to|with respect to|as to|in|with|of|for|over|if|whether|that|how|what|why|when|where|who|which)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)(have|has|had|having|got|get|gets|getting) (a |one |another |some |any |many |several |a lot of |lots of |more |a few |few |big |small |little |quick |simple |silly |stupid |basic |general |specific |technical |serious |huge |the same |two |three |four |five )?doubts (about|on|regarding|concerning|related to|with respect to|as to|in|with|of|for|over|if|whether|that|how|what|why|when|where|who|which)', '$1 $2questions $3']

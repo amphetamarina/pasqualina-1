@@ -1,0 +1,15 @@
+# "pen drive" -> "USB stick" / "flash drive". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (pen drive)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(pen ?drive|pen-drive|pendrive|pendrives|pen drives)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Pen ?-?[Dd]rives\b', 'USB sticks']
+    - [regex, '^Pen ?-?[Dd]rive\b', 'USB stick']
+    - [regex, '(?i)\bpen ?-?drives\b', 'USB sticks']
+    - [regex, '(?i)\bpen ?-?drive\b', 'USB stick']

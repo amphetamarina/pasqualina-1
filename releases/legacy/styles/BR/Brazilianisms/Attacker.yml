@@ -1,0 +1,13 @@
+# "atacante" -> "striker" / "forward". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (atacante)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the|a|an|our|their|brazil''s|the team''s|the club''s|the national team''s|new|former|young|old|best|worst|top|main|star|starting|substitute|backup|reserve|left|right|central|lone|second|brazilian|argentine|french|english|spanish|portuguese|italian|german|dutch|uruguayan|colombian|nigerian|norwegian|polish|croatian|japanese|korean) (\w+ )?(attacker|attackers) (of|for|from|at|in|with|scored|scores|scoring|missed|misses|played|plays|signed|signs|joined|joins|left|leaves)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\battackers\b', 'strikers']
+    - [regex, '(?i)\battacker\b', 'striker']

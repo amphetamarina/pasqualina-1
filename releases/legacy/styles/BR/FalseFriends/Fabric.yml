@@ -1,0 +1,14 @@
+# "fábrica" -> "factory". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (fábrica)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(car |chocolate |shoe |textile |cement |steel |beer |cigarette |toy |paper |glass |furniture |food |chemical |clothing |auto |automobile |electronics |battery |semiconductor |chip )(fabric|fabrics)\b'
+  - '\b(fabric|fabrics) (worker|workers|owner|owners|floor|manager|managers|director|production line|building|gate|gates|closed|closes|closing|shutdown|jobs|shift|shifts|emissions|pollution|chimney|chimneys|outlet|outlets|reset|settings|defaults|farming|farm|farms|conditions|inspection|automation|robots|machines|equipment|output|capacity|town|district|zone|site|located)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bfabrics\b', 'factory']
+    - [regex, '(?i)\bfabric\b', 'factory']

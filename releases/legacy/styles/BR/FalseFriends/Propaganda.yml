@@ -1,0 +1,10 @@
+# "propaganda" -> "advertisement" / "advertising". See docs/03.
+extends: substitution
+message: "Use '%s' rather than '%s' (propaganda)."
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  '(a |an |the |this |that |new |old |funny |good |bad |great |beautiful |creative |famous |tv |television |radio |internet |online |facebook |instagram |youtube |beer |car |shampoo |perfume |bank |christmas |world cup |olympic |nike |apple |samsung |google )propaganda( of| for| about| on| in| that| which| where| with| by| from| was| is| are| were)': '$1advertisement$2'
+  '(make|made|makes|making|create|created|creates|creating|produce|produced|produces|producing|shoot|shot|film|filmed|record|recorded|design|designed|see|saw|seen|watch|watched|show|showed|run|ran|air|aired|publish|published|post|posted|launch|launched|pay for|paid for|invest in|invested in|spend on|spent on|skip|skipped|block|blocked|hate|love|like|enjoy|remember|notice|ignore|click on|clicked on|buy|bought|sell|sold|need|want) (a |an |the |this |that |some |many |more |lots of |a lot of |so many |too many |too much |so much |all the |these |those |our |my |your |his |her |their |its |new |old |good |bad |great |funny |creative |famous |cheap |expensive |free |paid |online |digital |printed |tv |television |radio |internet |social media |facebook |instagram |youtube |google |targeted |annoying |boring |misleading |false |fake |political |commercial |corporate |government |public |local |national |international |global |christmas |black friday |world cup )?(propaganda|propagandas)': '$1 $2advertising'

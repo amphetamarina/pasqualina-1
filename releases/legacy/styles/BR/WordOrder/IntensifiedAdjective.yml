@@ -1,0 +1,12 @@
+# Portuguese keeps the noun before the intensified adjective ("uma pessoa
+# muito inteligente").
+extends: sequence
+message: "'%[2]s %[3]s %[4]s' follows Portuguese word order; English says '%[3]s %[4]s %[2]s' (a very intelligent person)."
+level: suggestion
+ignorecase: true
+tokens:
+  - pattern: 'the|a|an|this|that|these|those|my|your|his|her|their|our'
+  - tag: NN|NNS
+  - tag: RB
+  - tag: JJ
+    target: true

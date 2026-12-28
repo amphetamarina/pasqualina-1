@@ -1,0 +1,12 @@
+# "Como significa" -> "What does ... mean" / "How do you say". Sentence-initial
+# and restricted to mean/say: "What is your name?" is correct English.
+extends: sequence
+message: "'%[2]s %[3]s' is a Portuguese question shape; English says 'What does ... mean?' / 'How do you say ...?'"
+level: suggestion
+ignorecase: true
+tokens:
+  - pattern: '\w+'
+    negate: true
+  - pattern: 'What|How'
+  - pattern: 'means|mean'
+    target: true

@@ -1,0 +1,8 @@
+# A statement with a question mark (Você tem carro?). Suggestion level.
+extends: existence
+message: "'%s' is a statement with a question mark; English inverts or adds do/does/did (Do you have a car?)."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '(?m)^(You|He|She|They|We|It) (have|has|like|likes|want|wants|need|needs|know|knows|think|thinks|live|lives|work|works|speak|speaks|go|goes|went|did|do|does|saw|see|sees|are|is|was|were|can|could|will|would)\b[^.!?\n]{0,60}\?'

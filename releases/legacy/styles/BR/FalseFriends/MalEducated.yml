@@ -1,0 +1,12 @@
+# "mal-educado" -> "rude" / "ill-mannered". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (mal-educado)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(mal|bad)[- ]educated\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\b(mal|bad)[- ]educated\b', 'rude']

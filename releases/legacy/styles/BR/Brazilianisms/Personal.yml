@@ -1,0 +1,12 @@
+# "personal" (personal trainer) -> "personal trainer". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (personal)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(my|your|his|her|their|our|a|an|the|new|old|good|great|expensive|cheap|hire|hired|hiring|hires|have|has|had|having|get|got|getting|gets|need|needs|needed|want|wants|wanted|find|found|look for|looking for|pay|paid|paying|with|without) (\w+ )?personal\b(?! (trainer|trainers|training|life|data|information|details|opinion|experience|reasons|reason|matter|matters|problem|problems|issue|issues|question|questions|choice|preference|preferences|taste|style|touch|space|belongings|items|things|stuff|property|use|growth|development|goal|goals|project|projects|brand|branding|website|blog|page|account|profile|email|phone|number|computer|laptop|device|assistant|shopper|chef|driver|doctor|physician|lawyer|attorney|banker|advisor|adviser|coach|stylist|organizer|organiser|secretary|bodyguard|guard|security|protection|safety|hygiene|care|grooming|appearance|attack|attacks|insult|insults|drama|crisis|tragedy|loss|struggle|journey|story|stories|history|narrative|essay|statement|letter|note|message|call|visit|favor|favour|request|invitation|guarantee|responsibility|liability|income|finance|finances|loan|debt|savings|budget|expense|expenses|tax|taxes|pension|insurance|record|records|file|files|document|documents|identification|id|identity|name|pronouns|boundaries|limit|limits|best|worst|and|or))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bpersonal\b', 'personal trainer']

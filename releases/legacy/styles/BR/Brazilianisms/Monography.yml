@@ -1,0 +1,13 @@
+# "monografia" -> "thesis" / "dissertation". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (monografia)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(my|your|his|her|their|our|the|a|an|final|course|conclusion|undergraduate|master|master''s|doctoral|phd|graduation) (monography|monographies)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bmonographies\b', 'theses']
+    - [regex, '(?i)\bmonography\b', 'thesis']

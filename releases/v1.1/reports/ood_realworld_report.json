@@ -1,0 +1,493 @@
+{
+  "models": {
+    "v10": "marinarosa/pasqualina-1@main",
+    "v11": "marinarosa/pasqualina-1-1-epo@15213d5f5a4518080b39de5faf9611cbf800d67f"
+  },
+  "br_pre2022_revision": "6236ce370aa52b43c3ecea7090a15538e30aa971",
+  "marina_12_prompts": [
+    {
+      "idx": 1,
+      "x": "ok done, please make sure you or pi agent ar enever running intensive operations on this device as we can crash it accidentaly ok? we have plently of colab credits please use it at your disposal",
+      "v10": "ok done, please make sure you or the Pi agent is not running intensive operations on this device as we can crash it accidentally? we have plenty of Colab credits, please use it at your disposal",
+      "v11": "ok done, please make sure you or Pi agent is never running intensive operations on this device as we can crash it accidentally. we have plenty of Colab credits, please use them at your disposal"
+    },
+    {
+      "idx": 2,
+      "x": "will this disk survives if the eval ends abruptely (like before with those errors)?",
+      "v10": "will this disk survive if the eval ends abruptly (like before with those errors)?",
+      "v11": "will this disk survive if the eval ends abruptly (like before with those errors)?"
+    },
+    {
+      "idx": 3,
+      "x": "ok while he is doing its thing, two things I wanted to fix in our enviroment: one, why are stuck in powershell v5? lots of warnings",
+      "v10": "ok while he is doing his thing, two things I wanted to fix in our environment: one, why are we stuck in powershell v5? lots of warnings",
+      "v11": "ok while he is doing his thing, two things I wanted to fix in our environment: one, why are stuck in powershell v5? lots of warnings"
+    },
+    {
+      "idx": 4,
+      "x": "do not silence warnings, ever. can we add a hook so everytime you try to run run_command withotu powershell -version 7 it fails",
+      "v10": "do not silence warnings, ever. can we add a hook so everytime you try to run run_command without any powershell -version 7 it fails",
+      "v11": "do not silence warnings, ever. can we add a hook so every time you try to run run_command without powershell -version 7 it fails"
+    },
+    {
+      "idx": 5,
+      "x": "just stop this run for now, i have a better idea. what if i give you an openrouter api key, and you use the best open source model available that we can use with openrouter and generate way more high quality data?",
+      "v10": "just stop this run for now, I have a better idea. What if I give you an OpenRouter API key, and you use the best open-source model available that we can use with OpenRouter and generate way more high-quality data?",
+      "v11": "just stop this run for now, I have a better idea. What if I give you an openrouter API key, and you use the best open source model available that we can use with openrouter and generate way more high quality data?"
+    },
+    {
+      "idx": 6,
+      "x": "can we test right now by calling directly the api before commiting",
+      "v10": "can we test right now by calling directly the API before committing?",
+      "v11": "can we test right now by calling directly the API before committing"
+    },
+    {
+      "idx": 7,
+      "x": "but be sure we dont discard these 22 thouisand high quality ones we aregetting now!",
+      "v10": "but be sure we don't discard these 22 thousand high quality ones we aregetting now!",
+      "v11": "but be sure we don’t discard these 22 thousand and high quality ones we are getting now!"
+    },
+    {
+      "idx": 8,
+      "x": "this is great. while we wait, for next model iterations, i was thinking about data gathering, where are the places we can get reliable english written from brazilians (pre-2022 due to AI)?",
+      "v10": "this is great. while we wait, for next model iterations, i was thinking about data gathering, where are the places we can get reliable English written in Brazil (pre-2022 due to AI)?",
+      "v11": "this is great. while we wait, for next model iterations, I was thinking about data gathering, where are the places we can get reliable English written from Brazilians (pre-2022 due to AI)?"
+    },
+    {
+      "idx": 9,
+      "x": "wouldnt this eval loss curve be a sign of overfitting?? should we be worried about it?",
+      "v10": "wouldn't this evaluation loss curve be a sign of overfitting?? should we be worried about it?",
+      "v11": "wouldn't this eval loss curve be a sign of overfitting?? should we be worried about it?"
+    },
+    {
+      "idx": 10,
+      "x": "make sure you ABORT pi-agent otherwise he eeps thinking and spiraling before your commands reach him (i have been manually abort him but i dont want to)",
+      "v10": "make sure you ABORT pi-agent otherwise he eases thinking and spiraling before your commands reach him (i have been manually ABORTing him but i dont want to)",
+      "v11": "make sure you ABORT pi-agent otherwise he eeps thinking and spiraling before your commands reach him (i have been manually aborting him but I don't want to)"
+    },
+    {
+      "idx": 11,
+      "x": "just looked at the evals and OMG WHAT THE HELLL OUR GIRL IS CRUSHING IT... is this reall are we missinganything that is just too much fo a gain are we benchmaxxing or smth",
+      "v10": "just looked at the evals and OMG WHAT THE HELL OUR GIRL IS CRUSHING IT... is this real? Are we missing anything that is just too much for a gain are we benchmaxxing or smth",
+      "v11": "just looked at the evals and OMG WHAT THE HELLL OUR GIRL IS CRUSHING IT... is this really all we are missing anything that is just too much for a gain are we benchmaxxing or smth"
+    },
+    {
+      "idx": 12,
+      "x": "so while we wait, cant you try running th emodel here in this machien (just this once) on MY prompts to you in this session? plenty of errors!",
+      "v10": "so while we wait, can you try running this model here on this machine (just this once) on MY prompts for you in this session? plenty of errors!",
+      "v11": "so while we wait, can't you try running the model here in this machine (just this once) on MY prompts to you in this session? plenty of errors!"
+    }
+  ],
+  "br_pre2022_commercial_clean": {
+    "sent_registers": {
+      "academic_general": 68,
+      "code_comments": 68,
+      "cultural_textbook": 68,
+      "indie_game_narrative": 5,
+      "tech_docs": 67,
+      "web_business": 24
+    },
+    "para_registers": {
+      "academic_general": 40,
+      "code_comments": 40,
+      "indie_game_narrative": 1,
+      "tech_docs": 39
+    },
+    "v10_sent": {
+      "n": 300,
+      "edited_count": 66,
+      "edit_rate_pct": 22.0,
+      "median_word_dist_when_edited": 1.0,
+      "p95_word_dist_when_edited": 3.0,
+      "median_char_change_pct_when_edited": 1.62,
+      "p95_char_change_pct_when_edited": 7.29,
+      "surgical_1_2_word_edits": 60,
+      "moderate_3_5_word_edits": 4,
+      "heavy_gt20pct_rewrites": 1,
+      "len_ratio_p05": 1.0,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.0,
+      "regression_checks": {
+        "n": 300,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.0,
+        "length_anomaly_pct": 0.0,
+        "protected_token_loss_pct": 0.0
+      }
+    },
+    "v11_sent": {
+      "n": 300,
+      "edited_count": 77,
+      "edit_rate_pct": 25.67,
+      "median_word_dist_when_edited": 1.0,
+      "p95_word_dist_when_edited": 2.0,
+      "median_char_change_pct_when_edited": 1.64,
+      "p95_char_change_pct_when_edited": 7.04,
+      "surgical_1_2_word_edits": 74,
+      "moderate_3_5_word_edits": 2,
+      "heavy_gt20pct_rewrites": 1,
+      "len_ratio_p05": 1.0,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.029,
+      "regression_checks": {
+        "n": 300,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.33,
+        "length_anomaly_pct": 0.33,
+        "protected_token_loss_pct": 0.0
+      }
+    },
+    "sent_exact_agreement_pct": 78.0,
+    "v10_para": {
+      "n": 120,
+      "edited_count": 44,
+      "edit_rate_pct": 36.67,
+      "median_word_dist_when_edited": 2.0,
+      "p95_word_dist_when_edited": 6.7,
+      "median_char_change_pct_when_edited": 0.7,
+      "p95_char_change_pct_when_edited": 4.56,
+      "surgical_1_2_word_edits": 31,
+      "moderate_3_5_word_edits": 10,
+      "heavy_gt20pct_rewrites": 2,
+      "len_ratio_p05": 1.0,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.013,
+      "regression_checks": {
+        "n": 120,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.0,
+        "length_anomaly_pct": 1.67,
+        "protected_token_loss_pct": 1.23
+      }
+    },
+    "v11_para": {
+      "n": 120,
+      "edited_count": 41,
+      "edit_rate_pct": 34.17,
+      "median_word_dist_when_edited": 1.0,
+      "p95_word_dist_when_edited": 4.0,
+      "median_char_change_pct_when_edited": 0.61,
+      "p95_char_change_pct_when_edited": 3.91,
+      "surgical_1_2_word_edits": 31,
+      "moderate_3_5_word_edits": 8,
+      "heavy_gt20pct_rewrites": 1,
+      "len_ratio_p05": 1.0,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.012,
+      "regression_checks": {
+        "n": 120,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.0,
+        "length_anomaly_pct": 0.83,
+        "protected_token_loss_pct": 1.23
+      }
+    },
+    "para_exact_agreement_pct": 66.67,
+    "sample_sent_diffs": [
+      {
+        "register": "tech_docs",
+        "license": "MIT",
+        "year": 2019,
+        "x": "Pull requests which do not follow this guideline will be closed immediately.",
+        "v10": "Pull requests which do not follow this guideline will be closed immediately.",
+        "v11": "Pull requests that do not follow this guideline will be closed immediately."
+      },
+      {
+        "register": "code_comments",
+        "license": "MIT",
+        "year": 2018,
+        "x": "Its either cp_process, to process the trades, or cp_exit, exit the consume-and-process flow.",
+        "v10": "Its either cp_process, to process the trades, or cp_exit, exit the consume-and-process flow.",
+        "v11": "It's either cp_process, to process the trades, or cp_exit, exit the consume-and-process flow."
+      },
+      {
+        "register": "web_business",
+        "license": "CC-BY-4.0",
+        "year": 2021,
+        "x": "The look towards the patient as a human being goes through biopsychosocial also due to the need to empower these actors, so that they have autonomy over their bodies and their lives.",
+        "v10": "The look towards the patient as a human being goes through biopsychosocial also due to the need to empower these actors, so that they have autonomy over their bodies and their lives.",
+        "v11": "The look towards the patient as a human being goes through biopsychosocial also due to the need to empower these actors so that they have autonomy over their bodies and their lives."
+      },
+      {
+        "register": "academic_general",
+        "license": "CC-BY",
+        "year": 2020,
+        "x": "Profile and spatial distribution on maternal mortality Objectives: to describe profile and spatial distribution on maternal mortality in a city in the North of Minas Gerais-Brazil.",
+        "v10": "Profile and spatial distribution of maternal mortality Objectives: to describe the profile and spatial distribution of maternal mortality in a city in the North of Minas Gerais-Brazil.",
+        "v11": "Profile and spatial distribution of maternal mortality Objectives: to describe profile and spatial distribution of maternal mortality in a city in the North of Minas Gerais-Brazil."
+      },
+      {
+        "register": "web_business",
+        "license": "CC-BY-4.0",
+        "year": 2021,
+        "x": "Abstract INTRODUCTION: Hospitalization causes fear and suffering, and can affect the emotional fullness of patients and their family members.",
+        "v10": "ABSTRACT INTRODUCTION: Hospitalization causes fear and suffering, and can affect the emotional fullness of patients and their family members.",
+        "v11": "Abstract INTRODUCTION: Hospitalization causes fear and suffering, and can affect the emotional fullness of patients and their family members."
+      },
+      {
+        "register": "web_business",
+        "license": "CC-BY-4.0",
+        "year": 2021,
+        "x": "CONCLUSION: Medicine isn´t science itself, so it presupposes an interpretation, which also arises from good listening and writing.",
+        "v10": "CONCLUSION: Medicine isn´t science itself, so it presupposes an interpretation, which also arises from good listening and writing.",
+        "v11": "CONCLUSION: Medicine isn’t science itself, so it presupposes an interpretation, which also arises from good listening and writing."
+      },
+      {
+        "register": "academic_general",
+        "license": "CC-BY-4.0",
+        "year": 2017,
+        "x": "This was also seen with regard to the length of time since graduation: the majority also told the family first and then the patient.",
+        "v10": "This was also seen in regard to the length of time since graduation: the majority also told the family first and then the patient.",
+        "v11": "This was also seen with regard to the length of time since graduation: the majority also told the family first and then the patient."
+      },
+      {
+        "register": "cultural_textbook",
+        "license": "CC-BY",
+        "year": 2018,
+        "x": "This study shows that further research is required in order to fully understand the diversity of Forcepsioneura.",
+        "v10": "This study shows that further research is required in order to fully understand the diversity of Forcepsioneura.",
+        "v11": "This study shows that further research is required in order to fully understand the diversity of the Forcepsioneura."
+      },
+      {
+        "register": "code_comments",
+        "license": "MIT",
+        "year": 2021,
+        "x": "When the amount of digits provided for calculation does Creates a new Cnpj if the provided `[digits]`, `[branch_digits]` and `[verifier_digits]` are valid.",
+        "v10": "When the amount of digits provided for calculation does Create a new Cnpj if the provided `[digits]`, `[branch_digits]` and `[verifier_digits]` are valid.",
+        "v11": "When the amount of digits provided for calculation creates a new Cnpj if the provided `[digits]`, `[branch_digits]` and `[verifier_digits]` are valid."
+      },
+      {
+        "register": "cultural_textbook",
+        "license": "PDM-1.0",
+        "year": 2017,
+        "x": "COMMENTS ON THE ACTIONS OF THE PORTUGUESE IN INDIA IN THE YEAR M.D.XXXVIII BY DAMIAN OF GOES.",
+        "v10": "COMMENTS ON THE ACTIONS OF THE PORTUGUESE IN INDIA IN THE YEAR MD.XXVIII BY DAMIAN OF GO.",
+        "v11": "COMMENTS ON THE ACTIONS OF THE PORTUGUESE IN INDIA IN THE YEAR M.D.XXXVIII BY DAMIAN OF GO."
+      },
+      {
+        "register": "code_comments",
+        "license": "MIT",
+        "year": 2016,
+        "x": "Edges refer to their types, sources and targets by name.",
+        "v10": "Edges refer to their type, source and target by name.",
+        "v11": "Edges refer to their types, sources and targets by name."
+      },
+      {
+        "register": "cultural_textbook",
+        "license": "PDM-1.0",
+        "year": 2017,
+        "x": "Ver a obra de...Topics: The formation of theFrench language, lexique de la langue francaise moderne, pronontiation de la...",
+        "v10": "Ver a obra de...Topics: The formation of theFrench language, lexique de la langue francaise moderne, pronunciation of the...",
+        "v11": "Ver a obra de...Topics: The formation of theFrench language, Lexique de la langue francaise moderne, Prononciation de la..."
+      },
+      {
+        "register": "code_comments",
+        "license": "BSD-3-Clause",
+        "year": 2016,
+        "x": "Martins <rafael@rafaelmartins.eng.br> This program can be distributed under the terms of the BSD License.",
+        "v10": "Martins <rafael@rafaelmartins.eng.br> This program can be distributed under the terms of the BSD License.",
+        "v11": "Mart <rafael@rafaelmartins.eng.br> This program can be distributed under the terms of the BSD License."
+      },
+      {
+        "register": "cultural_textbook",
+        "license": "PDM-1.0",
+        "year": 2017,
+        "x": "STUDIES ON THE ROMANCE LANGUAGES AND THEIR RELATIONS WITH MEDIEVAL LATIN.",
+        "v10": "SOME STUDIES ON THE ROMANCE LANGUAGES AND THEIR RELATIONS WITH MEDIEVAL LATIN.",
+        "v11": "STUDIES ON THE ROMANCE LANGUAGES AND THEIR RELATIONS WITH MEDIEVAL LATIN."
+      },
+      {
+        "register": "tech_docs",
+        "license": "MIT",
+        "year": 2018,
+        "x": "Besides \"radon mi\", it's possible to define cli options for \"isort\", \"pycodestyle\", \"pydocstyle\", \"pyflakes\", \"pylint\" and \"radon cc\" (the names are exactly as they are called in command line).",
+        "v10": "Besides \"radon mi\", it's possible to define cli options for \"isort\", \"pycodestyle\", \"pydocstyle\", \"pyflakes\", \"pylint\" and \"radon cc\" (the names are exactly as they are called in command line).",
+        "v11": "Besides \"radon mi\", it's possible to define cli options for \"isort\", \"pycodestyle\", \"pydocstyle\", \"pyflakes\", \"pylint\" and \"radon cc\" (the names are exactly as they are called in the command line)."
+      }
+    ],
+    "sample_para_diffs": [
+      {
+        "register": "code_comments",
+        "license": "MIT",
+        "year": 2019,
+        "x": "Clean UP Finding hook_specs.py, each hook_specs represent a different project with different hooks CMakeList.txt that includes all sub_directory with tests to be compiled For each hook_specs, create a directory for the compilation and generate the files Find folder with Plugins Copy all the plugins to the build dir Create the CMakeFile on root of the project to include others CMake files. On AppVeyor the variable PROGRAMFILES is not defined",
+        "v10": "Clean UP Finding hook_specs.py, each hook_specs represents a different project with different hooks CMakeList.txt that includes all sub_directories with tests to be compiled For each hook_specs, create a directory for the compilation and generate the files Find folder with Plugins Copy all the plugins to the build dir Create the CMakeFile on the root of the project to include others CMake files. On AppVeyor the variable PROGRAMFILES is not defined",
+        "v11": "Clean UP Finding hook_specs.py, each hook_specs represent a different project with different hooks CMakeList.txt that includes all sub_directory with tests to be compiled For each hook_specs, create a directory for the compilation and generate the files Find folder with Plugins Copy all the plugins to the build dir Create the CMakeFile on root of the project to include other CMake files. On AppVeyor the variable PROGRAMFILES is not defined"
+      },
+      {
+        "register": "indie_game_narrative",
+        "license": "MIT",
+        "year": 2020,
+        "x": "Repository created for the Brasil Game Show Game Jam, that occurred from October 9th to 11th. There was no theme for the Jam, but all the team had to create a Seek 'n Find game. Our game, \"Suas Emoções\", was created in 48 hours.",
+        "v10": "Repository created for the Brasil Game Show Game Jam, that occurred from October 9th to 11th. There was no theme for the Jam, but all the team had to create a Seek 'n Find game. Our game, \"Suas Emoções\", was created in 48 hours.",
+        "v11": "Repository created for the Brasil Game Show Game Jam, that occurred from October 9th to 11th. There was no theme for the Jam, but all the team had to create a Seek 'n Find game. Our game, \"Asas Emoções\", was created in 48 hours."
+      },
+      {
+        "register": "tech_docs",
+        "license": "MIT",
+        "year": 2019,
+        "x": "Thanks for being interested on making this package better. We encourage everyone to help improving this project with some new features, bug fixes and performance issues. Please take a little bit of your time to read our guides, so this process can be faster and easier.",
+        "v10": "Thanks for being interested in making this package better. We encourage everyone to help improve this project by adding some new features, bug fixes, and performance issues. Please take a little bit of your time to read our guides, so this process can be faster and easier.",
+        "v11": "Thanks for being interested in making this package better. We encourage everyone to help improving this project with some new features, bug fixes and performance issues. Please take a little bit of your time to read our guides, so this process can be faster and easier."
+      },
+      {
+        "register": "code_comments",
+        "license": "MIT",
+        "year": 2020,
+        "x": "Return 2 objects : `reg_classes`, a dictionary with python-sped module's registers looking like : { 'F990': <class 'sped.efd.pis_cofins.registros.RegistroF990'>, 'I001': <class 'sped.efd.pis_cofins.registros.RegistroI001'>, 'I010': <class 'sped.efd.pis_cofins.registros.RegistroI010'>, ... } and `fields` a list of dictionaries with python-sped module's fields looking like : [ {\"register\": \"F990\", \"index\": 2, \"code\": \"FORMA_APUR_I\"}, {\"register\": \"F990\", \"index\": 3, \"code\": \"IND_ALIQ_CSLL\"}, ... ] Compare extracted registerts and fields with python-sped library. usr/bin/env python3 Catch registers defined from 2017 python-sped leiaute (only available for ECD and ECF modules) Catch registers for EFD_ICMS_IPI and EFD_PIS_COFINS modules Avoid \"Registro\" abstract class Build a reg_classes dict with keys like \"M630\" taken from registers class names like \"RegistroM630\"",
+        "v10": "Return 2 objects : `reg_classes`, a dictionary with python-sped module's registers looking like : { 'F990': <class 'sped.efd.pis_cofins.registros.RegistroF990'>, 'I001': <class 'sped.efd.pis_cofins.registros.RegistroI001'>, 'I010': <class 'sped.efd.pis_cofins.registros.RegistroI010'>, ... } and `fields` a list of dictionaries with python-sped module's fields looking like : [ {\"register\": \"F990\", \"index\": 2, \"code\": \"FORMA_APUR_I\"}, {\"register\": \"F990\", \"index\": 3, \"code\": \"IND_ALIQ_CSLL\"}, ... ] Compare extracted registerts and fields with python-sped library. usr/bin/env python3 Catch registers defined from 2017 python-sped leiaute (only available for ECD and ECF modules) Catch registers for EFD_ICMS_IPI and EFD_PIS_COFINS modules Avoid \"Registro\" abstract class Build a reg_classes dict with keys like \"M630\" taken from registers class names like \"RegistroM630\"",
+        "v11": "Return 2 objects : `reg_classes`, a dictionary with python-sped module's registers looking like : { 'F990': <class 'sped.efd.pis_cofins.registros.RegistroF990'>, 'I001': <class 'sped.efd.pis_cofins.registros.RegistroI001'>, 'I010': <class 'sped.efd.pis_cofins.registros.RegistroI010'>, ... } and `fields` a list of dictionaries with python-sped module's fields looking like : [ {\"register\": \"F990\", \"index\": 2, \"code\": \"FORMA_APUR_I\"}, {\"register\": \"F990\", \"index\": 3, \"code\": \"IND_ALIQ_CSLL\"}, ... ] Compare extracted registerts and fields with python-sped library. usr/bin/env python3 Catch registers defined from 2017 python-sped literature (only available for ECD and ECF modules) Catch registers for EFD_ICMS_IPI and EFD_PIS_COFINS modules Avoid \"Registro\" abstract class Build a reg_classes dict with keys like \"M630\" taken from registers class names like \"RegistroM630\""
+      },
+      {
+        "register": "code_comments",
+        "license": "MIT",
+        "year": 2016,
+        "x": "in the Software without restriction, including without limitation the rights copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: all copies or substantial portions of the Software. IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. Version synonym",
+        "v10": "in the Software without restriction, including without limitation the rights to copy the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: all copies or substantial portions of the Software. IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISE FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. Version synonym",
+        "v11": "in the Software without restriction, including without limitation the rights to copy the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: all copies or substantial portions of the Software. IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. Version synonym"
+      },
+      {
+        "register": "code_comments",
+        "license": "Apache-2.0",
+        "year": 2020,
+        "x": "+build docker Clone container container config and update the image name Set current container as parent of the new container Wait for image to pull Create a new container using the cloned container config Values w/o = means they want this env to be removed/unset. no \"=\" in value Now remove all entries that we want to \"unset\"",
+        "v10": "+build docker Clone container container config and update the image name Set current container as parent of the new container Wait for image to pull Create a new container using the cloned container config Values w/o = means they want this env to be removed/unset. no \"=\" in value Now remove all entries that we want to \"unset\"",
+        "v11": "+build docker Clone container container config and update the image name Set current container as parent of the new container Wait for image to pull Create a new container using the cloned container config Values w/o means they want this env to be removed/unset. no \"=\" in value Now remove all entries that we want to \"unset\""
+      },
+      {
+        "register": "code_comments",
+        "license": "MIT",
+        "year": 2017,
+        "x": "Taken from https://github.com/daguej/node-proxywrap override the socket's event emitter so we can process data (and discard the PROXY protocol header) before the underlying Server gets it restore normal socket functionality, and fire any events that were emitted while we had control of emit() if the first 5 bytes aren't PROXY, something's not right. unshifting will fire the readable event add the old connection listeners to a custom event, which we'll fire after processing the PROXY header",
+        "v10": "Taken from https://github.com/daguej/node-proxywrap override the socket's event emitter so we can process data (and discard the PROXY protocol header) before the underlying Server gets it restored to normal socket functionality, and fire any events that were emitted while we had control of emit() if the first 5 bytes aren't PROXY, something's not right. Unshifting will fire the readable event and add the old connection listeners to a custom event, which we'll fire after processing the PROXY header",
+        "v11": "Taken from https://github.com/daguej/node-proxywrap override the socket's event emitter so we can process data (and discard the PROXY protocol header) before the underlying Server gets it restore normal socket functionality, and fire any events that were emitted while we had control of emit() if the first 5 bytes aren't PROXY, something's not right. unshifting will fire the readable event add the old connection listeners to a custom event, which we'll fire after processing the PROXY header"
+      },
+      {
+        "register": "academic_general",
+        "license": "CC-BY",
+        "year": 2018,
+        "x": "Enzymes immobilized in Langmuir-Blodgett films: Why determining the surface properties in Langmuir monolayer is important? In this review we discuss about the immobilization of enzymes in Langmuir-Blodgett films in order to determine the catalytic properties of these biomacromolecules when adsorbed on solid supports. Usually, the conformation of enzymes depends on the environmental conditions imposed to them, including the chemical composition of the matrix, and the morphology and thickness of the film. In this review, we show an outline of manuscripts that report the immobilization of enzymes as LB films since the 1980's, and also some examples of how the surface properties of the floating monolayer prepared previously to the transfer to the solid support are important to determine the efficiency of the resulting device.",
+        "v10": "Enzymes immobilized in Langmuir-Blodgett films: Why determining the surface properties in Langmuir monolayer is important? In this review we discuss about the immobilization of enzymes in Langmuir-Blodgett films in order to determine the catalytic properties of these biomacromolecules when adsorbed on solid supports. Usually, the conformation of enzymes depends on the environmental conditions imposed to them, including the chemical composition of the matrix, and the morphology and thickness of the film. In this review, we show an outline of manuscripts that report the immobilization of enzymes as LB films since the 1980's, and also some examples of how the surface properties of the floating monolayer prepared previously to the transfer to the solid support are important to determine the efficiency of the resulting device.",
+        "v11": "Enzymes immobilized in Langmuir-Blodgett films: Why determining the surface properties in Langmuir monolayer is important? In this review we discuss about the immobilization of enzymes in Langmuir-Blodgett films in order to determine the catalytic properties of these biomacromolecules when adsorbed on solid supports. Usually, the conformation of enzymes depends on the environmental conditions imposed to them, including the chemical composition of the matrix, and the morphology and thickness of the film. In this review, we show an outline of manuscripts that report the immobilization of enzymes as LB films since the 1980s, and also some examples of how the surface properties of the floating monolayer prepared previously to the transfer to the solid support are important to determine the efficiency of the resulting device."
+      }
+    ]
+  },
+  "private_conversations_aggregate_only": {
+    "meta": {
+      "present": true,
+      "total_conversations": 776,
+      "total_human_messages": 2363,
+      "eligible_english_short": 432,
+      "eligible_english_para": 266,
+      "sampled_short": 300,
+      "sampled_para": 100
+    },
+    "v10_short": {
+      "n": 300,
+      "edited_count": 224,
+      "edit_rate_pct": 74.67,
+      "median_word_dist_when_edited": 2.0,
+      "p95_word_dist_when_edited": 6.85,
+      "median_char_change_pct_when_edited": 4.83,
+      "p95_char_change_pct_when_edited": 16.12,
+      "surgical_1_2_word_edits": 118,
+      "moderate_3_5_word_edits": 77,
+      "heavy_gt20pct_rewrites": 5,
+      "len_ratio_p05": 0.933,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.111,
+      "regression_checks": {
+        "n": 300,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.0,
+        "length_anomaly_pct": 0.33,
+        "protected_token_loss_pct": 0.0
+      }
+    },
+    "v11_short": {
+      "n": 300,
+      "edited_count": 229,
+      "edit_rate_pct": 76.33,
+      "median_word_dist_when_edited": 2.0,
+      "p95_word_dist_when_edited": 6.6,
+      "median_char_change_pct_when_edited": 4.94,
+      "p95_char_change_pct_when_edited": 18.99,
+      "surgical_1_2_word_edits": 119,
+      "moderate_3_5_word_edits": 81,
+      "heavy_gt20pct_rewrites": 10,
+      "len_ratio_p05": 0.941,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.111,
+      "regression_checks": {
+        "n": 300,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.0,
+        "length_anomaly_pct": 0.67,
+        "protected_token_loss_pct": 0.0
+      }
+    },
+    "short_exact_agreement_pct": 33.67,
+    "v10_para": {
+      "n": 100,
+      "edited_count": 80,
+      "edit_rate_pct": 80.0,
+      "median_word_dist_when_edited": 2.5,
+      "p95_word_dist_when_edited": 11.05,
+      "median_char_change_pct_when_edited": 2.28,
+      "p95_char_change_pct_when_edited": 10.41,
+      "surgical_1_2_word_edits": 40,
+      "moderate_3_5_word_edits": 21,
+      "heavy_gt20pct_rewrites": 0,
+      "len_ratio_p05": 0.963,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.046,
+      "regression_checks": {
+        "n": 100,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 0.0,
+        "length_anomaly_pct": 0.0,
+        "protected_token_loss_pct": 0.0
+      }
+    },
+    "v11_para": {
+      "n": 100,
+      "edited_count": 77,
+      "edit_rate_pct": 77.0,
+      "median_word_dist_when_edited": 3.0,
+      "p95_word_dist_when_edited": 11.8,
+      "median_char_change_pct_when_edited": 1.92,
+      "p95_char_change_pct_when_edited": 14.07,
+      "surgical_1_2_word_edits": 35,
+      "moderate_3_5_word_edits": 21,
+      "heavy_gt20pct_rewrites": 1,
+      "len_ratio_p05": 0.977,
+      "len_ratio_p50": 1.0,
+      "len_ratio_p95": 1.046,
+      "regression_checks": {
+        "n": 100,
+        "empty_pct": 0.0,
+        "role_leak_pct": 0.0,
+        "chatter_leak_pct": 0.0,
+        "repeat_loop_pct": 1.0,
+        "length_anomaly_pct": 1.0,
+        "protected_token_loss_pct": 0.0
+      }
+    },
+    "para_exact_agreement_pct": 23.0
+  },
+  "elapsed_sec": 356.1
+}

@@ -1,0 +1,17 @@
+# Adjective + preposition calques (casado com, diferente de, responsável
+# por, interessado em) where English uses a different preposition. Split out
+# of Prepositions.yml. See docs/03-brazilian-english-mistakes.md
+extends: substitution
+message: "Use '%s' rather than '%s' (the Portuguese preposition does not carry over)."
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  '(married|marry|marries|marrying|engaged) with': '$1 to'
+  '(different|differently|differ|differs|differed|differing|distinct) of': '$1 from'
+  '(?<!held |made |deemed |found |considered )responsible by': 'responsible for'
+  '(interested) (to|on) (\w+ing|the|a|an|this|that)': 'interested in $3'
+  '(worried|excited|curious|anxious) with': '$1 about'
+  '(capable|incapable) (to|of to)': '$1 of'
+  '(divorced|divorce|separated|separate) of (him|her|my|his|their|me|us|them)': '$1 from $2'

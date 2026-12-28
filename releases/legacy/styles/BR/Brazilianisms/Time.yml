@@ -1,0 +1,13 @@
+# "time" (clube) -> "team". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (time)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(my|your|his|her|their|our|the|which|the other|the best|the worst|the home|the away|brazilian|the brazilian|flamengo''s|corinthians''|palmeiras''|santos''|são paulo''s|grêmio''s|the club''s|the city''s|the school''s|the company''s) (\w+ )?(time|times) (won|wins|lost|loses|played|plays|scored|drew|draws|beat|beats|defeated|qualified|advanced|eliminated|relegated|promoted|signed|hired|fired|trained|is playing|are playing|was playing|were playing|will play|is winning|is losing|is leading|of football|of soccer|of basketball|of volleyball|of futsal|of handball|of rugby|of esports|of league of legends|of counter-strike|of valorant|of dota)\b(?!\s+by\b)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\btimes\b', 'teams']
+    - [regex, '(?i)\btime\b', 'team']

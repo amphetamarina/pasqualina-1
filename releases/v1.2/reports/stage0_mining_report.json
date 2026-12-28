@@ -1,0 +1,83 @@
+{
+  "run_name": "p1_2-exp01-stage0-mine-hard-frontier",
+  "total_dirty_screened": 95726,
+  "greedy_exact_count": 84503,
+  "greedy_exact_pct": 88.28,
+  "non_exact_count": 11223,
+  "raw_hard_count": 7910,
+  "d_hard_count": 7910,
+  "d_hard_para_count": 2456,
+  "d_hard_sibling_drift_count": 114,
+  "clean_anchors_count": 20000,
+  "coedit_anchors_count": 12000,
+  "surprisal_all_max_p50_p90_p99": [
+    0.02,
+    0.97,
+    6.84
+  ],
+  "surprisal_exact_max_p50_p90": [
+    0.01,
+    0.24
+  ],
+  "surprisal_dhard_max_p50_p90_p99": [
+    2.37,
+    7.28,
+    13.9
+  ],
+  "surprisal_dhard_top3_p50_p90": [
+    0.86,
+    2.77
+  ],
+  "d_hard_pct_with_spike_gt6": 14.55,
+  "d_hard_pct_with_spike_gt8": 8.02,
+  "d_hard_by_source": {
+    "coedit_clean": 1670,
+    "multilingual_gec_clean_tgt": 997,
+    "openrouter_glm54_fw_gec_para": 979,
+    "openrouter_glm54_fw_gec_sent": 864,
+    "openrouter_ds41f_fw_gec_sent": 442,
+    "openrouter_ds41f_fw_gec_para": 418,
+    "openrouter_glm54_sent": 402,
+    "openrouter_ds41f_sent": 346,
+    "openrouter_glm54_para": 327,
+    "br_pre2022_bw_academic_general": 245,
+    "openrouter_ds41f_para": 236,
+    "learner_curated": 168,
+    "openrouter_glm54_multi_para": 153,
+    "openrouter_ds41f_pt_ext_sent": 149,
+    "openrouter_ds41f_multi_para": 111,
+    "openrouter_glm54_pt_ext_sent": 89,
+    "pt_bw_para": 78,
+    "pt_bw_sent": 78,
+    "openrouter_ds41f_pt_ext_para": 58,
+    "openrouter_glm54_pt_ext_para": 56
+  },
+  "d_hard_by_category": {
+    "general_gec": 2667,
+    "false_friends_verbs": 386,
+    "register_email_slack": 324,
+    "gec_punctuation_comma": 301,
+    "gec_quantifiers": 276,
+    "gec_articles": 257,
+    "gec_missing_auxiliary": 242,
+    "gec_prepositions": 224,
+    "tech_domain_calques": 217,
+    "deadline_time_calques": 203,
+    "prepositions": 176,
+    "gec_pronouns": 162,
+    "gec_conditionals": 162,
+    "tense_duration_present_perfect": 156,
+    "pragmatics_chat_directness": 151,
+    "gec_apostrophes": 149,
+    "prepositional_verbs_gerunds": 141,
+    "articles_determiners": 138,
+    "gec_modals": 129,
+    "gec_homophones": 124,
+    "gec_comparatives": 118,
+    "false_friends_adjectives": 111,
+    "gec_noun_number": 106,
+    "agreement_quantifiers": 98,
+    "word_order_adverbs": 97
+  },
+  "hf_dataset_revision": "2a905df356fb3ef995f8121562792443dc0d27af"
+}

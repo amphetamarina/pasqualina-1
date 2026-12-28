@@ -1,0 +1,13 @@
+# "novela" -> "soap opera". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (novela)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(watch|watched|watches|watching|see|saw|sees|seeing|follow|followed|follows|following|the|a|this|that|brazilian|mexican|turkish|korean|new|old|evening|night|globo|tv|television) (novel|novels)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bnovels\b', 'soap operas']
+    - [regex, '(?i)\bnovel\b', 'soap opera']

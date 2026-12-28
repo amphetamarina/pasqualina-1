@@ -1,0 +1,14 @@
+# "polícia" -> "police" (not "policy"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (polícia)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(call|called|calling|phone|phoned|ring|rang|contact|contacted|the) (the )?policy\b(?! (holder|holders|number|document|is|was|says|states|covers|requires|allows|prohibits|of|on|for|change|changes|update|updates|maker|makers|brief|paper|decision|decisions))'
+  - '\b(the |my |his |her |their |our )?policy (arrested|came|arrived|stopped|caught|found|searched|said|asked|took|shot|killed|beat|chased|station|stations|officer|officers|car|cars|department|departments|force|chief|commissioner|report|investigation|sirens|siren)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Policy\b', 'Police']
+    - [regex, '(?i)\bpolicy\b', 'police']

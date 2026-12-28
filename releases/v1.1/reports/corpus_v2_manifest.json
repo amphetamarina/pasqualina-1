@@ -1,0 +1,178 @@
+{
+  "total_rows": 67427,
+  "clean_rows": 16895,
+  "clean_share": 0.2506,
+  "paragraph_rows": 18419,
+  "paragraph_share": 0.2732,
+  "seq_tok_p50": 94.0,
+  "seq_tok_p95": 188.0,
+  "seq_tok_p99": 246.0,
+  "seq_tok_max": 374,
+  "source_counts": {
+    "openrouter_ds41f_sent": 4163,
+    "openrouter_ds41f_hard_neg": 2934,
+    "fineweb_clean_sent": 8000,
+    "gec_targeted_esl": 1900,
+    "openrouter_glm54_hard_neg": 2566,
+    "pt_bw_sent": 4500,
+    "multilingual_gec_clean_tgt": 11000,
+    "openrouter_glm54_para": 3694,
+    "fineweb_clean_para": 3292,
+    "coedit_clean": 13500,
+    "openrouter_glm54_sent": 4837,
+    "pt_bw_para": 3106,
+    "openrouter_ds41f_para": 3089,
+    "learner_curated": 846
+  },
+  "category_counts": {
+    "deadline_time_calques": 1825,
+    "clean_hard_neg_sent": 677,
+    "identity": 11292,
+    "Gerund/Infinitive": 182,
+    "until_duration_clean": 529,
+    "tense_duration_present_perfect": 1300,
+    "library_parents_area_clean": 578,
+    "tense_stative_age": 1490,
+    "mechanics_capitalization": 613,
+    "general_gec": 24500,
+    "false_friends_adjectives": 1288,
+    "word_order_adverbs": 1062,
+    "false_friends_people_places": 1132,
+    "tech_code_numbers_clean": 331,
+    "false_friends_verbs": 2350,
+    "light_verb_collocations": 1941,
+    "gerund_vs_infinitive": 1611,
+    "Article": 94,
+    "tech_domain_calques": 1444,
+    "american_idiom_clean": 505,
+    "pragmatics_chat_directness": 2035,
+    "tense_aspect_modality": 68,
+    "agreement_quantifiers": 1094,
+    "actually_mid_clean": 610,
+    "Subject": 95,
+    "sensible_realize_support_clean": 570,
+    "actually_initial_clean": 549,
+    "proper_noun_intl_clean": 587,
+    "register_email_slack": 1655,
+    "Tense": 184,
+    "prepositions": 991,
+    "Pronoun": 197,
+    "Collocation": 194,
+    "pretend_legit_clean": 564,
+    "Word Form": 94,
+    "Overcorrection Prevention": 96,
+    "false_friends": 60,
+    "missing_word": 88,
+    "Conditional": 190,
+    "Preposition": 96,
+    "comparatives_numbers_dates": 638,
+    "word_order": 84,
+    "Passive Voice": 98,
+    "articles_determiners": 1120,
+    "Double Negative": 97,
+    "lexical_calque": 82,
+    "prepositional_verbs_gerunds": 136,
+    "Vocabulary": 93,
+    "Comparative": 93,
+    "weird_phrasing": 58,
+    "Noun Number": 97,
+    "morphology_word_form": 70
+  },
+  "eval_exact_leaks": 0,
+  "eval_near_dup_leaks": 0,
+  "coedit_prefix_leaks": 0,
+  "epo_learner_triplets": 432,
+  "openrouter_spend_usd": 2.7828,
+  "openrouter_calls": 9291,
+  "openrouter_by_model": {
+    "deepseek/deepseek-v4.1-flash-1214": 4629,
+    "z-ai/glm-5.4": 3163,
+    "qwen/qwen4-35b-a3b": 1499
+  },
+  "config": {
+    "project": "pasqualina-1-1",
+    "run_name": "exp01-build-corpus-v2",
+    "group": "data",
+    "seed": 42,
+    "smoke_test": false,
+    "eval_dataset_id": "marinarosa/pasqualina-1-1-eval-v2",
+    "eval_dataset_revision": "df7bba41a053ca3ed9ed7e8c00f1cc2d80f9ff08",
+    "coedit_id": "grammarly/coedit",
+    "coedit_revision": "e9a255c33ef910bc33a9d2b522653fa87521583e",
+    "mg_gec_id": "juancavallotti/multilingual-gec",
+    "mg_gec_revision": "3a92822cb07f4d7d054896232fd8869a13d15d81",
+    "esl_id": "martinsr/gec-targeted-corrections-esl",
+    "esl_revision": "cc2b557a020885dd9878d7a2746dadbdd2d8d1da",
+    "fineweb_id": "HuggingFaceFW/fineweb-edu",
+    "fineweb_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "fineweb_start_row": 150000,
+    "learner_curated_path": "/content/pasqualina-1/data/learner_curated.jsonl",
+    "openrouter_url": "https://openrouter.ai/api/v1/chat/completions",
+    "teacher_gen_models": [
+      {
+        "id": "z-ai/glm-5.4",
+        "tag": "glm54",
+        "extra": {
+          "reasoning": {
+            "effort": "low"
+          },
+          "max_tokens": 2200
+        }
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "tag": "ds41f",
+        "extra": {
+          "reasoning": {
+            "effort": "none"
+          },
+          "max_tokens": 1400
+        }
+      }
+    ],
+    "critic_for_tag": {
+      "glm54": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "extra": {
+          "reasoning": {
+            "effort": "none"
+          },
+          "max_tokens": 900
+        }
+      },
+      "ds41f": {
+        "id": "qwen/qwen4-35b-a3b",
+        "extra": {
+          "reasoning": {
+            "effort": "none"
+          },
+          "max_tokens": 900
+        }
+      }
+    },
+    "openrouter_workers": 24,
+    "openrouter_items_per_call": 5,
+    "openrouter_critic_batch": 10,
+    "openrouter_max_usd": 18.0,
+    "base_tokenizer_id": "openbmb/MiniCPM5-1B-Base",
+    "base_tokenizer_revision": "777abd79fbb0d0d60c7c7b6d69d3f2c904b2f987",
+    "target_coedit_train": 13500,
+    "target_mg_gec_dirty": 11000,
+    "target_esl": 1900,
+    "target_clean_sent": 8000,
+    "target_clean_para": 4000,
+    "target_pt_bw_sent": 4500,
+    "target_pt_bw_para": 4500,
+    "target_teacher_calque_sent": 9000,
+    "target_teacher_calque_para": 7500,
+    "target_teacher_contrastive_clean": 5500,
+    "learner_repeat_factor": 2,
+    "out_dir": "/tmp/corpus_v2",
+    "cache_dir": "/tmp/corpus_v2_cache",
+    "cache_bucket_uri": "hf://buckets/marinarosa/pasqualina-1-1-checkpoints/corpus-v2-cache",
+    "hub_dataset_id": "marinarosa/pasqualina-1-1-corpus-v2",
+    "hub_dataset_private": true,
+    "push_to_hub": true,
+    "trackio_space_id": "marinarosa/llm-research-trackio"
+  }
+}

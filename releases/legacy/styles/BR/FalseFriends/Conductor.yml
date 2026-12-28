@@ -1,0 +1,12 @@
+# "condutor" -> "driver". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (condutor)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bconductor of the (car|truck|taxi|van|vehicle|motorcycle|bike)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bconductor\b', 'driver']

@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |the )?(diet|regime)'
+  - '(makes) (a |the )?(diet|regime)'
+  - '(made) (a |the )?(diet|regime)'
+  - '(making) (a |the )?(diet|regime)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |the )?(diet|regime)', 'Go on $2$3']
+    - [regex, '(?i)(make) (a |the )?(diet|regime)', 'go on $2$3']
+    - [regex, '(?i)(makes) (a |the )?(diet|regime)', 'goes on $2$3']
+    - [regex, '(?i)(made) (a |the )?(diet|regime)', 'went on $2$3']
+    - [regex, '(?i)(making) (a |the )?(diet|regime)', 'going on $2$3']

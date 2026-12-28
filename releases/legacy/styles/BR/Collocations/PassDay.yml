@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(pass) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)'
+  - '(passes) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)'
+  - '(passed) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)'
+  - '(passing) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)'
+action:
+  name: edit
+  params:
+    - [regex, '(Pass) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)', 'Spend $2$3']
+    - [regex, '(?i)(pass) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)', 'spend $2$3']
+    - [regex, '(?i)(passes) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)', 'spends $2$3']
+    - [regex, '(?i)(passed) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)', 'spent $2$3']
+    - [regex, '(?i)(passing) (the |my |our |a |some |much |a lot of )?(day|days|night|nights|weekend|weekends|holidays|holiday|vacation|vacations|summer|winter|week|weeks|month|months|year|years|afternoon|morning|evening|hours)', 'spending $2$3']

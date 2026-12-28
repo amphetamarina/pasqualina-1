@@ -1,0 +1,17 @@
+# Portuguese by-phrases (por exemplo, por outro lado, por este motivo) where
+# English uses for/on/at. Split out of Prepositions.yml. See docs/03.
+extends: substitution
+message: "Use '%s' rather than '%s' (the Portuguese preposition does not carry over)."
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  'by (example|instance)': 'for example'
+  'by the other side(?!\s+of\b)': 'on the other hand'
+  'by one side(?!\s+of\b)': 'on one hand'
+  'by (this|that|the same) (reason|motive)': 'for $1 reason'
+  'by (the )?(first|second|third|last) time': 'for the $2 time'
+  'by (the )?contrary': 'on the contrary'
+  '(to|by) the least': 'at least'
+  'of (sudden|repent)': 'suddenly'

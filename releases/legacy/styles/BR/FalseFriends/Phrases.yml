@@ -1,0 +1,14 @@
+# False-friend calques whose English fix is a rephrase (reorder, new verb),
+# so the message names the pattern instead of offering one replacement.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' is a Portuguese false-friend calque. English rephrases it: 'bring the meeting forward' (antecipar), 'admit the mistake' (assumir o erro), 'civil service exam' (concurso público), 'take the exam' (fazer o concurso), 'manufacture' (fabricar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(anticipate|anticipates|anticipated|anticipating) (the |a |our |my |your |their )?(meeting|date|deadline|delivery|payment|release|launch|trip|flight|schedule|appointment|exam|event|wedding|party|start|departure|return|vacation|holidays|election) (for|by|until)\b'
+  - '\b(assume|assumes|assumed|assuming) (the |my |your |his |her |their |our |an? )?(mistake|mistakes|error|errors)\b'
+  - '\b(federal |state |municipal |public |the |a |this |that )?(contest|contests) (of|for) (the )?(police|bank|court|ministry|city hall|state|federal government|government|army|navy|public service|civil service|teacher|teachers|judge|judges|prosecutor|attorney|auditor|analyst|technician)\b'
+  - '\b(do|does|did|doing|make|makes|made|making|study for|studying for|pass in|passed in|approved in) (a |the |this |that |my |his |her |their |public |federal |state )?(contest|contests)\b'
+  - '\b(fabricate|fabricates|fabricated|fabricating) (cars|vehicles|parts|products|goods|shoes|clothes|clothing|furniture|toys|tools|machines|equipment|components|devices|phones|computers|chips|steel|paper|glass|plastic|cement|food|drinks|beer|wine|medicine|medicines|drugs|vaccines|weapons|planes|ships|bikes|bicycles)\b'

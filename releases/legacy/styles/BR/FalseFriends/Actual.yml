@@ -1,0 +1,12 @@
+# "atual" -> "current". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (atual)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the|this|our|my|your|their|its) actual (version|situation|state|status|president|government|moment|scenario|price|prices|value|values|owner|job|position|address|number|phase|stage|level|rate|salary|boss|manager|team|system|model|design|plan|policy|law|rules|contract|project|schedule|context|market|conditions|location|balance|configuration|setup|code|release|build)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bactual\b', 'current']

@@ -1,0 +1,15 @@
+# "em vez de" -> instead of; Portuguese stacks a preposition after it.
+extends: existence
+message: "'%s' → English says '%s' (em vez de / apesar de)."
+level: warning
+ignorecase: true
+tokens:
+  - '(instead|rather) of to'
+  - '(despite|in spite) of to'
+  - '(instead|rather) to'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^(instead|rather) of to\b', '$1 of']
+    - [regex, '(?i)^(despite|in spite) of to\b', '$1']
+    - [regex, '(?i)^(instead|rather) to\b', '$1 of']

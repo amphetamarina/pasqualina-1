@@ -1,0 +1,14 @@
+# Questions without an auxiliary (Como você fala). Suggestion level. The
+# negated leading token anchors the Wh word to sentence start, so subordinate
+# clauses ("when she moved", "who I read") stay clean.
+extends: sequence
+message: "'%[2]s %[3]s %[4]s' is a question without an auxiliary; English adds do/does/did (What do you want?)."
+level: suggestion
+ignorecase: true
+tokens:
+  - pattern: '\w+'
+    negate: true
+  - pattern: 'What|Where|When|Why|How|Who|Which'
+  - tag: PRP
+  - tag: VBP|VBZ|VBD
+    target: true

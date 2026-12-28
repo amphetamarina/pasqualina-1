@@ -1,0 +1,11 @@
+# "sei nadar" -> "I know how to swim".
+extends: existence
+message: "'%s' → English says '%s' (sei nadar)."
+level: warning
+ignorecase: true
+tokens:
+  - '(I|you|we|they|he|she) (know|knows|knew) to (\w+)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\b(know|knows|knew) to\b', '$1 how to']

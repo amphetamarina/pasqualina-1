@@ -1,0 +1,22 @@
+# Portuguese "possibilidade de fazer" -> "possibility of doing": the noun
+# takes of + gerund, not a to-infinitive. One existence token per -ing
+# formation class plus an edit pipeline, instead of the seven stem-capture
+# substitution keys. Nouns that take a real English to-infinitive (question,
+# problem, point, intention, pleasure, honor, privilege, hope, idea) are
+# deliberately absent. See docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (possibilidade de fazer)."
+level: warning
+ignorecase: true
+tokens:
+  - '(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (do|be|go|see|find|work|study|learn|teach|travel|buy|sell|pay|grow|build|read|speak|talk|say|tell|ask|answer|help|start|finish|try|play|watch|listen|meet|know|understand|think|feel|want|need|avoid|fix|develop|join|stay|return|open|walk|fly|cook|eat|drink|sleep|rest|relax|train|succeed|fail|protect|search|design|test|check|verify|lead|follow|offer|deliver|send|accept|reject|allow|cancel|delay|wait|expect|book|order|spend|invest|earn|afford|connect|add|repeat|copy|print|upload|download|install|debug|program|deploy)'
+  - '(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (mak|hav|com|tak|giv|us|liv|los|chang|improv|creat|writ|continu|lov|lik|choos|decid|solv|reduc|increas|leav|mov|clos|driv|exercis|sav|participat|compet|explor|measur|compar|analyz|evaluat|describ|defin|organiz|manag|provid|receiv|refus|approv|postpon|prepar|schedul|reserv|wast|shar|remov|includ|replac|updat|configur|upgrad|cod|delet|arrang)e'
+  - '(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (stop|run|begin|plan|prefer|admit|commit|forget|drop|chat|shop|swim|sit|get|put|cut|hit|fit|win|dig|rob|jog|nod|beg|clap|slip|skip|trip|plug|drag|grab|rip|tap|ban|scan|trap|wrap|stir|spot|step|hop|refer|quit|set|let|hug)'
+  - '(possibility|possibilities|habit|habits|risk|risks|fear|fears|advantage|advantages|disadvantage|disadvantages|importance|necessity|purpose|cost|costs|experience|experiences|art|business) to (die|lie|tie)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bto (d|l|t)ie\b', 'of $1ying']
+    - [regex, '(?i)\bto (sto|ru|begi|pla|prefe|admi|commi|forge|dro|cha|sho|swi|si|ge|pu|cu|hi|fi|wi|di|ro|jo|no|be|cla|sli|ski|tri|plu|dra|gra|ri|ta|ba|sca|tra|wra|sti|spo|ste|ho|refe|qui|se|le|hu)(p|n|t|m|r|g|b|d)\b', 'of $1$2$2ing']
+    - [regex, '(?i)\bto (mak|hav|com|tak|giv|us|liv|los|chang|improv|creat|writ|continu|lov|lik|choos|decid|solv|reduc|increas|leav|mov|clos|driv|exercis|sav|participat|compet|explor|measur|compar|analyz|evaluat|describ|defin|organiz|manag|provid|receiv|refus|approv|postpon|prepar|schedul|reserv|wast|shar|remov|includ|replac|updat|configur|upgrad|cod|delet|arrang)e\b', 'of $1ing']
+    - [regex, '(?i)\bto (do|be|go|see|find|work|study|learn|teach|travel|buy|sell|pay|grow|build|read|speak|talk|say|tell|ask|answer|help|start|finish|try|play|watch|listen|meet|know|understand|think|feel|want|need|avoid|fix|develop|join|stay|return|open|walk|fly|cook|eat|drink|sleep|rest|relax|train|succeed|fail|protect|search|design|test|check|verify|lead|follow|offer|deliver|send|accept|reject|allow|cancel|delay|wait|expect|book|order|spend|invest|earn|afford|connect|add|repeat|copy|print|upload|download|install|debug|program|deploy)\b', 'of $1ing']

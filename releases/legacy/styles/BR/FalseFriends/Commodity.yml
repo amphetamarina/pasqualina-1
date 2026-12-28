@@ -1,0 +1,12 @@
+# "comodidade" -> "convenience". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (comodidade)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(for|to) (your|his|her|their|our|my|the customer''s|the client''s|the user''s) commodity\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bcommodity\b', 'convenience']

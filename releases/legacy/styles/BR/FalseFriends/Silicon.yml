@@ -1,0 +1,12 @@
+# "silicone" -> "silicone" (silicon = the element). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (silicone)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bsilicon (implant|implants|breast|breasts|prosthesis|surgery|injection|injections|filler|fillers|case|cases|cover|covers|mold|molds|mould|moulds|baking|spatula|sealant|gel|band|bands|lid|lids|mat|mats|ring|rings|tray|trays|pad|pads|mask|masks|strap|straps|tube|tubing|hose|hoses|rubber|toy|toys|doll|dolls|glue|caulk|grease|oil|spray|coating|bracelet|bracelets|watch|watchband|phone case|keyboard|keyboards|bag|bags)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bsilicon\b', 'silicone']

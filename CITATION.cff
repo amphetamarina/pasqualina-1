@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Pasqualina: Minimal-Edit L2 English GEC for L1 Brazilian Portuguese Writers"
+message: "If you use the Pasqualina model family (b2, 1.0, 1.1, or 1.2), its evaluation suites, or its training code, please cite this work."
+type: software
+authors:
+  - family-names: Rosa
+    given-names: Marina
+repository-code: "https://github.com/amphetamarina/pasqualina-1"
+url: "https://huggingface.co/marinarosa"
+license: Apache-2.0
+year: 2026
+keywords:
+  - grammatical-error-correction
+  - gec
+  - minimal-edit
+  - l2-english
+  - l1-brazilian-portuguese
+  - token-loss-masking
+  - weight-interpolation

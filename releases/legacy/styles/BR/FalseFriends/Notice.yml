@@ -1,0 +1,13 @@
+# "notícia" -> "news". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (notícia)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(good|bad|great|sad|terrible|excellent|wonderful|latest|breaking|some|any|no) (notice|notices)( about| of| from| that| on)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bnotices\b', 'news']
+    - [regex, '(?i)\bnotice\b', 'news']

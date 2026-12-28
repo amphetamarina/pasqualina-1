@@ -1,0 +1,12 @@
+# "porta" -> "door" (not "port"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (porta)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(open|opens|opened|opening|close|closes|closed|closing|lock|locks|locked|locking|unlock|unlocked|knock|knocks|knocked|knocking|kick|kicked|slam|slammed|shut|paint|painted|fix|fixed|broke|break|broken|the front|the back|the kitchen|the bathroom|the bedroom|the car|the garage|the fridge|the main|the wooden|the glass|the sliding|the automatic|the entrance|the exit) (the )?(port|ports)\b(?! (of|number|numbers|forwarding|scan|\d))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bport(s?)\b', 'door$1']

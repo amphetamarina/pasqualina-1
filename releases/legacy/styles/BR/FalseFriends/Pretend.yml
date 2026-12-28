@@ -1,0 +1,15 @@
+# "pretender" -> "intend". Tense-preserving. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (pretender)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(pretend|pretends|pretended|pretending) to (go|do|make|study|work|travel|buy|start|finish|learn|visit|write|send|apply|move|change|stay|leave|take|get|open|build|create|use|read|watch|see|call|talk|speak|ask|try|sell|pay|come|return|continue|stop|begin|become|spend|marry|hire|launch|release)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^pretending\b', 'intending']
+    - [regex, '(?i)^pretended\b', 'intended']
+    - [regex, '(?i)^pretends\b', 'intends']
+    - [regex, '(?i)^pretend\b', 'intend']

@@ -1,0 +1,18 @@
+# "atrasado / atraso" -> "late / delay" (not "retarded / retard"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (atrasado / atraso)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(am|is|are|was|were|be|being|been|got|get|gets|getting|arrived|arrive|arrives|arriving|will be|going to be|gonna be|always|so|very|really|too|a bit|a little|kind of|\d+ minutes|\d+ hours|\d+ min|five minutes|ten minutes|half an hour|an hour) (\w+ )?retarded\b'
+  - '\b(the |a |an |our |their |my |your |his |her |some |big |small |long |short |slight |\d+-minute |\d+ minute |\d+-hour |\d+ hour |flight |train |bus |delivery |payment |project |schedule |shipping |order )?(retard|retards) (of|in|on|with|for|at|to|from|because|due|caused|was|is|will|has|had|have)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Retarded\b', 'Late']
+    - [regex, '^Retards\b', 'Delays']
+    - [regex, '^Retard\b', 'Delay']
+    - [regex, '(?i)\bretarded\b', 'late']
+    - [regex, '(?i)\bretards\b', 'delays']
+    - [regex, '(?i)\bretard\b', 'delay']

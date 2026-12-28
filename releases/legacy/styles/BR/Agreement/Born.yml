@@ -1,0 +1,13 @@
+# Portuguese "nasci" is built with have in the calque; English uses be born.
+extends: existence
+message: "'%s' → English says '%s' (nasci)."
+level: warning
+ignorecase: true
+tokens:
+  - '(I|he|she) (have|has|had) born'
+  - '(you|we|they) have born'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^(I|he|she) (?:have|has|had) born\b', '$1 was born']
+    - [regex, '(?i)^(you|we|they) have born\b', '$1 were born']

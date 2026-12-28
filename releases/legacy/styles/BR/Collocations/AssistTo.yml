@@ -1,0 +1,19 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(assist) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )'
+  - '(assists) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )'
+  - '(assisted) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )'
+  - '(assisting) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)(assist) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )', 'attend $2']
+    - [regex, '(?i)(assists) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )', 'attends $2']
+    - [regex, '(?i)(assisted) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )', 'attended $2']
+    - [regex, '(?i)(assisting) to (a |an |the |this |that |my |your |his |her |their |our |some |many |every |all the |each )', 'attending $2']

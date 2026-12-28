@@ -1,0 +1,13 @@
+# "notebook" -> "laptop". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (notebook)."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(a |the |my |our |their |his |her |your |new |old |cheap |good |fast |slow |broken |gaming |work |company |school |dell |lenovo |hp |acer |asus |samsung |apple )?(notebook|notebooks) (computer|computers|with \d+ ?gb|with \d+ ?ram|with an? (intel|amd|ryzen|core|i\d|m\d)|battery|batteries|charger|chargers|screen|screens|keyboard|keyboards|is slow|is fast|is broken|crashed|froze|died|turns on|turn on|turned on|won''t turn on|boots|booted|doesn''t boot|processor|processors|ram|ssd|hd|hdd|memory|graphics|gpu|cpu|windows|linux|ubuntu|macos)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bnotebooks\b', 'laptops']
+    - [regex, '(?i)\bnotebook\b', 'laptop']

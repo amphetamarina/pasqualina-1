@@ -1,0 +1,13 @@
+# "processo" (judicial) -> "lawsuit" / "case". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (processo)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(open|opened|opening|file|filed|filing|enter|entered|entering|move|moved|moving|start|started|starting|win|won|winning|lose|lost|losing|face|faced|facing|respond to|responded to|answer|answered|have|has|had|there is|there''s|there are|there was|a|an|the|this|that|my|your|his|her|their|our|another|new|ongoing|pending|labor|labour|civil|criminal|judicial|legal|court|divorce|custody|inheritance|tax|consumer|medical|malpractice|discrimination|harassment|defamation|fraud|corruption) (\w+ )?(process|processes) (against|versus|vs\.?|in the court|in court|in the justice|in justice|at the court|with the justice|for damages|for compensation|for defamation|for harassment|for discrimination|for fraud|for corruption|was filed|were filed|is pending|are pending|was dismissed|was won|was lost|is running|is ongoing)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bprocesses\b', 'lawsuits']
+    - [regex, '(?i)\bprocess\b', 'lawsuit']

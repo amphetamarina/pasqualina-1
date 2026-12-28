@@ -1,0 +1,15 @@
+# Portuguese "na última semana" keeps the article; English says "last week".
+extends: existence
+message: "'%s' → English says '%s' (na última semana)."
+level: warning
+ignorecase: true
+tokens:
+  - '(in|on|at|during) the (last|next|coming|previous) (week|month|year|weekend|semester|summer|winter|spring|autumn|fall|monday|tuesday|wednesday|thursday|friday|saturday|sunday|time|christmas|easter|carnival|holiday|holidays|vacation|vacations)(?!\s+of\b)'
+action:
+  name: edit
+  params:
+    - [regex, '^(In|On|At|During) the last\b', 'Last']
+    - [regex, '^(In|On|At|During) the next\b', 'Next']
+    - [regex, '^(In|On|At|During) the coming\b', 'Coming']
+    - [regex, '^(In|On|At|During) the previous\b', 'Previous']
+    - [regex, '(?i)^(in|on|at|during) the ', '']

@@ -1,0 +1,13 @@
+# "recordar" -> "remember" (not "record"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (recordar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(i|we|they|you) (don''t|do not|didn''t|did not|can''t|cannot|couldn''t|could not|never|still don''t|still do not|really don''t|really do not) record (what|why|how|when|where|who|which|the name|the day|the date|the time|the place|his name|her name|their name|your name|my password|the password|it well|anything about|much about|exactly)\b'
+  - '\b(he|she) (doesn''t|does not|didn''t|did not|can''t|cannot|couldn''t|could not|never|still doesn''t|still does not) record (what|why|how|when|where|who|which|the name|the day|the date|the time|the place|his name|her name|their name|your name|my name|the password|it well|anything about|much about|exactly)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\brecord\b', 'remember']

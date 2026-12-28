@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)'
+  - '(makes) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)'
+  - '(made) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)'
+  - '(making) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)', 'Do $2$3']
+    - [regex, '(?i)(make) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)', 'do $2$3']
+    - [regex, '(?i)(makes) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)', 'does $2$3']
+    - [regex, '(?i)(made) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)', 'did $2$3']
+    - [regex, '(?i)(making) (a |the |my |your |his |her |their |our |some |the same |another |any |much |so much |too much |a lot of |lots of |all the |all my )?(homework|housework)', 'doing $2$3']

@@ -1,0 +1,15 @@
+# Portuguese puts the adjective after the noun ("o carro vermelho"). The noun
+# comes from POS; the adjective list stays explicit because the tagger also
+# labels verbs JJ. Resultatives (keep the house clean) are real English, so a
+# negated resultative verb leads the sequence.
+extends: sequence
+message: "'%[2]s %[3]s' follows Portuguese word order; English says '%[3]s %[2]s' (the red car)."
+level: suggestion
+ignorecase: true
+tokens:
+  - pattern: 'keep|keeps|kept|keeping|leave|leaves|left|leaving|make|makes|made|making|paint|paints|painted|painting|get|gets|got|getting|find|finds|found|finding|want|wants|wanted|wanting|consider|considers|considered|considering|turn|turns|turned|turning|wash|washes|washed|washing|cut|cuts|cutting|dye|dyes|dyed|dyeing|set|sets|setting|hold|holds|held|holding|push|pushes|pushed|pushing|drive|drives|drove|driving'
+    negate: true
+  - pattern: 'the|a|an|this|that|these|those|my|your|his|her|their|our'
+  - tag: NN|NNS
+  - pattern: 'red|blue|green|yellow|black|white|gray|grey|brown|pink|purple|orange|golden|silver|dark|light|big|small|little|large|huge|tiny|old|new|beautiful|ugly|cheap|expensive|fast|slow|long|short|tall|narrow|round|square|flat|hot|cold|warm|clean|dirty|empty|full|heavy|wooden|plastic|metal|leather|cotton|silk|striped|dotted|checked|plain|fancy'
+    target: true

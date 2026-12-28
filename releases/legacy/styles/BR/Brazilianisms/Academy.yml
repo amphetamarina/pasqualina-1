@@ -1,0 +1,15 @@
+# "academia" -> "gym". Anchors on the Brazilianism's adjective/preposition
+# before the noun, so "the police academy" (the = anchor, police = not a noun
+# slot any more) stays clean. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (academia)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(go|goes|went|going|to|at|in|from|near|next to|close to|in front of|behind|the|a|an|my|your|his|her|their|our|new|old|good|bad|great|cheap|expensive|nearest|closest|local|neighborhood|neighbourhood|24-hour|24h|women''s|crossfit|boxing|pilates|yoga|dance|jiu-jitsu|judo|karate|muay thai|swimming|climbing|bodybuilding|fitness|smart fit|smartfit|bluefit|bio ritmo|bodytech) (academy|academies)\b(?! (award|awards|of|for|member|members|membership|graduate|graduates|student|students|teacher|teachers|professor|professors|program|programme|course|courses|class|classes|lecture|lectures|school|schools|preparatory|prep|military|naval|air force|police|fire|coast guard|and|or))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bacademies\b', 'gyms']
+    - [regex, '(?i)\bacademy\b', 'gym']

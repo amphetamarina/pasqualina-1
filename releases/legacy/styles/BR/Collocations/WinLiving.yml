@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(win) (my |your |his |her |their |our |the )?(living|life)'
+  - '(wins) (my |your |his |her |their |our |the )?(living|life)'
+  - '(won) (my |your |his |her |their |our |the )?(living|life)'
+  - '(winning) (my |your |his |her |their |our |the )?(living|life)'
+action:
+  name: edit
+  params:
+    - [regex, '(Win) (my |your |his |her |their |our |the )?(living|life)', 'Make a living']
+    - [regex, '(?i)(win) (my |your |his |her |their |our |the )?(living|life)', 'make a living']
+    - [regex, '(?i)(wins) (my |your |his |her |their |our |the )?(living|life)', 'makes a living']
+    - [regex, '(?i)(won) (my |your |his |her |their |our |the )?(living|life)', 'made a living']
+    - [regex, '(?i)(winning) (my |your |his |her |their |our |the )?(living|life)', 'making a living']

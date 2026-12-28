@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(lose) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)'
+  - '(loses) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)'
+  - '(lost) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)'
+  - '(losing) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)'
+action:
+  name: edit
+  params:
+    - [regex, '(Lose) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)', 'Waste $2']
+    - [regex, '(?i)(lose) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)', 'waste $2']
+    - [regex, '(?i)(loses) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)', 'wastes $2']
+    - [regex, '(?i)(lost) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)', 'wasted $2']
+    - [regex, '(?i)(losing) (my time|your time|his time|her time|their time|our time|so much time|too much time|a lot of time|lots of time|much time|more time|precious time|valuable time|the whole day|the whole morning|the whole afternoon|the whole night|the whole week|hours|days|weeks|months|years)', 'wasting $2']

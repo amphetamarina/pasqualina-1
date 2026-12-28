@@ -1,0 +1,14 @@
+# "jarra" -> "pitcher" / "jug" (not "jar"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (jarra)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(a |the |one |two |some |another )?jars? (of|with|full of) (water|juice|milk|beer|wine|lemonade|iced tea|coffee|soda)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Jars\b', 'Pitchers']
+    - [regex, '^Jar\b', 'Pitcher']
+    - [regex, '(?i)\bjar(s?)\b', 'pitcher$1']

@@ -1,0 +1,15 @@
+# "torcer" -> "root for" / "support" / "cheer for". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (torcer)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(I|we|you|they|he|she|everyone|everybody|people|fans|the fans|the crowd|the whole country|the whole stadium|my family|my friends|my parents|my dad|my mom|my brother|my sister|brazilians|the brazilians|all brazilians|most brazilians|who|those who|anyone who|everyone who|people who|fans who|kids who) (\w+ )?(twist|twists|twisted|twisting) (for|against|to)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\btwisting\b', 'rooting']
+    - [regex, '(?i)\btwisted\b', 'rooted']
+    - [regex, '(?i)\btwists\b', 'roots']
+    - [regex, '(?i)\btwist\b', 'root']

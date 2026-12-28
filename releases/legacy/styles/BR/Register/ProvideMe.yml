@@ -1,0 +1,16 @@
+# "fornecer" -> "give" (provide me some X). Suggestion level; "provide me with
+# some feedback" is real English and stays clean. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (fornecer)."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(provide|provides|provided|providing) (me|us|him|her|them|you) (some|a|an|the|more|any|your)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^providing\b', 'giving']
+    - [regex, '(?i)^provided\b', 'gave']
+    - [regex, '(?i)^provides\b', 'gives']
+    - [regex, '(?i)^provide\b', 'give']

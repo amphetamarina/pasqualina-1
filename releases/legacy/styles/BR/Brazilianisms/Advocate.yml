@@ -1,0 +1,14 @@
+# "advogado" -> "lawyer" / "attorney". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (advogado)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(hire|hired|hiring|call|called|calling|talk to|talked to|consult|consulted|need|needed|find|found|looking for|look for|get|got|see|saw|meet|met|pay|paid|ask|asked|be|become|became|am|is|are|was|were|work as|works as|worked as|study to be|studying to be|want to be|wanted to be) (an? |the |my |your |his |her |their |our |a good |a great |an expensive |a cheap |a famous |an experienced |a young |a labor |a labour |a criminal |a civil |a family |a divorce |a tax |a corporate |a business |a real estate |an immigration |a defense |a defence |a public |a private )?(advocate|advocates)\b(?! (for|of|against|that|this|these|those|the|a|an|his|her|their|our|my|your|its|policies|policy|reform|reforms|change|changes|rights|justice|peace|equality|freedom|democracy|animal|animals|children|women|patients|consumer|consumers|human|environmental|social|climate|health|mental|education|voting|gun|immigration|refugee|refugees|homeless|disability|veteran|veterans|victim|victims|survivor|survivors|community|and|or))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\badvocates\b', 'lawyers']
+    - [regex, '(?i)\badvocate\b', 'lawyer']
+    - [regex, '(?i)\ban lawyer\b', 'a lawyer']

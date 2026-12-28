@@ -1,0 +1,12 @@
+# "estado" (de São Paulo) -> "state". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (estado)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the |in the |from the |to the |of the )?estate of (são paulo|rio|rio de janeiro|minas|minas gerais|bahia|paraná|santa catarina|rio grande do sul|pernambuco|ceará|goiás|espírito santo|pará|amazonas|maranhão|mato grosso|mato grosso do sul|paraíba|alagoas|sergipe|piauí|rondônia|acre|amapá|roraima|tocantins|distrito federal|new york|california|texas|florida)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bestate\b', 'state']

@@ -1,0 +1,12 @@
+# Portuguese keeps the article with country names ("no Brasil"); English does
+# not for most of them.
+extends: existence
+message: "'%s' → English says '%s' (o Brasil)."
+level: warning
+ignorecase: true
+tokens:
+  - '(in|to|from|of|about|visit|visited|visiting|love|loves|loved|live in|lives in|lived in|living in|go to|went to|going to|come from|came from|comes from|arrive in|arrived in|move to|moved to|back to|return to|returned to|travel to|traveled to|travelled to|left|leave|leaving) the (brazil|portugal|france|germany|italy|spain|argentina|chile|uruguay|paraguay|bolivia|peru|colombia|venezuela|mexico|canada|japan|china|india|russia|england|scotland|ireland|wales|europe|africa|asia|america|latin america|south america|north america|oceania|australia|angola|mozambique|cape verde)(?!\s+of\b)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bthe (?=(?:brazil|portugal|france|germany|italy|spain|argentina|chile|uruguay|paraguay|bolivia|peru|colombia|venezuela|mexico|canada|japan|china|india|russia|england|scotland|ireland|wales|europe|africa|asia|america|latin america|south america|north america|oceania|australia|angola|mozambique|cape verde)\b)', '']

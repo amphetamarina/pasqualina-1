@@ -1,0 +1,12 @@
+# "argumento" -> "plot". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (argumento)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bargument of the (movie|film|series|show|play|episode|game|documentary)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bargument\b', 'plot']

@@ -1,0 +1,9 @@
+# Portuguese "a polícia é" is singular; English "police" takes a plural verb.
+extends: sequence
+message: "'the police %[2]s' is singular; English uses the plural verb (the police are/have/do)."
+level: warning
+ignorecase: true
+tokens:
+  - pattern: police
+  - tag: VBZ
+    target: true

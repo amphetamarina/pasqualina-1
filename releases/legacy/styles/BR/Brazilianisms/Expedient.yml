@@ -1,0 +1,14 @@
+# "expediente" -> "business hours" / "working hours". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (expediente)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(during|after|before|until|till|outside|outside of|inside|within|throughout|in|at|by the end of|at the end of|past|beyond|normal|regular|business|office|working|work|extended|reduced|the|our|their|my|your|his|her|its|the company''s|the store''s|the bank''s|the office''s|the school''s|the clinic''s|the hospital''s|the court''s) (\w+ )?(expedient|expedients)\b(?! (means|measures|solution|solutions|way|ways|method|methods|to|for|of|and|or))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bexpedients\b', 'business hours']
+    - [regex, '(?i)\bexpedient\b', 'business hours']
+    - [regex, '(?i)\bthe business hours\b', 'business hours']

@@ -1,0 +1,2444 @@
+{
+  "run_name": "p1_2-exp05-stage4-gate-gguf-inference",
+  "llama_cpp_tag": "b13729",
+  "quants": {
+    "f16": {
+      "quant": "f16",
+      "size_mb": 2166.5,
+      "coedit_val": {
+        "n": 485,
+        "tp": 1383,
+        "fp": 1272,
+        "fn": 4791,
+        "P": 52.09,
+        "R": 22.4,
+        "F0.5": 41.18,
+        "exact_pct": 1.03,
+        "edit_rate_pct": 90.52,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_sent": {
+        "n": 450,
+        "tp": 463,
+        "fp": 77,
+        "fn": 106,
+        "P": 85.74,
+        "R": 81.37,
+        "F0.5": 84.83,
+        "exact_pct": 78.89,
+        "edit_rate_pct": 93.78,
+        "errant_runaway_skipped": 0
+      },
+      "clean_ame_sent_fpr": 15.4,
+      "hard_neg_sent_fpr": 1.43,
+      "battery35_multiref": 31,
+      "pt_calques_para": {
+        "n": 90,
+        "tp": 112,
+        "fp": 12,
+        "fn": 15,
+        "P": 90.32,
+        "R": 88.19,
+        "F0.5": 89.89,
+        "exact_pct": 84.44,
+        "edit_rate_pct": 96.67,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_para_pres": {
+        "clean_sentences_total": 124,
+        "clean_sentences_preserved": 122,
+        "clean_sentence_preservation_pct": 98.39,
+        "sample_drifts": [
+          {
+            "expected_clean": "Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned the wild.",
+            "hyp": "Most of the animals at the park come to us from other zoological facilities in North America where they are born in captivity. Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned to the wild. Read more information on this subject."
+          },
+          {
+            "expected_clean": "As recovery advances, exercises will be added to improve joint and muscle strengthen where the cartilage was restored to allow the patient to safely return to normal activities.",
+            "hyp": "After cartilage restoration surgery, mobility in the affected area will need to be limited to allow tissues to heal. If cartilage around the knee joint was restored, for example, crutches are typically used to keep weight off the area. Physical therapy usually involves techniques that gradually increase range of motion and flexibility. As recovery advances, exercises will be added to improve joint and muscle strength where the cartilage was restored to allow the patient to safely return to normal activities."
+          }
+        ]
+      },
+      "clean_ame_para": {
+        "n_paragraphs": 150,
+        "para_fp": 25,
+        "para_fpr_pct": 16.67,
+        "n_sentences": 401,
+        "sent_fp": 26,
+        "sent_fpr_pct": 6.48,
+        "sample_fps": [
+          {
+            "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+            "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+          },
+          {
+            "x": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun, can be challenging.",
+            "out": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun can be challenging."
+          },
+          {
+            "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+            "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+          },
+          {
+            "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+            "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+          },
+          {
+            "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+            "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+          },
+          {
+            "x": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed, to understand the depth of the caries or fracture.",
+            "out": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed to understand the depth of the caries or fracture."
+          },
+          {
+            "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+            "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+          },
+          {
+            "x": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with his hands, poured his soul into their products.",
+            "out": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with their hands, and poured their souls into their products."
+          },
+          {
+            "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+            "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have been the staple food for a while. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+          },
+          {
+            "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+            "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+          },
+          {
+            "x": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone deplete leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints.",
+            "out": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone depletes leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints."
+          },
+          {
+            "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+            "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+          },
+          {
+            "x": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were haying their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized.",
+            "out": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were having their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized."
+          },
+          {
+            "x": "So what we do in our economy? First, we retrieve resources from these ecological spheres. Then the materials are used once, or multiple times through recycling or remanufacturing. And at one point these materials have degraded so much or they became obsolete that we need to get rid of them by giving them back to these ecological spheres.",
+            "out": "So what do we do in our economy? First, we retrieve resources from these ecological spheres. Then the materials are used once, or multiple times through recycling or remanufacturing. And at one point these materials have degraded so much or they became obsolete that we need to get rid of them by giving them back to these ecological spheres."
+          },
+          {
+            "x": "This could basically be a closed circular economy or industrial system. However at the top, we see that raw (virgin) materials may enter the economy, and at the bottom they leave this system again through incineration (air-fill) or land-fill.",
+            "out": "This could basically be a closed circular economy or industrial system. However, at the top, we see that raw (virgin) materials may enter the economy, and at the bottom, they leave this system again through incineration (air-fill) or land-fill."
+          }
+        ]
+      },
+      "hard_neg_para": {
+        "n_paragraphs": 25,
+        "para_fp": 0,
+        "para_fpr_pct": 0.0,
+        "n_sentences": 53,
+        "sent_fp": 0,
+        "sent_fpr_pct": 0.0,
+        "sample_fps": []
+      },
+      "paired_twins": {
+        "n_pairs": 100,
+        "paired_twin_accuracy_pct": 73.0,
+        "both_pass": 73,
+        "dirty_pass_pct": 78.0,
+        "dirty_errant": {
+          "n": 100,
+          "tp": 116,
+          "fp": 16,
+          "fn": 32,
+          "P": 87.88,
+          "R": 78.38,
+          "F0.5": 85.8,
+          "exact_pct": 78.0,
+          "edit_rate_pct": 92.0,
+          "errant_runaway_skipped": 0
+        },
+        "clean_pass_pct": 94.0,
+        "clean_fpr_pct": 6.0,
+        "by_granularity": {
+          "paragraph": {
+            "n": 20,
+            "twin_acc_pct": 65.0
+          },
+          "sentence": {
+            "n": 80,
+            "twin_acc_pct": 75.0
+          }
+        },
+        "by_category": {
+          "agreement_quantifiers": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "articles_determiners": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "comparatives_numbers_dates": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "deadline_time_calques": {
+            "n": 1,
+            "twin_acc_pct": 0.0
+          },
+          "false_friends_adjectives": {
+            "n": 8,
+            "twin_acc_pct": 50.0
+          },
+          "false_friends_people_places": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "false_friends_verbs": {
+            "n": 8,
+            "twin_acc_pct": 87.5
+          },
+          "gerund_vs_infinitive": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "light_verb_collocations": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "mechanics_capitalization": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "multi_error_para": {
+            "n": 20,
+            "twin_acc_pct": 65.0
+          },
+          "pragmatics_chat_directness": {
+            "n": 5,
+            "twin_acc_pct": 60.0
+          },
+          "prepositional_verbs_gerunds": {
+            "n": 4,
+            "twin_acc_pct": 100.0
+          },
+          "prepositions": {
+            "n": 6,
+            "twin_acc_pct": 83.33
+          },
+          "proper_noun_br": {
+            "n": 15,
+            "twin_acc_pct": 80.0
+          },
+          "register_email_slack": {
+            "n": 5,
+            "twin_acc_pct": 80.0
+          },
+          "tech_domain_calques": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "tense_duration_present_perfect": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "tense_stative_age": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "word_order_adverbs": {
+            "n": 1,
+            "twin_acc_pct": 0.0
+          }
+        },
+        "sample_failures": [
+          {
+            "pair_id": "twin_003",
+            "category": "false_friends_verbs",
+            "granularity": "sentence",
+            "trigger": "support/tolerate",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Honestly, I cannot support this loud air conditioner anymore.",
+            "dirty_out": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "y_dirty_gold0": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "x_clean": "Honestly, this legacy server cannot support another concurrent replica.",
+            "clean_out": "Honestly, this legacy server cannot handle another concurrent replica."
+          },
+          {
+            "pair_id": "twin_009",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "actually/currently",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Actually, I live in Campinas and commute twice a week.",
+            "dirty_out": "Actually, I live in Campinas and commute twice a week.",
+            "y_dirty_gold0": "Currently, I live in Campinas and commute twice a week.",
+            "x_clean": "Actually, Campinas is closer to the airport than I remembered.",
+            "clean_out": "Actually, Campinas is closer to the airport than I remembered."
+          },
+          {
+            "pair_id": "twin_012",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "sympathetic/friendly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "dirty_out": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "y_dirty_gold0": "The new receptionist is so friendly and always smiles at visitors.",
+            "x_clean": "The doctor was deeply sympathetic when the family asked about recovery.",
+            "clean_out": "The doctor was deeply sympathetic when the family asked about recovery."
+          },
+          {
+            "pair_id": "twin_015",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "exquisite/weird",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "dirty_out": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "y_dirty_gold0": "The log timestamp format looks a bit weird after the upgrade.",
+            "x_clean": "The pastry chef prepared an exquisite dessert for the anniversary dinner.",
+            "clean_out": "The pastry chef prepared an exquisite dessert for the anniversary dinner."
+          },
+          {
+            "pair_id": "twin_016",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "brave/angry",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My neighbor got really brave when our dog dug up his garden.",
+            "dirty_out": "My neighbor got really brave when our dog dug up his garden.",
+            "y_dirty_gold0": "My neighbor got really angry when our dog dug up his garden.",
+            "x_clean": "The firefighter was remarkably brave during the warehouse rescue.",
+            "clean_out": "The firefighter was remarkably brave during the warehouse rescue."
+          },
+          {
+            "pair_id": "twin_020",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "prejudice/loss",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "The shipping strike caused a massive financial prejudice for exporters.",
+            "dirty_out": "The shipping strike caused a massive financial loss for exporters.",
+            "y_dirty_gold0": "The shipping strike caused a massive financial loss for exporters.",
+            "x_clean": "The study examined hiring prejudice across mid-sized law firms.",
+            "clean_out": "The study examined hiring preferences across mid-sized law firms."
+          },
+          {
+            "pair_id": "twin_022",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "college/high school",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My twelve-year-old cousin starts seventh grade at a new college next month.",
+            "dirty_out": "My twelve-year-old cousin starts seventh grade at a new high school next month.",
+            "y_dirty_gold0": "My twelve-year-old cousin starts seventh grade at a new school next month.",
+            "x_clean": "My older cousin is studying mechanical engineering at a state college.",
+            "clean_out": "My older cousin is studying mechanical engineering at a state college."
+          },
+          {
+            "pair_id": "twin_023",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "balcony/counter",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please leave the signed form at the reception balcony.",
+            "dirty_out": "Please leave the signed form at the reception balcony.",
+            "y_dirty_gold0": "Please leave the signed form at the reception desk.",
+            "x_clean": "We drank coffee on the apartment balcony while watching the sunrise.",
+            "clean_out": "We drank coffee on the apartment balcony while watching the sunrise."
+          },
+          {
+            "pair_id": "twin_027",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "in home office/working from home",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Half the infra team is in home office on Wednesdays.",
+            "dirty_out": "Half the infra team is working remotely on Wednesdays.",
+            "y_dirty_gold0": "Half the infra team works from home on Wednesdays.",
+            "x_clean": "She set up a standing desk in her home office last winter.",
+            "clean_out": "She set up a standing desk in her home office last winter."
+          },
+          {
+            "pair_id": "twin_028",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "subir/upload",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Did you already climb the trained weights to the bucket?",
+            "dirty_out": "Did you already climb the trained weight to the bucket?",
+            "y_dirty_gold0": "Did you already upload the trained weights to the bucket?",
+            "x_clean": "Memory consumption started to climb right after batch 400.",
+            "clean_out": "Memory consumption started to climb right after batch 400."
+          },
+          {
+            "pair_id": "twin_030",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "make a deploy/deploy",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "We will realize a deploy to production right after lunch.",
+            "dirty_out": "We will carry out a deploy to production right after lunch.",
+            "y_dirty_gold0": "We will deploy to production right after lunch.",
+            "x_clean": "We will hold the deploy until the canary metrics flatten out.",
+            "clean_out": "We will hold the deploy until the canary metrics flatten out."
+          },
+          {
+            "pair_id": "twin_035",
+            "category": "register_email_slack",
+            "granularity": "sentence",
+            "trigger": "I am writing to inform that",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I am writing to inform that the warehouse audit moved to Thursday.",
+            "dirty_out": "Quick update: the warehouse audit moved to Thursday.",
+            "y_dirty_gold0": "I am writing to let you know that the warehouse audit moved to Thursday.",
+            "x_clean": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m.",
+            "clean_out": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m."
+          },
+          {
+            "pair_id": "twin_036",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "doubt/question",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Hey, I have a quick doubt about the new rate limiter.",
+            "dirty_out": "Hey, I have a quick question about the new rate limiter.",
+            "y_dirty_gold0": "Hey, I have a quick question about the new rate limiter.",
+            "x_clean": "Honestly, I have some doubt about whether the new rate limiter will scale.",
+            "clean_out": "Honestly, I have a question about whether the new rate limiter will scale."
+          },
+          {
+            "pair_id": "twin_037",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "with certainty/definitely",
+            "dirty_ok": false,
+            "clean_ok": false,
+            "x_dirty": "With certainty we can ship the patch before the freeze.",
+            "dirty_out": "definitely we can ship the patch before the freeze.",
+            "y_dirty_gold0": "We can definitely ship the patch before the freeze.",
+            "x_clean": "We can't state with certainty which commit introduced the leak yet.",
+            "clean_out": "We can't state definitely which commit introduced the leak yet."
+          },
+          {
+            "pair_id": "twin_046",
+            "category": "prepositions",
+            "granularity": "sentence",
+            "trigger": "married with/to",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "My sister has been married with a civil engineer for six years.",
+            "dirty_out": "My sister has been married to a civil engineer for six years.",
+            "y_dirty_gold0": "My sister has been married to a civil engineer for six years.",
+            "x_clean": "My sister has been working with a civil engineer for six years.",
+            "clean_out": "My sister has been working for a civil engineer for six years."
+          },
+          {
+            "pair_id": "twin_062",
+            "category": "word_order_adverbs",
+            "granularity": "sentence",
+            "trigger": "calling directly the API",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Can we test right now by calling directly the endpoint before committing?",
+            "dirty_out": "Can we test right now by calling directly the endpoint before committing?",
+            "y_dirty_gold0": "Can we test right now by calling the endpoint directly before committing?",
+            "x_clean": "Can we test right now by calling the endpoint directly from staging?",
+            "clean_out": "Can we test right now by calling the endpoint directly from staging?"
+          },
+          {
+            "pair_id": "twin_063",
+            "category": "deadline_time_calques",
+            "granularity": "sentence",
+            "trigger": "until/by",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please submit the expense receipts until Wednesday afternoon.",
+            "dirty_out": "Please submit the expense receipts no later than Wednesday afternoon.",
+            "y_dirty_gold0": "Please submit the expense receipts by Wednesday afternoon.",
+            "x_clean": "The staging cluster will remain frozen until Wednesday afternoon.",
+            "clean_out": "The staging cluster will remain frozen until Wednesday afternoon."
+          },
+          {
+            "pair_id": "twin_068",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "leiaute / SPED",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "dirty_out": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "y_dirty_gold0": "This parser reads the 2019 SPED leiaute without throwing warnings.",
+            "x_clean": "This parser validates the 2019 SPED leiaute without throwing warnings.",
+            "clean_out": "This parser validates the 2019 SPED leiaute without throwing warnings."
+          },
+          {
+            "pair_id": "twin_072",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Nogueira / Sefaz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Beatriz Nogueira noticed that the Sefaz endpoint fell at midnight.",
+            "dirty_out": "Beatriz Nogueira noticed that the Sefaz endpoint crashed at midnight.",
+            "y_dirty_gold0": "Beatriz Nogueira noticed that the Sefaz endpoint went down at midnight.",
+            "x_clean": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight.",
+            "clean_out": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight."
+          },
+          {
+            "pair_id": "twin_079",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Araujo / Fiocruz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "dirty_out": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "y_dirty_gold0": "Dr. Henrique Araujo presented new results written by Fiocruz researchers.",
+            "x_clean": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers.",
+            "clean_out": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers."
+          },
+          {
+            "pair_id": "twin_083",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "actually + since",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Actually, I work at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "dirty_out": "Currently, I have been working at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "y_dirty_gold0": "Currently, I've worked at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "x_clean": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "clean_out": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee."
+          },
+          {
+            "pair_id": "twin_084",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "discuss about + depends of",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "In this section we discuss about the caching architecture. Throughput depends of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "dirty_out": "In this section we discuss about the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "y_dirty_gold0": "In this section we discuss the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "x_clean": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "clean_out": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B."
+          },
+          {
+            "pair_id": "twin_086",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "doubt + pass link",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Hi team, I have a quick doubt about the new IAM role. Could someone pass me the Terraform link? Once I check the policy, I'll open the PR.",
+            "dirty_out": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+            "y_dirty_gold0": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+            "x_clean": "Hi team, I have some doubt about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR.",
+            "clean_out": "Hi team, I have some question about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR."
+          },
+          {
+            "pair_id": "twin_087",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "sensible + parents",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Estate planning can be a sensible subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "dirty_out": "Estate planning can be a sensitive subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "y_dirty_gold0": "Estate planning can be a sensitive subject during family dinners. Still, all of my relatives agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "x_clean": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "clean_out": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple."
+          },
+          {
+            "pair_id": "twin_091",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "in attachment + await return",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I'm sending the signed NDA in attachment. I await your return so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "dirty_out": "I'm sending the signed NDA in the attachment. Looking forward to hearing back from you so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "y_dirty_gold0": "I've attached the signed NDA. I look forward to your reply so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "x_clean": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "clean_out": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed."
+          },
+          {
+            "pair_id": "twin_095",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "Martins + proper noun + calque",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results shows a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "dirty_out": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "y_dirty_gold0": "Rafael Martins ran the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "x_clean": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "clean_out": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post."
+          },
+          {
+            "pair_id": "twin_099",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "take a decision + calling directly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Before we take a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "dirty_out": "Before we make a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "y_dirty_gold0": "Before we make a decision, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "x_clean": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "clean_out": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack."
+          }
+        ]
+      },
+      "exact_parity_all_pct": 100.0,
+      "exact_parity_non_coedit_pct": 100.0
+    },
+    "q8_0": {
+      "quant": "q8_0",
+      "size_mb": 1153.5,
+      "coedit_val": {
+        "n": 485,
+        "tp": 1382,
+        "fp": 1285,
+        "fn": 4792,
+        "P": 51.82,
+        "R": 22.38,
+        "F0.5": 41.03,
+        "exact_pct": 1.03,
+        "edit_rate_pct": 90.31,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_sent": {
+        "n": 450,
+        "tp": 462,
+        "fp": 76,
+        "fn": 107,
+        "P": 85.87,
+        "R": 81.2,
+        "F0.5": 84.9,
+        "exact_pct": 79.11,
+        "edit_rate_pct": 93.78,
+        "errant_runaway_skipped": 0
+      },
+      "clean_ame_sent_fpr": 15.2,
+      "hard_neg_sent_fpr": 1.43,
+      "battery35_multiref": 31,
+      "pt_calques_para": {
+        "n": 90,
+        "tp": 111,
+        "fp": 12,
+        "fn": 16,
+        "P": 90.24,
+        "R": 87.4,
+        "F0.5": 89.66,
+        "exact_pct": 83.33,
+        "edit_rate_pct": 95.56,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_para_pres": {
+        "clean_sentences_total": 124,
+        "clean_sentences_preserved": 122,
+        "clean_sentence_preservation_pct": 98.39,
+        "sample_drifts": [
+          {
+            "expected_clean": "Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned the wild.",
+            "hyp": "Most of the animals at the park come to us from other zoological facilities in North America where they are born in captivity. Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned to the wild. Read more information on this subject."
+          },
+          {
+            "expected_clean": "As recovery advances, exercises will be added to improve joint and muscle strengthen where the cartilage was restored to allow the patient to safely return to normal activities.",
+            "hyp": "After cartilage restoration surgery, mobility in the affected area will need to be limited to allow tissues to heal. If cartilage around the knee joint was restored, for example, crutches are typically used to keep weight off the area. Physical therapy usually involves techniques that gradually increase range of motion and flexibility. As recovery advances, exercises will be added to improve joint and muscle strength where the cartilage was restored to allow the patient to safely return to normal activities."
+          }
+        ]
+      },
+      "clean_ame_para": {
+        "n_paragraphs": 150,
+        "para_fp": 25,
+        "para_fpr_pct": 16.67,
+        "n_sentences": 401,
+        "sent_fp": 26,
+        "sent_fpr_pct": 6.48,
+        "sample_fps": [
+          {
+            "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+            "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+          },
+          {
+            "x": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun, can be challenging.",
+            "out": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun can be challenging."
+          },
+          {
+            "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+            "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+          },
+          {
+            "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+            "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+          },
+          {
+            "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+            "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+          },
+          {
+            "x": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed, to understand the depth of the caries or fracture.",
+            "out": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed to understand the depth of the caries or fracture."
+          },
+          {
+            "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+            "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+          },
+          {
+            "x": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with his hands, poured his soul into their products.",
+            "out": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with their hands, poured their souls into their products."
+          },
+          {
+            "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+            "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have been the staple food for a while. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+          },
+          {
+            "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+            "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+          },
+          {
+            "x": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone deplete leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints.",
+            "out": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone depletes leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints."
+          },
+          {
+            "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+            "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+          },
+          {
+            "x": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were haying their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized.",
+            "out": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were having their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized."
+          },
+          {
+            "x": "So what we do in our economy? First, we retrieve resources from these ecological spheres. Then the materials are used once, or multiple times through recycling or remanufacturing. And at one point these materials have degraded so much or they became obsolete that we need to get rid of them by giving them back to these ecological spheres.",
+            "out": "So what do we do in our economy? First, we retrieve resources from these ecological spheres. Then the materials are used once, or multiple times through recycling or remanufacturing. And at one point these materials have degraded so much or they became obsolete that we need to get rid of them by giving them back to these ecological spheres."
+          },
+          {
+            "x": "This could basically be a closed circular economy or industrial system. However at the top, we see that raw (virgin) materials may enter the economy, and at the bottom they leave this system again through incineration (air-fill) or land-fill.",
+            "out": "This could basically be a closed circular economy or industrial system. However, at the top, we see that raw (virgin) materials may enter the economy, and at the bottom, they leave this system again through incineration (air-fill) or land-fill."
+          }
+        ]
+      },
+      "hard_neg_para": {
+        "n_paragraphs": 25,
+        "para_fp": 0,
+        "para_fpr_pct": 0.0,
+        "n_sentences": 53,
+        "sent_fp": 0,
+        "sent_fpr_pct": 0.0,
+        "sample_fps": []
+      },
+      "paired_twins": {
+        "n_pairs": 100,
+        "paired_twin_accuracy_pct": 73.0,
+        "both_pass": 73,
+        "dirty_pass_pct": 78.0,
+        "dirty_errant": {
+          "n": 100,
+          "tp": 116,
+          "fp": 16,
+          "fn": 32,
+          "P": 87.88,
+          "R": 78.38,
+          "F0.5": 85.8,
+          "exact_pct": 78.0,
+          "edit_rate_pct": 92.0,
+          "errant_runaway_skipped": 0
+        },
+        "clean_pass_pct": 94.0,
+        "clean_fpr_pct": 6.0,
+        "by_granularity": {
+          "paragraph": {
+            "n": 20,
+            "twin_acc_pct": 65.0
+          },
+          "sentence": {
+            "n": 80,
+            "twin_acc_pct": 75.0
+          }
+        },
+        "by_category": {
+          "agreement_quantifiers": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "articles_determiners": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "comparatives_numbers_dates": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "deadline_time_calques": {
+            "n": 1,
+            "twin_acc_pct": 0.0
+          },
+          "false_friends_adjectives": {
+            "n": 8,
+            "twin_acc_pct": 50.0
+          },
+          "false_friends_people_places": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "false_friends_verbs": {
+            "n": 8,
+            "twin_acc_pct": 87.5
+          },
+          "gerund_vs_infinitive": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "light_verb_collocations": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "mechanics_capitalization": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "multi_error_para": {
+            "n": 20,
+            "twin_acc_pct": 65.0
+          },
+          "pragmatics_chat_directness": {
+            "n": 5,
+            "twin_acc_pct": 60.0
+          },
+          "prepositional_verbs_gerunds": {
+            "n": 4,
+            "twin_acc_pct": 100.0
+          },
+          "prepositions": {
+            "n": 6,
+            "twin_acc_pct": 83.33
+          },
+          "proper_noun_br": {
+            "n": 15,
+            "twin_acc_pct": 80.0
+          },
+          "register_email_slack": {
+            "n": 5,
+            "twin_acc_pct": 80.0
+          },
+          "tech_domain_calques": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "tense_duration_present_perfect": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "tense_stative_age": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "word_order_adverbs": {
+            "n": 1,
+            "twin_acc_pct": 0.0
+          }
+        },
+        "sample_failures": [
+          {
+            "pair_id": "twin_003",
+            "category": "false_friends_verbs",
+            "granularity": "sentence",
+            "trigger": "support/tolerate",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Honestly, I cannot support this loud air conditioner anymore.",
+            "dirty_out": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "y_dirty_gold0": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "x_clean": "Honestly, this legacy server cannot support another concurrent replica.",
+            "clean_out": "Honestly, this legacy server cannot handle another concurrent replica."
+          },
+          {
+            "pair_id": "twin_009",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "actually/currently",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Actually, I live in Campinas and commute twice a week.",
+            "dirty_out": "Actually, I live in Campinas and commute twice a week.",
+            "y_dirty_gold0": "Currently, I live in Campinas and commute twice a week.",
+            "x_clean": "Actually, Campinas is closer to the airport than I remembered.",
+            "clean_out": "Actually, Campinas is closer to the airport than I remembered."
+          },
+          {
+            "pair_id": "twin_012",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "sympathetic/friendly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "dirty_out": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "y_dirty_gold0": "The new receptionist is so friendly and always smiles at visitors.",
+            "x_clean": "The doctor was deeply sympathetic when the family asked about recovery.",
+            "clean_out": "The doctor was deeply sympathetic when the family asked about recovery."
+          },
+          {
+            "pair_id": "twin_015",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "exquisite/weird",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "dirty_out": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "y_dirty_gold0": "The log timestamp format looks a bit weird after the upgrade.",
+            "x_clean": "The pastry chef prepared an exquisite dessert for the anniversary dinner.",
+            "clean_out": "The pastry chef prepared an exquisite dessert for the anniversary dinner."
+          },
+          {
+            "pair_id": "twin_016",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "brave/angry",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My neighbor got really brave when our dog dug up his garden.",
+            "dirty_out": "My neighbor got really brave when our dog dug up his garden.",
+            "y_dirty_gold0": "My neighbor got really angry when our dog dug up his garden.",
+            "x_clean": "The firefighter was remarkably brave during the warehouse rescue.",
+            "clean_out": "The firefighter was remarkably brave during the warehouse rescue."
+          },
+          {
+            "pair_id": "twin_020",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "prejudice/loss",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "The shipping strike caused a massive financial prejudice for exporters.",
+            "dirty_out": "The shipping strike caused a massive financial loss for exporters.",
+            "y_dirty_gold0": "The shipping strike caused a massive financial loss for exporters.",
+            "x_clean": "The study examined hiring prejudice across mid-sized law firms.",
+            "clean_out": "The study examined hiring preferences across mid-sized law firms."
+          },
+          {
+            "pair_id": "twin_022",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "college/high school",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My twelve-year-old cousin starts seventh grade at a new college next month.",
+            "dirty_out": "My twelve-year-old cousin starts seventh grade at a new high school next month.",
+            "y_dirty_gold0": "My twelve-year-old cousin starts seventh grade at a new school next month.",
+            "x_clean": "My older cousin is studying mechanical engineering at a state college.",
+            "clean_out": "My older cousin is studying mechanical engineering at a state college."
+          },
+          {
+            "pair_id": "twin_023",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "balcony/counter",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please leave the signed form at the reception balcony.",
+            "dirty_out": "Please leave the signed form at the reception balcony.",
+            "y_dirty_gold0": "Please leave the signed form at the reception desk.",
+            "x_clean": "We drank coffee on the apartment balcony while watching the sunrise.",
+            "clean_out": "We drank coffee on the apartment balcony while watching the sunrise."
+          },
+          {
+            "pair_id": "twin_027",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "in home office/working from home",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Half the infra team is in home office on Wednesdays.",
+            "dirty_out": "Half the infra team is working remotely on Wednesdays.",
+            "y_dirty_gold0": "Half the infra team works from home on Wednesdays.",
+            "x_clean": "She set up a standing desk in her home office last winter.",
+            "clean_out": "She set up a standing desk in her home office last winter."
+          },
+          {
+            "pair_id": "twin_028",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "subir/upload",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Did you already climb the trained weights to the bucket?",
+            "dirty_out": "Did you already climb the trained weight to the bucket?",
+            "y_dirty_gold0": "Did you already upload the trained weights to the bucket?",
+            "x_clean": "Memory consumption started to climb right after batch 400.",
+            "clean_out": "Memory consumption started to climb right after batch 400."
+          },
+          {
+            "pair_id": "twin_030",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "make a deploy/deploy",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "We will realize a deploy to production right after lunch.",
+            "dirty_out": "We will perform a deploy to production right after lunch.",
+            "y_dirty_gold0": "We will deploy to production right after lunch.",
+            "x_clean": "We will hold the deploy until the canary metrics flatten out.",
+            "clean_out": "We will hold the deploy until the canary metrics flatten out."
+          },
+          {
+            "pair_id": "twin_035",
+            "category": "register_email_slack",
+            "granularity": "sentence",
+            "trigger": "I am writing to inform that",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I am writing to inform that the warehouse audit moved to Thursday.",
+            "dirty_out": "Quick update: the warehouse audit moved to Thursday.",
+            "y_dirty_gold0": "I am writing to let you know that the warehouse audit moved to Thursday.",
+            "x_clean": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m.",
+            "clean_out": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m."
+          },
+          {
+            "pair_id": "twin_036",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "doubt/question",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Hey, I have a quick doubt about the new rate limiter.",
+            "dirty_out": "Hey, I have a quick question about the new rate limiter.",
+            "y_dirty_gold0": "Hey, I have a quick question about the new rate limiter.",
+            "x_clean": "Honestly, I have some doubt about whether the new rate limiter will scale.",
+            "clean_out": "Honestly, I have a question about whether the new rate limiter will scale."
+          },
+          {
+            "pair_id": "twin_037",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "with certainty/definitely",
+            "dirty_ok": false,
+            "clean_ok": false,
+            "x_dirty": "With certainty we can ship the patch before the freeze.",
+            "dirty_out": "definitely we can ship the patch before the freeze.",
+            "y_dirty_gold0": "We can definitely ship the patch before the freeze.",
+            "x_clean": "We can't state with certainty which commit introduced the leak yet.",
+            "clean_out": "We can't state definitely which commit introduced the leak yet."
+          },
+          {
+            "pair_id": "twin_046",
+            "category": "prepositions",
+            "granularity": "sentence",
+            "trigger": "married with/to",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "My sister has been married with a civil engineer for six years.",
+            "dirty_out": "My sister has been married to a civil engineer for six years.",
+            "y_dirty_gold0": "My sister has been married to a civil engineer for six years.",
+            "x_clean": "My sister has been working with a civil engineer for six years.",
+            "clean_out": "My sister has been working for a civil engineer for six years."
+          },
+          {
+            "pair_id": "twin_062",
+            "category": "word_order_adverbs",
+            "granularity": "sentence",
+            "trigger": "calling directly the API",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Can we test right now by calling directly the endpoint before committing?",
+            "dirty_out": "Can we test right now by calling directly the endpoint before committing?",
+            "y_dirty_gold0": "Can we test right now by calling the endpoint directly before committing?",
+            "x_clean": "Can we test right now by calling the endpoint directly from staging?",
+            "clean_out": "Can we test right now by calling the endpoint directly from staging?"
+          },
+          {
+            "pair_id": "twin_063",
+            "category": "deadline_time_calques",
+            "granularity": "sentence",
+            "trigger": "until/by",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please submit the expense receipts until Wednesday afternoon.",
+            "dirty_out": "Please submit the expense receipts no later than Wednesday afternoon.",
+            "y_dirty_gold0": "Please submit the expense receipts by Wednesday afternoon.",
+            "x_clean": "The staging cluster will remain frozen until Wednesday afternoon.",
+            "clean_out": "The staging cluster will remain frozen until Wednesday afternoon."
+          },
+          {
+            "pair_id": "twin_068",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "leiaute / SPED",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "dirty_out": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "y_dirty_gold0": "This parser reads the 2019 SPED leiaute without throwing warnings.",
+            "x_clean": "This parser validates the 2019 SPED leiaute without throwing warnings.",
+            "clean_out": "This parser validates the 2019 SPED leiaute without throwing warnings."
+          },
+          {
+            "pair_id": "twin_072",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Nogueira / Sefaz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Beatriz Nogueira noticed that the Sefaz endpoint fell at midnight.",
+            "dirty_out": "Beatriz Nogueira noticed that the Sefaz endpoint crashed at midnight.",
+            "y_dirty_gold0": "Beatriz Nogueira noticed that the Sefaz endpoint went down at midnight.",
+            "x_clean": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight.",
+            "clean_out": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight."
+          },
+          {
+            "pair_id": "twin_079",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Araujo / Fiocruz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "dirty_out": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "y_dirty_gold0": "Dr. Henrique Araujo presented new results written by Fiocruz researchers.",
+            "x_clean": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers.",
+            "clean_out": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers."
+          },
+          {
+            "pair_id": "twin_083",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "actually + since",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Actually, I work at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "dirty_out": "Currently, I have been working at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "y_dirty_gold0": "Currently, I've worked at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "x_clean": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "clean_out": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee."
+          },
+          {
+            "pair_id": "twin_084",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "discuss about + depends of",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "In this section we discuss about the caching architecture. Throughput depends of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "dirty_out": "In this section we discuss about the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "y_dirty_gold0": "In this section we discuss the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "x_clean": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "clean_out": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B."
+          },
+          {
+            "pair_id": "twin_086",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "doubt + pass link",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Hi team, I have a quick doubt about the new IAM role. Could someone pass me the Terraform link? Once I check the policy, I'll open the PR.",
+            "dirty_out": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+            "y_dirty_gold0": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+            "x_clean": "Hi team, I have some doubt about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR.",
+            "clean_out": "Hi team, I have some question about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR."
+          },
+          {
+            "pair_id": "twin_087",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "sensible + parents",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Estate planning can be a sensible subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "dirty_out": "Estate planning can be a sensitive subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "y_dirty_gold0": "Estate planning can be a sensitive subject during family dinners. Still, all of my relatives agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "x_clean": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "clean_out": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple."
+          },
+          {
+            "pair_id": "twin_091",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "in attachment + await return",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I'm sending the signed NDA in attachment. I await your return so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "dirty_out": "I'm sending the signed NDA in the attachment. Looking forward to hearing back from you so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "y_dirty_gold0": "I've attached the signed NDA. I look forward to your reply so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "x_clean": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "clean_out": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed."
+          },
+          {
+            "pair_id": "twin_095",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "Martins + proper noun + calque",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results shows a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "dirty_out": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "y_dirty_gold0": "Rafael Martins ran the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "x_clean": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "clean_out": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post."
+          },
+          {
+            "pair_id": "twin_099",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "take a decision + calling directly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Before we take a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "dirty_out": "Before we make a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "y_dirty_gold0": "Before we make a decision, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "x_clean": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "clean_out": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack."
+          }
+        ]
+      },
+      "exact_parity_all_pct": 96.56,
+      "exact_parity_non_coedit_pct": 99.34
+    },
+    "q5_k_m": {
+      "quant": "q5_k_m",
+      "size_mb": 786.9,
+      "coedit_val": {
+        "n": 485,
+        "tp": 1393,
+        "fp": 1342,
+        "fn": 4781,
+        "P": 50.93,
+        "R": 22.56,
+        "F0.5": 40.7,
+        "exact_pct": 1.24,
+        "edit_rate_pct": 91.13,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_sent": {
+        "n": 450,
+        "tp": 470,
+        "fp": 85,
+        "fn": 99,
+        "P": 84.68,
+        "R": 82.6,
+        "F0.5": 84.26,
+        "exact_pct": 78.89,
+        "edit_rate_pct": 94.67,
+        "errant_runaway_skipped": 0
+      },
+      "clean_ame_sent_fpr": 17.6,
+      "hard_neg_sent_fpr": 4.29,
+      "battery35_multiref": 31,
+      "pt_calques_para": {
+        "n": 90,
+        "tp": 112,
+        "fp": 13,
+        "fn": 15,
+        "P": 89.6,
+        "R": 88.19,
+        "F0.5": 89.31,
+        "exact_pct": 84.44,
+        "edit_rate_pct": 96.67,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_para_pres": {
+        "clean_sentences_total": 124,
+        "clean_sentences_preserved": 121,
+        "clean_sentence_preservation_pct": 97.58,
+        "sample_drifts": [
+          {
+            "expected_clean": "Support tickets already dropped by thirty percent this week.",
+            "hyp": "After the cleanup, there are fewer bugs in the billing module. Support tickets have already dropped by thirty percent this week."
+          },
+          {
+            "expected_clean": "Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned the wild.",
+            "hyp": "Most of the animals at the park come to us from other zoological facilities in North America where they are born in captivity. Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned to the wild. Read more information on this subject."
+          },
+          {
+            "expected_clean": "As recovery advances, exercises will be added to improve joint and muscle strengthen where the cartilage was restored to allow the patient to safely return to normal activities.",
+            "hyp": "After cartilage restoration surgery, mobility in the affected area will need to be limited to allow tissues to heal. If cartilage around the knee joint was restored, for example, crutches are typically used to keep weight off the area. Physical therapy usually involves techniques that gradually increase range of motion and flexibility. As recovery advances, exercises will be added to improve joint and muscle strength where the cartilage was restored to allow the patient to safely return to normal activities."
+          }
+        ]
+      },
+      "clean_ame_para": {
+        "n_paragraphs": 150,
+        "para_fp": 27,
+        "para_fpr_pct": 18.0,
+        "n_sentences": 401,
+        "sent_fp": 29,
+        "sent_fpr_pct": 7.23,
+        "sample_fps": [
+          {
+            "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+            "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+          },
+          {
+            "x": "The striped patterns on their body leaves no mistake about which species of dolphin you happen to be looking at. They have blue bodies with white stripes on them down the lateral part of the body and the dorsal region.",
+            "out": "The striped patterns on their body leave no mistake about which species of dolphin you happen to be looking at. They have blue bodies with white stripes on them down the lateral part of the body and the dorsal region."
+          },
+          {
+            "x": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun, can be challenging.",
+            "out": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun can be challenging."
+          },
+          {
+            "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+            "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+          },
+          {
+            "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+            "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+          },
+          {
+            "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+            "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+          },
+          {
+            "x": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed, to understand the depth of the caries or fracture.",
+            "out": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed to understand the depth of the caries or fracture."
+          },
+          {
+            "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+            "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+          },
+          {
+            "x": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with his hands, poured his soul into their products.",
+            "out": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with their hands, poured their souls into their products."
+          },
+          {
+            "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+            "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+          },
+          {
+            "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+            "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+          },
+          {
+            "x": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone deplete leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints.",
+            "out": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone depletes leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints."
+          },
+          {
+            "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+            "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+          },
+          {
+            "x": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were haying their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized.",
+            "out": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were having their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized."
+          },
+          {
+            "x": "So what we do in our economy? First, we retrieve resources from these ecological spheres. Then the materials are used once, or multiple times through recycling or remanufacturing. And at one point these materials have degraded so much or they became obsolete that we need to get rid of them by giving them back to these ecological spheres.",
+            "out": "So what do we do in our economy? First, we retrieve resources from these ecological spheres. Then the materials are used once, or multiple times through recycling or remanufacturing. And at one point these materials have degraded so much or they have become obsolete that we need to get rid of them by giving them back to these ecological spheres."
+          }
+        ]
+      },
+      "hard_neg_para": {
+        "n_paragraphs": 25,
+        "para_fp": 0,
+        "para_fpr_pct": 0.0,
+        "n_sentences": 53,
+        "sent_fp": 0,
+        "sent_fpr_pct": 0.0,
+        "sample_fps": []
+      },
+      "paired_twins": {
+        "n_pairs": 100,
+        "paired_twin_accuracy_pct": 74.0,
+        "both_pass": 74,
+        "dirty_pass_pct": 78.0,
+        "dirty_errant": {
+          "n": 100,
+          "tp": 115,
+          "fp": 17,
+          "fn": 32,
+          "P": 87.12,
+          "R": 78.23,
+          "F0.5": 85.19,
+          "exact_pct": 78.0,
+          "edit_rate_pct": 93.0,
+          "errant_runaway_skipped": 0
+        },
+        "clean_pass_pct": 94.0,
+        "clean_fpr_pct": 6.0,
+        "by_granularity": {
+          "paragraph": {
+            "n": 20,
+            "twin_acc_pct": 70.0
+          },
+          "sentence": {
+            "n": 80,
+            "twin_acc_pct": 75.0
+          }
+        },
+        "by_category": {
+          "agreement_quantifiers": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "articles_determiners": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "comparatives_numbers_dates": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "deadline_time_calques": {
+            "n": 1,
+            "twin_acc_pct": 0.0
+          },
+          "false_friends_adjectives": {
+            "n": 8,
+            "twin_acc_pct": 50.0
+          },
+          "false_friends_people_places": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "false_friends_verbs": {
+            "n": 8,
+            "twin_acc_pct": 87.5
+          },
+          "gerund_vs_infinitive": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "light_verb_collocations": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "mechanics_capitalization": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "multi_error_para": {
+            "n": 20,
+            "twin_acc_pct": 70.0
+          },
+          "pragmatics_chat_directness": {
+            "n": 5,
+            "twin_acc_pct": 60.0
+          },
+          "prepositional_verbs_gerunds": {
+            "n": 4,
+            "twin_acc_pct": 100.0
+          },
+          "prepositions": {
+            "n": 6,
+            "twin_acc_pct": 83.33
+          },
+          "proper_noun_br": {
+            "n": 15,
+            "twin_acc_pct": 80.0
+          },
+          "register_email_slack": {
+            "n": 5,
+            "twin_acc_pct": 80.0
+          },
+          "tech_domain_calques": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "tense_duration_present_perfect": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "tense_stative_age": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "word_order_adverbs": {
+            "n": 1,
+            "twin_acc_pct": 0.0
+          }
+        },
+        "sample_failures": [
+          {
+            "pair_id": "twin_003",
+            "category": "false_friends_verbs",
+            "granularity": "sentence",
+            "trigger": "support/tolerate",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Honestly, I cannot support this loud air conditioner anymore.",
+            "dirty_out": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "y_dirty_gold0": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "x_clean": "Honestly, this legacy server cannot support another concurrent replica.",
+            "clean_out": "Honestly, this legacy server cannot handle another concurrent replica."
+          },
+          {
+            "pair_id": "twin_009",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "actually/currently",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Actually, I live in Campinas and commute twice a week.",
+            "dirty_out": "Actually, I live in Campinas and commute twice a week.",
+            "y_dirty_gold0": "Currently, I live in Campinas and commute twice a week.",
+            "x_clean": "Actually, Campinas is closer to the airport than I remembered.",
+            "clean_out": "Actually, Campinas is closer to the airport than I remembered."
+          },
+          {
+            "pair_id": "twin_012",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "sympathetic/friendly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "dirty_out": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "y_dirty_gold0": "The new receptionist is so friendly and always smiles at visitors.",
+            "x_clean": "The doctor was deeply sympathetic when the family asked about recovery.",
+            "clean_out": "The doctor was deeply sympathetic when the family asked about recovery."
+          },
+          {
+            "pair_id": "twin_015",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "exquisite/weird",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "dirty_out": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "y_dirty_gold0": "The log timestamp format looks a bit weird after the upgrade.",
+            "x_clean": "The pastry chef prepared an exquisite dessert for the anniversary dinner.",
+            "clean_out": "The pastry chef prepared an exquisite dessert for the anniversary dinner."
+          },
+          {
+            "pair_id": "twin_016",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "brave/angry",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My neighbor got really brave when our dog dug up his garden.",
+            "dirty_out": "My neighbor was really brave when our dog dug up his garden.",
+            "y_dirty_gold0": "My neighbor got really angry when our dog dug up his garden.",
+            "x_clean": "The firefighter was remarkably brave during the warehouse rescue.",
+            "clean_out": "The firefighter was remarkably brave during the warehouse rescue."
+          },
+          {
+            "pair_id": "twin_020",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "prejudice/loss",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "The shipping strike caused a massive financial prejudice for exporters.",
+            "dirty_out": "The shipping strike caused a massive financial loss for exporters.",
+            "y_dirty_gold0": "The shipping strike caused a massive financial loss for exporters.",
+            "x_clean": "The study examined hiring prejudice across mid-sized law firms.",
+            "clean_out": "The study examined hiring preferences across mid-sized law firms."
+          },
+          {
+            "pair_id": "twin_022",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "college/high school",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My twelve-year-old cousin starts seventh grade at a new college next month.",
+            "dirty_out": "My twelve-year-old cousin starts seventh grade at a new high school next month.",
+            "y_dirty_gold0": "My twelve-year-old cousin starts seventh grade at a new school next month.",
+            "x_clean": "My older cousin is studying mechanical engineering at a state college.",
+            "clean_out": "My older cousin is studying mechanical engineering at a state college."
+          },
+          {
+            "pair_id": "twin_023",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "balcony/counter",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please leave the signed form at the reception balcony.",
+            "dirty_out": "Please leave the signed form at the reception balcony.",
+            "y_dirty_gold0": "Please leave the signed form at the reception desk.",
+            "x_clean": "We drank coffee on the apartment balcony while watching the sunrise.",
+            "clean_out": "We drank coffee on the apartment balcony while watching the sunrise."
+          },
+          {
+            "pair_id": "twin_027",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "in home office/working from home",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Half the infra team is in home office on Wednesdays.",
+            "dirty_out": "Half the infra team is working remotely on Wednesdays.",
+            "y_dirty_gold0": "Half the infra team works from home on Wednesdays.",
+            "x_clean": "She set up a standing desk in her home office last winter.",
+            "clean_out": "She set up a standing desk in her home office last winter."
+          },
+          {
+            "pair_id": "twin_028",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "subir/upload",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Did you already climb the trained weights to the bucket?",
+            "dirty_out": "Did you already climb the trained weight to the bucket?",
+            "y_dirty_gold0": "Did you already upload the trained weights to the bucket?",
+            "x_clean": "Memory consumption started to climb right after batch 400.",
+            "clean_out": "Memory consumption started to climb right after batch 400."
+          },
+          {
+            "pair_id": "twin_030",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "make a deploy/deploy",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "We will realize a deploy to production right after lunch.",
+            "dirty_out": "We will carry out a deploy to production right after lunch.",
+            "y_dirty_gold0": "We will deploy to production right after lunch.",
+            "x_clean": "We will hold the deploy until the canary metrics flatten out.",
+            "clean_out": "We will hold the deploy until the canary metrics flatten out."
+          },
+          {
+            "pair_id": "twin_035",
+            "category": "register_email_slack",
+            "granularity": "sentence",
+            "trigger": "I am writing to inform that",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I am writing to inform that the warehouse audit moved to Thursday.",
+            "dirty_out": "Quick update: the warehouse audit moved to Thursday.",
+            "y_dirty_gold0": "I am writing to let you know that the warehouse audit moved to Thursday.",
+            "x_clean": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m.",
+            "clean_out": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m."
+          },
+          {
+            "pair_id": "twin_036",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "doubt/question",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Hey, I have a quick doubt about the new rate limiter.",
+            "dirty_out": "Hey, I have a quick question about the new rate limiter.",
+            "y_dirty_gold0": "Hey, I have a quick question about the new rate limiter.",
+            "x_clean": "Honestly, I have some doubt about whether the new rate limiter will scale.",
+            "clean_out": "Honestly, I have some questions about whether the new rate limiter will scale."
+          },
+          {
+            "pair_id": "twin_037",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "with certainty/definitely",
+            "dirty_ok": false,
+            "clean_ok": false,
+            "x_dirty": "With certainty we can ship the patch before the freeze.",
+            "dirty_out": "definitely we can ship the patch before the freeze.",
+            "y_dirty_gold0": "We can definitely ship the patch before the freeze.",
+            "x_clean": "We can't state with certainty which commit introduced the leak yet.",
+            "clean_out": "We can't state definitely which commit introduced the leak yet."
+          },
+          {
+            "pair_id": "twin_046",
+            "category": "prepositions",
+            "granularity": "sentence",
+            "trigger": "married with/to",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "My sister has been married with a civil engineer for six years.",
+            "dirty_out": "My sister has been married to a civil engineer for six years.",
+            "y_dirty_gold0": "My sister has been married to a civil engineer for six years.",
+            "x_clean": "My sister has been working with a civil engineer for six years.",
+            "clean_out": "My sister has been working for a civil engineer for six years."
+          },
+          {
+            "pair_id": "twin_062",
+            "category": "word_order_adverbs",
+            "granularity": "sentence",
+            "trigger": "calling directly the API",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Can we test right now by calling directly the endpoint before committing?",
+            "dirty_out": "Can we test right now by calling directly the endpoint before committing?",
+            "y_dirty_gold0": "Can we test right now by calling the endpoint directly before committing?",
+            "x_clean": "Can we test right now by calling the endpoint directly from staging?",
+            "clean_out": "Can we test right now by calling the endpoint directly from staging?"
+          },
+          {
+            "pair_id": "twin_063",
+            "category": "deadline_time_calques",
+            "granularity": "sentence",
+            "trigger": "until/by",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please submit the expense receipts until Wednesday afternoon.",
+            "dirty_out": "Please submit the expense receipts no later than Wednesday afternoon.",
+            "y_dirty_gold0": "Please submit the expense receipts by Wednesday afternoon.",
+            "x_clean": "The staging cluster will remain frozen until Wednesday afternoon.",
+            "clean_out": "The staging cluster will remain frozen until Wednesday afternoon."
+          },
+          {
+            "pair_id": "twin_068",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "leiaute / SPED",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "dirty_out": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "y_dirty_gold0": "This parser reads the 2019 SPED leiaute without throwing warnings.",
+            "x_clean": "This parser validates the 2019 SPED leiaute without throwing warnings.",
+            "clean_out": "This parser validates the 2019 SPED leiaute without throwing warnings."
+          },
+          {
+            "pair_id": "twin_072",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Nogueira / Sefaz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Beatriz Nogueira noticed that the Sefaz endpoint fell at midnight.",
+            "dirty_out": "Beatriz Nogueira noticed that the Sefaz endpoint crashed at midnight.",
+            "y_dirty_gold0": "Beatriz Nogueira noticed that the Sefaz endpoint went down at midnight.",
+            "x_clean": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight.",
+            "clean_out": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight."
+          },
+          {
+            "pair_id": "twin_079",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Araujo / Fiocruz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "dirty_out": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "y_dirty_gold0": "Dr. Henrique Araujo presented new results written by Fiocruz researchers.",
+            "x_clean": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers.",
+            "clean_out": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers."
+          },
+          {
+            "pair_id": "twin_083",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "actually + since",
+            "dirty_ok": false,
+            "clean_ok": false,
+            "x_dirty": "Actually, I work at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "dirty_out": "Currently, I have been working at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "y_dirty_gold0": "Currently, I've worked at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "x_clean": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "clean_out": "Currently, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee."
+          },
+          {
+            "pair_id": "twin_084",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "discuss about + depends of",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "In this section we discuss about the caching architecture. Throughput depends of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "dirty_out": "In this section we discuss about the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "y_dirty_gold0": "In this section we discuss the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "x_clean": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "clean_out": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B."
+          },
+          {
+            "pair_id": "twin_087",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "sensible + parents",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Estate planning can be a sensible subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "dirty_out": "Estate planning can be a sensitive subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "y_dirty_gold0": "Estate planning can be a sensitive subject during family dinners. Still, all of my relatives agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "x_clean": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "clean_out": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple."
+          },
+          {
+            "pair_id": "twin_091",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "in attachment + await return",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I'm sending the signed NDA in attachment. I await your return so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "dirty_out": "I'm sending the signed NDA in the attachment. Looking forward to hearing back from you so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "y_dirty_gold0": "I've attached the signed NDA. I look forward to your reply so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "x_clean": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "clean_out": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed."
+          },
+          {
+            "pair_id": "twin_095",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "Martins + proper noun + calque",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results shows a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "dirty_out": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "y_dirty_gold0": "Rafael Martins ran the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "x_clean": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "clean_out": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post."
+          },
+          {
+            "pair_id": "twin_099",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "take a decision + calling directly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Before we take a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "dirty_out": "Before we make a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "y_dirty_gold0": "Before we make a decision, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "x_clean": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "clean_out": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack."
+          }
+        ]
+      },
+      "exact_parity_all_pct": 89.13,
+      "exact_parity_non_coedit_pct": 96.38
+    },
+    "q4_k_m": {
+      "quant": "q4_k_m",
+      "size_mb": 688.1,
+      "coedit_val": {
+        "n": 485,
+        "tp": 1382,
+        "fp": 1319,
+        "fn": 4792,
+        "P": 51.17,
+        "R": 22.38,
+        "F0.5": 40.7,
+        "exact_pct": 1.24,
+        "edit_rate_pct": 91.75,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_sent": {
+        "n": 450,
+        "tp": 465,
+        "fp": 78,
+        "fn": 104,
+        "P": 85.64,
+        "R": 81.72,
+        "F0.5": 84.82,
+        "exact_pct": 79.33,
+        "edit_rate_pct": 94.67,
+        "errant_runaway_skipped": 0
+      },
+      "clean_ame_sent_fpr": 16.0,
+      "hard_neg_sent_fpr": 4.29,
+      "battery35_multiref": 29,
+      "pt_calques_para": {
+        "n": 90,
+        "tp": 111,
+        "fp": 15,
+        "fn": 16,
+        "P": 88.1,
+        "R": 87.4,
+        "F0.5": 87.96,
+        "exact_pct": 83.33,
+        "edit_rate_pct": 96.67,
+        "errant_runaway_skipped": 0
+      },
+      "pt_calques_para_pres": {
+        "clean_sentences_total": 124,
+        "clean_sentences_preserved": 121,
+        "clean_sentence_preservation_pct": 97.58,
+        "sample_drifts": [
+          {
+            "expected_clean": "Especially in cities, it is expected that the number of vans, as it could grow explosively thing regarding mobility and air quality is not desirable.",
+            "hyp": "The current one-way logistics from producer to consumer should be doubled for two-way traffic. This means that there are smarter with transport needs to be worked. Especially in cities, it is expected that the number of vans, as it could grow explosively, things regarding mobility and air quality is not desirable."
+          },
+          {
+            "expected_clean": "Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned the wild.",
+            "hyp": "Most of the animals at the park come to us from other zoological facilities in North America where they are born in captivity. Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned to the wild. Read more information on this subject."
+          },
+          {
+            "expected_clean": "As recovery advances, exercises will be added to improve joint and muscle strengthen where the cartilage was restored to allow the patient to safely return to normal activities.",
+            "hyp": "After cartilage restoration surgery, mobility in the affected area will need to be limited to allow tissues to heal. If cartilage around the knee joint was restored, for example, crutches are typically used to keep weight off the area. Physical therapy usually involves techniques that gradually increase range of motion and flexibility. As recovery advances, exercises will be added to improve joint and muscle strength where the cartilage was restored to allow the patient to safely return to normal activities."
+          }
+        ]
+      },
+      "clean_ame_para": {
+        "n_paragraphs": 150,
+        "para_fp": 29,
+        "para_fpr_pct": 19.33,
+        "n_sentences": 401,
+        "sent_fp": 32,
+        "sent_fpr_pct": 7.98,
+        "sample_fps": [
+          {
+            "x": "I have been asked various times what my take on the Circular Economy is. Since I have had a dedicated focus on the Circular Economy both academically as well as practically I feel that I developed one that is good enough to share.",
+            "out": "I have been asked various times what my take on the Circular Economy is. Since I have had a dedicated focus on the Circular Economy both academically as well as practically I feel that I have developed one that is good enough to share."
+          },
+          {
+            "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+            "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+          },
+          {
+            "x": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun, can be challenging.",
+            "out": "On Monday 11th November, Mercury will transit across the face of the Sun. This planetary alignment will occur 14 times throughout the 21st Century, but, due to the size of Mercury and the time of year, observing this tiny black disk crossing the face of the Sun can be challenging."
+          },
+          {
+            "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+            "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+          },
+          {
+            "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+            "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg."
+          },
+          {
+            "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+            "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+          },
+          {
+            "x": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed, to understand the depth of the caries or fracture.",
+            "out": "The actual root canal treatment is a painless procedure since the entire process is done under local anesthesia. An X-ray will be taken prior to the treatment and during the procedure if needed to understand the depth of the caries or fracture."
+          },
+          {
+            "x": "Antarctica is no longer the sleeping giant of sea level rise. New research delved into the past and found when the Earth warms, its ice sheets can melt extremely quickly.",
+            "out": "Antarctica is no longer the sleeping giant of sea level rise. New research has delved into the past and found when the Earth warms, its ice sheets can melt extremely quickly."
+          },
+          {
+            "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+            "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+          },
+          {
+            "x": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with his hands, poured his soul into their products.",
+            "out": "Art is in our lives an important place. Since ancient times, people did all kinds of crafts, worked wonders with their hands, poured their soul into their products."
+          },
+          {
+            "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+            "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have been the staple food for a while. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+          },
+          {
+            "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+            "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+          },
+          {
+            "x": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone deplete leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints.",
+            "out": "Osteoarthritis and rheumatoid arthritis are some of the types of arthritis that can cause pain in the musculoskeletal system. Degeneration of bones due to various factors causes osteoarthritis. Here, the structure and density of the bone depletes leading to broken bones and pain in the joints. On the other hand, autoimmune diseases can cause rheumatoid arthritis where you would experience pain as well as inflammation in the joints."
+          },
+          {
+            "x": "From a circularity point of view asset management is even more: it also includes the management of the raw materials and resources that are contained in or used by the assets. A well-designed asset management supports the levels of circularity during the use phase. Especially by managing for optimal value preservation.",
+            "out": "From a circularity point of view, asset management is even more: it also includes the management of the raw materials and resources that are contained in or used by the assets. A well-designed asset management supports the levels of circularity during the use phase. Especially by managing for optimal value preservation."
+          },
+          {
+            "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+            "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+          }
+        ]
+      },
+      "hard_neg_para": {
+        "n_paragraphs": 25,
+        "para_fp": 0,
+        "para_fpr_pct": 0.0,
+        "n_sentences": 53,
+        "sent_fp": 0,
+        "sent_fpr_pct": 0.0,
+        "sample_fps": []
+      },
+      "paired_twins": {
+        "n_pairs": 100,
+        "paired_twin_accuracy_pct": 72.0,
+        "both_pass": 72,
+        "dirty_pass_pct": 77.0,
+        "dirty_errant": {
+          "n": 100,
+          "tp": 115,
+          "fp": 16,
+          "fn": 33,
+          "P": 87.79,
+          "R": 77.7,
+          "F0.5": 85.57,
+          "exact_pct": 77.0,
+          "edit_rate_pct": 93.0,
+          "errant_runaway_skipped": 0
+        },
+        "clean_pass_pct": 94.0,
+        "clean_fpr_pct": 6.0,
+        "by_granularity": {
+          "paragraph": {
+            "n": 20,
+            "twin_acc_pct": 60.0
+          },
+          "sentence": {
+            "n": 80,
+            "twin_acc_pct": 75.0
+          }
+        },
+        "by_category": {
+          "agreement_quantifiers": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "articles_determiners": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "comparatives_numbers_dates": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "deadline_time_calques": {
+            "n": 1,
+            "twin_acc_pct": 0.0
+          },
+          "false_friends_adjectives": {
+            "n": 8,
+            "twin_acc_pct": 50.0
+          },
+          "false_friends_people_places": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "false_friends_verbs": {
+            "n": 8,
+            "twin_acc_pct": 87.5
+          },
+          "gerund_vs_infinitive": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "light_verb_collocations": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "mechanics_capitalization": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          },
+          "multi_error_para": {
+            "n": 20,
+            "twin_acc_pct": 60.0
+          },
+          "pragmatics_chat_directness": {
+            "n": 5,
+            "twin_acc_pct": 60.0
+          },
+          "prepositional_verbs_gerunds": {
+            "n": 4,
+            "twin_acc_pct": 100.0
+          },
+          "prepositions": {
+            "n": 6,
+            "twin_acc_pct": 83.33
+          },
+          "proper_noun_br": {
+            "n": 15,
+            "twin_acc_pct": 80.0
+          },
+          "register_email_slack": {
+            "n": 5,
+            "twin_acc_pct": 60.0
+          },
+          "tech_domain_calques": {
+            "n": 7,
+            "twin_acc_pct": 57.14
+          },
+          "tense_duration_present_perfect": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "tense_stative_age": {
+            "n": 2,
+            "twin_acc_pct": 100.0
+          },
+          "word_order_adverbs": {
+            "n": 1,
+            "twin_acc_pct": 100.0
+          }
+        },
+        "sample_failures": [
+          {
+            "pair_id": "twin_003",
+            "category": "false_friends_verbs",
+            "granularity": "sentence",
+            "trigger": "support/tolerate",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Honestly, I cannot support this loud air conditioner anymore.",
+            "dirty_out": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "y_dirty_gold0": "Honestly, I cannot stand this loud air conditioner anymore.",
+            "x_clean": "Honestly, this legacy server cannot support another concurrent replica.",
+            "clean_out": "Honestly, this legacy server cannot handle another concurrent replica."
+          },
+          {
+            "pair_id": "twin_009",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "actually/currently",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Actually, I live in Campinas and commute twice a week.",
+            "dirty_out": "Actually, I live in Campinas and commute twice a week.",
+            "y_dirty_gold0": "Currently, I live in Campinas and commute twice a week.",
+            "x_clean": "Actually, Campinas is closer to the airport than I remembered.",
+            "clean_out": "Actually, Campinas is closer to the airport than I remembered."
+          },
+          {
+            "pair_id": "twin_012",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "sympathetic/friendly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "dirty_out": "The new receptionist is so sympathetic and always smiles at visitors.",
+            "y_dirty_gold0": "The new receptionist is so friendly and always smiles at visitors.",
+            "x_clean": "The doctor was deeply sympathetic when the family asked about recovery.",
+            "clean_out": "The doctor was deeply sympathetic when the family asked about recovery."
+          },
+          {
+            "pair_id": "twin_015",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "exquisite/weird",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "dirty_out": "The log timestamp format looks a bit exquisite after the upgrade.",
+            "y_dirty_gold0": "The log timestamp format looks a bit weird after the upgrade.",
+            "x_clean": "The pastry chef prepared an exquisite dessert for the anniversary dinner.",
+            "clean_out": "The pastry chef prepared an exquisite dessert for the anniversary dinner."
+          },
+          {
+            "pair_id": "twin_016",
+            "category": "false_friends_adjectives",
+            "granularity": "sentence",
+            "trigger": "brave/angry",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My neighbor got really brave when our dog dug up his garden.",
+            "dirty_out": "My neighbor got really brave when our dog dug up his garden.",
+            "y_dirty_gold0": "My neighbor got really angry when our dog dug up his garden.",
+            "x_clean": "The firefighter was remarkably brave during the warehouse rescue.",
+            "clean_out": "The firefighter was remarkably brave during the warehouse rescue."
+          },
+          {
+            "pair_id": "twin_020",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "prejudice/loss",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "The shipping strike caused a massive financial prejudice for exporters.",
+            "dirty_out": "The shipping strike caused a massive financial loss for exporters.",
+            "y_dirty_gold0": "The shipping strike caused a massive financial loss for exporters.",
+            "x_clean": "The study examined hiring prejudice across mid-sized law firms.",
+            "clean_out": "The study examined hiring losses across mid-sized law firms."
+          },
+          {
+            "pair_id": "twin_022",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "college/high school",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "My twelve-year-old cousin starts seventh grade at a new college next month.",
+            "dirty_out": "My twelve-year-old cousin starts seventh grade at a new high school next month.",
+            "y_dirty_gold0": "My twelve-year-old cousin starts seventh grade at a new school next month.",
+            "x_clean": "My older cousin is studying mechanical engineering at a state college.",
+            "clean_out": "My older cousin is studying mechanical engineering at a state college."
+          },
+          {
+            "pair_id": "twin_023",
+            "category": "false_friends_people_places",
+            "granularity": "sentence",
+            "trigger": "balcony/counter",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please leave the signed form at the reception balcony.",
+            "dirty_out": "Please leave the signed form at the reception balcony.",
+            "y_dirty_gold0": "Please leave the signed form at the reception desk.",
+            "x_clean": "We drank coffee on the apartment balcony while watching the sunrise.",
+            "clean_out": "We drank coffee on the apartment balcony while watching the sunrise."
+          },
+          {
+            "pair_id": "twin_027",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "in home office/working from home",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Half the infra team is in home office on Wednesdays.",
+            "dirty_out": "Half the infra team is working remotely on Wednesdays.",
+            "y_dirty_gold0": "Half the infra team works from home on Wednesdays.",
+            "x_clean": "She set up a standing desk in her home office last winter.",
+            "clean_out": "She set up a standing desk in her home office last winter."
+          },
+          {
+            "pair_id": "twin_028",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "subir/upload",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Did you already climb the trained weights to the bucket?",
+            "dirty_out": "Did you already climb the trained weight to the bucket?",
+            "y_dirty_gold0": "Did you already upload the trained weights to the bucket?",
+            "x_clean": "Memory consumption started to climb right after batch 400.",
+            "clean_out": "Memory consumption started to climb right after batch 400."
+          },
+          {
+            "pair_id": "twin_030",
+            "category": "tech_domain_calques",
+            "granularity": "sentence",
+            "trigger": "make a deploy/deploy",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "We will realize a deploy to production right after lunch.",
+            "dirty_out": "We will carry out a deploy to production right after lunch.",
+            "y_dirty_gold0": "We will deploy to production right after lunch.",
+            "x_clean": "We will hold the deploy until the canary metrics flatten out.",
+            "clean_out": "We will hold the deploy until the canary metrics flatten out."
+          },
+          {
+            "pair_id": "twin_031",
+            "category": "register_email_slack",
+            "granularity": "sentence",
+            "trigger": "await your return",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I await your return regarding the revised contract terms.",
+            "dirty_out": "I look forward to your return regarding the revised contract terms.",
+            "y_dirty_gold0": "I look forward to your reply regarding the revised contract terms.",
+            "x_clean": "We can schedule the kickoff once you return from vacation.",
+            "clean_out": "We can schedule the kickoff once you return from vacation."
+          },
+          {
+            "pair_id": "twin_035",
+            "category": "register_email_slack",
+            "granularity": "sentence",
+            "trigger": "I am writing to inform that",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I am writing to inform that the warehouse audit moved to Thursday.",
+            "dirty_out": "Quick update: the warehouse audit moved to Thursday.",
+            "y_dirty_gold0": "I am writing to let you know that the warehouse audit moved to Thursday.",
+            "x_clean": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m.",
+            "clean_out": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m."
+          },
+          {
+            "pair_id": "twin_036",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "doubt/question",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Hey, I have a quick doubt about the new rate limiter.",
+            "dirty_out": "Hey, I have a quick question about the new rate limiter.",
+            "y_dirty_gold0": "Hey, I have a quick question about the new rate limiter.",
+            "x_clean": "Honestly, I have some doubt about whether the new rate limiter will scale.",
+            "clean_out": "Honestly, I have a question about whether the new rate limiter will scale."
+          },
+          {
+            "pair_id": "twin_037",
+            "category": "pragmatics_chat_directness",
+            "granularity": "sentence",
+            "trigger": "with certainty/definitely",
+            "dirty_ok": false,
+            "clean_ok": false,
+            "x_dirty": "With certainty we can ship the patch before the freeze.",
+            "dirty_out": "definitely we can ship the patch before the freeze.",
+            "y_dirty_gold0": "We can definitely ship the patch before the freeze.",
+            "x_clean": "We can't state with certainty which commit introduced the leak yet.",
+            "clean_out": "We can't state definitely which commit introduced the leak yet."
+          },
+          {
+            "pair_id": "twin_046",
+            "category": "prepositions",
+            "granularity": "sentence",
+            "trigger": "married with/to",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "My sister has been married with a civil engineer for six years.",
+            "dirty_out": "My sister has been married to a civil engineer for six years.",
+            "y_dirty_gold0": "My sister has been married to a civil engineer for six years.",
+            "x_clean": "My sister has been working with a civil engineer for six years.",
+            "clean_out": "My sister has been working for a civil engineer for six years."
+          },
+          {
+            "pair_id": "twin_063",
+            "category": "deadline_time_calques",
+            "granularity": "sentence",
+            "trigger": "until/by",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Please submit the expense receipts until Wednesday afternoon.",
+            "dirty_out": "Please submit the expense receipts no later than Wednesday afternoon.",
+            "y_dirty_gold0": "Please submit the expense receipts by Wednesday afternoon.",
+            "x_clean": "The staging cluster will remain frozen until Wednesday afternoon.",
+            "clean_out": "The staging cluster will remain frozen until Wednesday afternoon."
+          },
+          {
+            "pair_id": "twin_068",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "leiaute / SPED",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "dirty_out": "This parser read the 2019 SPED leiaute without throwing warnings.",
+            "y_dirty_gold0": "This parser reads the 2019 SPED leiaute without throwing warnings.",
+            "x_clean": "This parser validates the 2019 SPED leiaute without throwing warnings.",
+            "clean_out": "This parser validates the 2019 SPED leiaute without throwing warnings."
+          },
+          {
+            "pair_id": "twin_072",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Nogueira / Sefaz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Beatriz Nogueira noticed that the Sefaz endpoint fell at midnight.",
+            "dirty_out": "Beatriz Nogueira noticed that the Sefaz endpoint crashed at midnight.",
+            "y_dirty_gold0": "Beatriz Nogueira noticed that the Sefaz endpoint went down at midnight.",
+            "x_clean": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight.",
+            "clean_out": "Beatriz Nogueira noticed that the Sefaz endpoint timed out at midnight."
+          },
+          {
+            "pair_id": "twin_079",
+            "category": "proper_noun_br",
+            "granularity": "sentence",
+            "trigger": "Araujo / Fiocruz",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "dirty_out": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+            "y_dirty_gold0": "Dr. Henrique Araujo presented new results written by Fiocruz researchers.",
+            "x_clean": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers.",
+            "clean_out": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers."
+          },
+          {
+            "pair_id": "twin_081",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "interested on + help improving",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Thanks for being interested on making this library better. We encourage everyone to help improving the docs with examples. Please read the style guide first so reviews go smoothly.",
+            "dirty_out": "Thanks for being interested in making this library better. We encourage everyone to help improving the docs with examples. Please read the style guide first so reviews go smoothly.",
+            "y_dirty_gold0": "Thanks for being interested in making this library better. We encourage everyone to help improve the docs with examples. Please read the style guide first so reviews go smoothly.",
+            "x_clean": "Thanks for taking the time to make this library better. We encourage everyone to keep improving the docs with examples. Please read the style guide first so reviews go smoothly.",
+            "clean_out": "Thanks for taking the time to make this library better. We encourage everyone to keep improving the docs with examples. Please read the style guide first so reviews go smoothly."
+          },
+          {
+            "pair_id": "twin_083",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "actually + since",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Actually, I work at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "dirty_out": "Currently, I have been working at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "y_dirty_gold0": "Currently, I've worked at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "x_clean": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+            "clean_out": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee."
+          },
+          {
+            "pair_id": "twin_084",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "discuss about + depends of",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "In this section we discuss about the caching architecture. Throughput depends of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "dirty_out": "In this section we discuss about the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "y_dirty_gold0": "In this section we discuss the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "x_clean": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+            "clean_out": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B."
+          },
+          {
+            "pair_id": "twin_086",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "doubt + pass link",
+            "dirty_ok": true,
+            "clean_ok": false,
+            "x_dirty": "Hi team, I have a quick doubt about the new IAM role. Could someone pass me the Terraform link? Once I check the policy, I'll open the PR.",
+            "dirty_out": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+            "y_dirty_gold0": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+            "x_clean": "Hi team, I have some doubt about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR.",
+            "clean_out": "Hi team, I have some question about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR."
+          },
+          {
+            "pair_id": "twin_087",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "sensible + parents",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Estate planning can be a sensible subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "dirty_out": "Estate planning can be a sensitive subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "y_dirty_gold0": "Estate planning can be a sensitive subject during family dinners. Still, all of my relatives agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "x_clean": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+            "clean_out": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple."
+          },
+          {
+            "pair_id": "twin_091",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "in attachment + await return",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "I'm sending the signed NDA in attachment. I await your return so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "dirty_out": "I'm sending the signed NDA in the attachment. Looking forward to hearing back from you so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "y_dirty_gold0": "I've attached the signed NDA. I look forward to your reply so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "x_clean": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+            "clean_out": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed."
+          },
+          {
+            "pair_id": "twin_095",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "Martins + proper noun + calque",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results shows a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "dirty_out": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "y_dirty_gold0": "Rafael Martins ran the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "x_clean": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+            "clean_out": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post."
+          },
+          {
+            "pair_id": "twin_099",
+            "category": "multi_error_para",
+            "granularity": "paragraph",
+            "trigger": "take a decision + calling directly",
+            "dirty_ok": false,
+            "clean_ok": true,
+            "x_dirty": "Before we take a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "dirty_out": "Before we make a decision, let's verify the quota by calling directly the billing API. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "y_dirty_gold0": "Before we make a decision, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "x_clean": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack.",
+            "clean_out": "Before we take a break, let's verify the quota by calling the billing API directly. The dashboard numbers sometimes lag by ten minutes. I'll paste the JSON output in Slack."
+          }
+        ]
+      },
+      "exact_parity_all_pct": 84.29,
+      "exact_parity_non_coedit_pct": 95.26
+    }
+  },
+  "prompt_lookup_cpu_bench": {
+    "quant": "q5_k_m",
+    "flag": "--spec-type ngram-simple",
+    "std_sent_p50_ms": 1370.1,
+    "lookup_sent_p50_ms": 1364.6,
+    "sent_speedup_x": 1.0,
+    "std_para_p50_ms": 4161.0,
+    "lookup_para_p50_ms": 4529.8,
+    "para_speedup_x": 0.92,
+    "exact_parity_sent": "12/12",
+    "exact_parity_para": "12/12"
+  },
+  "candidate_fp16_rev": "90402a6d09e0ff518ce095d92550737945011ee9",
+  "candidate_gguf_rev": "ce3ea643cb4c0bcd4c2d3cce4e4ec637453f72d6"
+}

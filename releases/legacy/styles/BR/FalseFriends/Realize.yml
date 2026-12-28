@@ -1,0 +1,19 @@
+# "realizar uma reunião" -> "carry out a meeting". Tense-preserving. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (realizar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(realize|realizes|realized|realizing|realise|realises|realised|realising) (a |the |an |this |that |our |my |your |their |some |several |many |two |three )?(meeting|meetings|project|projects|event|events|study|studies|test|tests|exam|exams|task|tasks|survey|surveys|research|analysis|interview|interviews|training|workshop|workshops|dream|dreams|purchase|payment|payments|sale|sales|trip|visit|visits|experiment|experiments|procedure|procedures|operation|operations|deployment|migration|backup|backups|update|updates|change|changes|activity|activities|inspection|audit|presentation|search)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^realizing\b', 'carrying out']
+    - [regex, '(?i)^realising\b', 'carrying out']
+    - [regex, '(?i)^realized\b', 'carried out']
+    - [regex, '(?i)^realised\b', 'carried out']
+    - [regex, '(?i)^realizes\b', 'carries out']
+    - [regex, '(?i)^realises\b', 'carries out']
+    - [regex, '(?i)^realize\b', 'carry out']
+    - [regex, '(?i)^realise\b', 'carry out']

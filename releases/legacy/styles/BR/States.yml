@@ -1,0 +1,6 @@
+# States built with Portuguese light verbs (ter fome, estar com sono) where
+# English uses be + adjective, plus the fixed shapes that share the pipeline.
+# The rule is one line extending the shared fragment; the fix is computed so
+# it stays tense- and person-correct. Catalogue with sources:
+# docs/03-brazilian-english-mistakes.md
+extends: BR._shared.HaveState

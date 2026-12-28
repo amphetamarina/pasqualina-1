@@ -1,0 +1,12 @@
+# "publicidade" -> "advertising". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (publicidade)."
+level: suggestion
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(work|works|worked|working|career|job|jobs|degree|course|courses|studied|studies|studying|study|major|majored|majoring|graduated|graduate|graduating|agency|agencies|firm|firms|company|companies|professional|professionals|campaign|campaigns|department|departments|team|teams|manager|managers|director|directors|budget|budgets|industry|market|sector|world|business|strategy|strategies|piece|pieces|material|materials|photo|photos|photography|video|videos|shoot|shoots) (in|of|for|with|at|on) (the )?publicity\b(?! (stunt|stunts|tour|tours|shot|shots|still|stills|rights|right))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bpublicity\b', 'advertising']

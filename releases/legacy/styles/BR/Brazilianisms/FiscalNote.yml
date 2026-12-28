@@ -1,0 +1,14 @@
+# "nota fiscal" -> "receipt" / "invoice". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (nota fiscal)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '(?:a |an |the )?\b(fiscal note|fiscal notes|nota fiscal|notas fiscais)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\b(fiscal notes|notas fiscais)\b', 'invoices']
+    - [regex, '(?i)\b(fiscal note|nota fiscal)\b', 'invoice']
+    - [regex, '(?i)\ba invoice(s?)\b', 'an invoice$1']

@@ -1,0 +1,28 @@
+# "traduzir / tradução / tradutor" -> "translate / translation / translator". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (traduzir / tradução / tradutor)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\btraduce(s|d|ing)? (the|this|that|a|an|it|them|to|from|into|for|my|your|his|her|their|our|everything|all|what|text|texts|document|documents|book|books|article|articles|page|pages|sentence|sentences|word|words|phrase|phrases)\b'
+  - '\b(traduction|traductions|traductor|traductors)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Traducing\b', 'Translating']
+    - [regex, '^Traduced\b', 'Translated']
+    - [regex, '^Traduces\b', 'Translates']
+    - [regex, '^Traduce\b', 'Translate']
+    - [regex, '^Traductions\b', 'Translations']
+    - [regex, '^Traduction\b', 'Translation']
+    - [regex, '^Traductors\b', 'Translators']
+    - [regex, '^Traductor\b', 'Translator']
+    - [regex, '(?i)\btraducing\b', 'translating']
+    - [regex, '(?i)\btraduced\b', 'translated']
+    - [regex, '(?i)\btraduces\b', 'translates']
+    - [regex, '(?i)\btraduce\b', 'translate']
+    - [regex, '(?i)\btraductions\b', 'translations']
+    - [regex, '(?i)\btraduction\b', 'translation']
+    - [regex, '(?i)\btraductors\b', 'translators']
+    - [regex, '(?i)\btraductor\b', 'translator']

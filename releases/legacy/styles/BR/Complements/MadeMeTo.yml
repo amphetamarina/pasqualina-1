@@ -1,0 +1,11 @@
+# Portuguese inserts "to" after a causative object ("me fez esperar").
+extends: existence
+message: "'%s' → English says '%s' (me fez esperar; no 'to')."
+level: warning
+ignorecase: true
+tokens:
+  - '(let|lets|letting|make|makes|made|making) (me|you|him|her|us|them) to (\w+)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bto (?=\w)', '']

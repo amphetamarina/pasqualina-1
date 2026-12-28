@@ -1,0 +1,14 @@
+# "outdoor" (anúncio) -> "billboard". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (outdoor)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(an? |the |this |that |my |your |his |her |their |our |big |huge |giant |new |old |digital |led |electronic |illuminated |roadside |highway |road |street |city |downtown |advertising |political |campaign |election |commercial |company |brand |product |movie |film |concert |show |event |festival |sale |promotional |promo |rent an? |rent the |buy an? |buy the |put up an? |put up the |install an? |install the |see an? |see the |saw an? |saw the |pass by an? |pass by the |drive by an? |drive by the )(\w+ )?(outdoor|outdoors)\b(?! (activities|activity|adventure|adventures|area|areas|space|spaces|seating|dining|pool|pools|furniture|kitchen|kitchens|living|lighting|lights|light|gear|equipment|clothing|clothes|shoes|sports|sport|games|game|market|markets|concert|concerts|event|events|festival|festivals|wedding|weddings|party|parties|use|enthusiast|enthusiasts|education|school|schools|learning|classroom|classrooms|play|playground|playgrounds|recreation|advertising|advertisement|advertisements|ad|ads|media|signage|sign|signs|display|displays|billboard|billboards|screen|screens|camera|cameras|speaker|speakers|unit|units|shower|showers|toilet|toilets|bathroom|bathrooms|cat|cats|dog|dogs|pet|pets|plant|plants|garden|gardens|patio|patios|deck|decks|terrace|terraces|balcony|balconies|table|tables|chair|chairs|bench|benches|rug|rugs|mat|mats|heater|heaters|fireplace|fireplaces|grill|grills|oven|ovens|storage|shed|sheds))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\boutdoors\b', 'billboards']
+    - [regex, '(?i)\boutdoor\b', 'billboard']
+    - [regex, '(?i)\ban billboard(s?)\b', 'a billboard$1']

@@ -1,0 +1,17 @@
+# "resumo" -> "summary". Tense-preserving. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (resumo)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(a |the |this |my |your |short |brief |quick |small |little )?resume of (the|this|that|my|our|your|his|her|their|what|it|everything)\b'
+  - '\b(make|made|makes|making|do|did|does|doing|write|wrote|writes|writing|give|gave|gives|giving) (a |the |an |my |your |our |this )?(short |brief |quick |small |little |good )?resume\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^(making|doing|writing|giving)\b', 'writing']
+    - [regex, '(?i)^(made|did|wrote|gave)\b', 'wrote']
+    - [regex, '(?i)^(makes|does|writes|gives)\b', 'writes']
+    - [regex, '(?i)^(make|do|write|give)\b', 'write']
+    - [regex, '(?i)\bresume\b', 'summary']

@@ -1,0 +1,12 @@
+# "físico" -> "physicist". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (físico)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(nuclear|quantum|theoretical|particle|applied|modern|classical|famous|brilliant|great|german|british|american|brazilian|french|italian|russian|indian|japanese|chinese) physician\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bphysician\b', 'physicist']

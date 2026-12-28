@@ -1,0 +1,13 @@
+# "chip" (celular) -> "SIM card". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (chip)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(buy|bought|buying|buys|get|got|getting|gets|change|changed|changing|changes|new|old|prepaid|pre-paid|postpaid|post-paid|my|your|his|her|their|our|the|a|an|another|second|phone|cellphone|cell phone|mobile|vivo|claro|tim|oi) (a |an |the |new |old |prepaid |pre-paid |postpaid |post-paid |another |second |phone |cellphone |cell phone |mobile )?(chip|chips) (for|of|from|into|on|to|is|was|are|were|number|numbers|activation|store|stores|shop|shops)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bchips\b', 'SIM cards']
+    - [regex, '(?i)\bchip\b', 'SIM card']

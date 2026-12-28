@@ -1,0 +1,13 @@
+# "personagem" -> "character". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (personagem)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(main|principal|secondary|central|title|lead|leading|the|a|an|this|that|my|your|his|her|their|our|favorite|favourite|new|famous|fictional|historical|animated|cartoon|comic|comic book|video game|book|novel|film|movie|series|tv|television|soap opera|novela|telenovela|anime|manga|disney|marvel|dc|pixar|these|those|two|three|several|many|some|all|both|other|another|each|every|female|male|child|children|kid|kids|young|old|evil|good|bad|villain|hero|tragic|funny|serious|complex|major|minor|supporting|recurring|guest|background|named|unnamed|silent|player|non-player|npc|playable|hidden|secret|boss|enemy|ally|companion|sidekick|mentor|love interest|rival|antagonist|protagonist|narrator)\s+(\w+\s+)?(personage|personages)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bpersonages\b', 'characters']
+    - [regex, '(?i)\bpersonage\b', 'character']

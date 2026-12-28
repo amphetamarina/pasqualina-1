@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(pass) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)'
+  - '(passes) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)'
+  - '(passed) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)'
+  - '(passing) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)'
+action:
+  name: edit
+  params:
+    - [regex, '(Pass) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)', 'Go through $3$4']
+    - [regex, '(?i)(pass) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)', 'go through $3$4']
+    - [regex, '(?i)(passes) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)', 'goes through $3$4']
+    - [regex, '(?i)(passed) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)', 'went through $3$4']
+    - [regex, '(?i)(passing) (by|through) (a |some |many |several |much |hard |difficult |bad |tough )?(difficulty|difficulties|problems|hard times|situation|situations|moments|moment|phase|phases|crisis)', 'going through $3$4']

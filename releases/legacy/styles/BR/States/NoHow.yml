@@ -1,0 +1,17 @@
+# "não ter como" -> "have no way to". Computable, so it is an existence+edit
+# rule instead of a rephrase token in States/Phrases.yml; the pipeline keeps
+# person and tense. Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (não ter como)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:don''t|doesn''t|didn''t|do not|does not|did not|not)\s+have\s+how\s+to\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^(?:don''t|do not)\s+have\s+how\s+to\b', 'have no way to']
+    - [regex, '(?i)^(?:doesn''t|does not)\s+have\s+how\s+to\b', 'has no way to']
+    - [regex, '(?i)^(?:didn''t|did not)\s+have\s+how\s+to\b', 'had no way to']
+    - [regex, '(?i)^not\s+have\s+how\s+to\b', 'have no way to']

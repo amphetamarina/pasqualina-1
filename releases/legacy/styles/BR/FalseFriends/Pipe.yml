@@ -1,0 +1,12 @@
+# "pipa" -> "kite" (not "pipe"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (pipa)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(fly|flies|flew|flying|make|makes|made|making|build|builds|built|building|paper|kite|string of the) (a |the |my |his |her |their |our |paper )?(pipe|pipes)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bpipe(s?)\b', 'kite$1']

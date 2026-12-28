@@ -1,0 +1,126 @@
+I have hunger.
+We have hunger.
+He has hunger.
+I am with hunger.
+I have thirst.
+We have thirst.
+He has thirst.
+I am with thirst.
+I have sleep.
+We have sleep.
+He has sleep.
+I am with sleep.
+I have fear.
+We have fear.
+He has fear.
+I am with fear.
+I have shame.
+We have shame.
+He has shame.
+I am with shame.
+I have hurry.
+We have hurry.
+He has hurry.
+I am with hurry.
+I have luck.
+We have luck.
+He has luck.
+I am with luck.
+I have cold.
+We have cold.
+He has cold.
+I am with cold.
+I have heat.
+We have heat.
+He has heat.
+I am with heat.
+I have envy.
+We have envy.
+He has envy.
+I am with envy.
+I have jealousy.
+We have jealousy.
+He has jealousy.
+I am with jealousy.
+I am with hunger and she is with cold.
+He has luck in games.
+I have headache.
+He has fever.
+We have flu.
+I am with pain.
+I have reason.
+She has reason.
+We have reason.
+I am with reason.
+I have sure that it works.
+We have sure of it.
+He has sure of it.
+I have care with the glass.
+They have care with the box.
+She has care with the baby.
+I have laziness.
+We have laziness.
+He has laziness.
+I am agree.
+We are agree.
+I am with 30 years.
+She is with 25 years.
+There is no how to do it.
+He is agree.
+He was agree.
+I have not sure that it works.
+I have almost sure that it works.
+I have no sure.
+I have anger.
+We have anger.
+He has anger.
+I am with anger.
+I have rage.
+We have rage.
+He has rage.
+I am with rage.
+I have nausea.
+We have nausea.
+He has nausea.
+I am with nausea.
+I have dizziness.
+We have dizziness.
+He has dizziness.
+I am with dizziness.
+I have sleepiness.
+We have sleepiness.
+He has sleepiness.
+I am with sleepiness.
+I had hunger.
+We had hunger.
+I had thirst.
+We had thirst.
+I had sleep.
+We had sleep.
+I had fear.
+We had fear.
+I had shame.
+We had shame.
+I had hurry.
+We had hurry.
+I had luck.
+We had luck.
+I had cold.
+We had cold.
+I had heat.
+We had heat.
+I had envy.
+We had envy.
+I had jealousy.
+We had jealousy.
+I had anger.
+We had anger.
+I had rage.
+We had rage.
+I had nausea.
+We had nausea.
+I had dizziness.
+We had dizziness.
+I had sleepiness.
+We had sleepiness.
+I've hunger.

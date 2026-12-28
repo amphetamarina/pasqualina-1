@@ -1,0 +1,13 @@
+# "técnico" -> "coach" / "manager". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (técnico)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the|a|an|our|their|brazil''s|flamengo''s|the team''s|the club''s|the national team''s|new|former|head|assistant|interim|first-team|youth|under-20|u-20|women''s|men''s) (\w+ )?(technical|technicals) (of|for) (the |brazil|the brazilian team|the national team|the team|the club|the squad|the seleção|flamengo|corinthians|palmeiras|santos|são paulo|grêmio|internacional|cruzeiro|atlético|vasco|fluminense|botafogo)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\btechnicals\b', 'coaches']
+    - [regex, '(?i)\btechnical\b', 'coach']

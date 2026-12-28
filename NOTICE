@@ -1,0 +1,12 @@
+Pasqualina Model Family (b2, 1.0, 1.1, 1.2)
+Copyright 2026 Marina Rosa
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This project includes models derived from openbmb/MiniCPM5-1B-Base (Apache-2.0)
+and commercially permissive training and evaluation resources documented in
+ATTRIBUTIONS.md.

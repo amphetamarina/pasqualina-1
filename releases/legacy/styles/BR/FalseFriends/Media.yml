@@ -1,0 +1,14 @@
+# "média" -> "average" (not "media"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (média)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the |a |my |his |her |their |our )?media (of|in|at|for) (the )?(grades|notes|marks|scores|test|tests|exam|exams|class|semester|year|students|course|subject|subjects|matter|matters)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Media\b', 'Average']
+    - [regex, '(?i)\bmedia\b', 'average']
+    - [regex, '(?i)\ba average\b', 'an average']

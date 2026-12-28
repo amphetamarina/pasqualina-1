@@ -1,0 +1,13 @@
+# "atualmente" -> "currently". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (atualmente)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bactually (i|we|they|he|she|it|you) (live|work|study|am|are|is|have|has|use|stay|lives|works|studies|uses)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Actually\b', 'Currently']
+    - [regex, '(?i)\bactually\b', 'currently']

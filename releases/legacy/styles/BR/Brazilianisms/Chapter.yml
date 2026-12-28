@@ -1,0 +1,14 @@
+# "capítulo" (de série) -> "episode". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (capítulo)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '(?:a |an |the )?\bchapter(s?) of (the |this |that |my |your |his |her |their |our |a |an |season \d+ of |the first season of |the last season of |the new season of |the final season of )?(series|serie|show|shows|soap|soap opera|soap operas|novela|novelas|telenovela|telenovelas|sitcom|sitcoms|anime|animes|cartoon|cartoons|drama|dramas|dorama|doramas|season|seasons|podcast|podcasts)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bchapters\b', 'episodes']
+    - [regex, '(?i)\bchapter\b', 'episode']
+    - [regex, '(?i)\ba episode(s?)\b', 'an episode$1']

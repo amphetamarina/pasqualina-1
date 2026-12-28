@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |one |the )?(party|parties|barbecue|bbq|churrasco)'
+  - '(makes) (a |one |the )?(party|parties|barbecue|bbq|churrasco)'
+  - '(made) (a |one |the )?(party|parties|barbecue|bbq|churrasco)'
+  - '(making) (a |one |the )?(party|parties|barbecue|bbq|churrasco)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |one |the )?(party|parties|barbecue|bbq|churrasco)', 'Throw $2$3']
+    - [regex, '(?i)(make) (a |one |the )?(party|parties|barbecue|bbq|churrasco)', 'throw $2$3']
+    - [regex, '(?i)(makes) (a |one |the )?(party|parties|barbecue|bbq|churrasco)', 'throws $2$3']
+    - [regex, '(?i)(made) (a |one |the )?(party|parties|barbecue|bbq|churrasco)', 'threw $2$3']
+    - [regex, '(?i)(making) (a |one |the )?(party|parties|barbecue|bbq|churrasco)', 'throwing $2$3']

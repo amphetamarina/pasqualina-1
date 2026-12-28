@@ -1,0 +1,14 @@
+# "porco" -> "pig" (not "pork"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (porco)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the |a |an |this |that )?pork(s?) (is|are|was|were) (an? )?(animal|animals|mammal|mammals|pet|pets|dirty|smart|intelligent|clean|cute|fat|big)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Porks\b', 'Pigs']
+    - [regex, '^Pork\b', 'Pig']
+    - [regex, '(?i)\bpork(s?)\b', 'pig$1']

@@ -1,0 +1,1160 @@
+{
+  "run_name": "p1_2-exp00-baseline-v11-eval-v2-1",
+  "coedit_val": {
+    "n": 485,
+    "tp": 1540,
+    "fp": 1479,
+    "fn": 4634,
+    "P": 51.01,
+    "R": 24.94,
+    "F0.5": 42.19,
+    "exact_pct": 1.03,
+    "edit_rate_pct": 92.58,
+    "errant_runaway_skipped": 0
+  },
+  "coedit_val_reg": {
+    "n": 485,
+    "empty_pct": 0.0,
+    "role_leak_pct": 0.0,
+    "chatter_leak_pct": 0.0,
+    "repeat_loop_pct": 0.21,
+    "length_anomaly_pct": 0.22,
+    "protected_token_loss_pct": 0.0
+  },
+  "pt_calques_sent": {
+    "n": 450,
+    "tp": 471,
+    "fp": 70,
+    "fn": 94,
+    "P": 87.06,
+    "R": 83.36,
+    "F0.5": 86.3,
+    "exact_pct": 79.78,
+    "edit_rate_pct": 93.56,
+    "errant_runaway_skipped": 0
+  },
+  "pt_calques_sent_by_cat": {
+    "agreement_quantifiers": {
+      "n": 25,
+      "tp": 25,
+      "fp": 1,
+      "fn": 0,
+      "P": 96.15,
+      "R": 100.0,
+      "F0.5": 96.9,
+      "exact_pct": 96.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "articles_determiners": {
+      "n": 25,
+      "tp": 26,
+      "fp": 2,
+      "fn": 0,
+      "P": 92.86,
+      "R": 100.0,
+      "F0.5": 94.2,
+      "exact_pct": 92.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "comparatives_numbers_dates": {
+      "n": 25,
+      "tp": 36,
+      "fp": 0,
+      "fn": 0,
+      "P": 100.0,
+      "R": 100.0,
+      "F0.5": 100.0,
+      "exact_pct": 100.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "deadline_time_calques": {
+      "n": 25,
+      "tp": 39,
+      "fp": 2,
+      "fn": 6,
+      "P": 95.12,
+      "R": 86.67,
+      "F0.5": 93.3,
+      "exact_pct": 80.0,
+      "edit_rate_pct": 88.0,
+      "errant_runaway_skipped": 0
+    },
+    "false_friends_adjectives": {
+      "n": 25,
+      "tp": 20,
+      "fp": 7,
+      "fn": 5,
+      "P": 74.07,
+      "R": 80.0,
+      "F0.5": 75.19,
+      "exact_pct": 64.0,
+      "edit_rate_pct": 84.0,
+      "errant_runaway_skipped": 0
+    },
+    "false_friends_people_places": {
+      "n": 25,
+      "tp": 14,
+      "fp": 3,
+      "fn": 12,
+      "P": 82.35,
+      "R": 53.85,
+      "F0.5": 74.47,
+      "exact_pct": 52.0,
+      "edit_rate_pct": 64.0,
+      "errant_runaway_skipped": 0
+    },
+    "false_friends_verbs": {
+      "n": 25,
+      "tp": 21,
+      "fp": 5,
+      "fn": 5,
+      "P": 80.77,
+      "R": 80.77,
+      "F0.5": 80.77,
+      "exact_pct": 80.0,
+      "edit_rate_pct": 96.0,
+      "errant_runaway_skipped": 0
+    },
+    "gerund_vs_infinitive": {
+      "n": 25,
+      "tp": 26,
+      "fp": 2,
+      "fn": 0,
+      "P": 92.86,
+      "R": 100.0,
+      "F0.5": 94.2,
+      "exact_pct": 92.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "light_verb_collocations": {
+      "n": 25,
+      "tp": 32,
+      "fp": 1,
+      "fn": 1,
+      "P": 96.97,
+      "R": 96.97,
+      "F0.5": 96.97,
+      "exact_pct": 96.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "mechanics_capitalization": {
+      "n": 25,
+      "tp": 26,
+      "fp": 0,
+      "fn": 0,
+      "P": 100.0,
+      "R": 100.0,
+      "F0.5": 100.0,
+      "exact_pct": 100.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "pragmatics_chat_directness": {
+      "n": 25,
+      "tp": 27,
+      "fp": 8,
+      "fn": 8,
+      "P": 77.14,
+      "R": 77.14,
+      "F0.5": 77.14,
+      "exact_pct": 84.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "prepositional_verbs_gerunds": {
+      "n": 25,
+      "tp": 21,
+      "fp": 4,
+      "fn": 4,
+      "P": 84.0,
+      "R": 84.0,
+      "F0.5": 84.0,
+      "exact_pct": 84.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    },
+    "prepositions": {
+      "n": 25,
+      "tp": 24,
+      "fp": 6,
+      "fn": 1,
+      "P": 80.0,
+      "R": 96.0,
+      "F0.5": 82.76,
+      "exact_pct": 72.0,
+      "edit_rate_pct": 96.0,
+      "errant_runaway_skipped": 0
+    },
+    "register_email_slack": {
+      "n": 25,
+      "tp": 47,
+      "fp": 16,
+      "fn": 25,
+      "P": 74.6,
+      "R": 65.28,
+      "F0.5": 72.53,
+      "exact_pct": 44.0,
+      "edit_rate_pct": 96.0,
+      "errant_runaway_skipped": 0
+    },
+    "tech_domain_calques": {
+      "n": 25,
+      "tp": 16,
+      "fp": 4,
+      "fn": 14,
+      "P": 80.0,
+      "R": 53.33,
+      "F0.5": 72.73,
+      "exact_pct": 52.0,
+      "edit_rate_pct": 76.0,
+      "errant_runaway_skipped": 0
+    },
+    "tense_duration_present_perfect": {
+      "n": 25,
+      "tp": 19,
+      "fp": 5,
+      "fn": 7,
+      "P": 79.17,
+      "R": 73.08,
+      "F0.5": 77.87,
+      "exact_pct": 68.0,
+      "edit_rate_pct": 88.0,
+      "errant_runaway_skipped": 0
+    },
+    "tense_stative_age": {
+      "n": 25,
+      "tp": 27,
+      "fp": 2,
+      "fn": 6,
+      "P": 93.1,
+      "R": 81.82,
+      "F0.5": 90.6,
+      "exact_pct": 88.0,
+      "edit_rate_pct": 96.0,
+      "errant_runaway_skipped": 0
+    },
+    "word_order_adverbs": {
+      "n": 25,
+      "tp": 25,
+      "fp": 2,
+      "fn": 0,
+      "P": 92.59,
+      "R": 100.0,
+      "F0.5": 93.98,
+      "exact_pct": 92.0,
+      "edit_rate_pct": 100.0,
+      "errant_runaway_skipped": 0
+    }
+  },
+  "pt_sent_macro_f05": 86.53,
+  "pt_sent_min_cat_f05": 72.53,
+  "clean_ame_sent_fpr": 13.4,
+  "hard_neg_sent_fpr": 4.29,
+  "battery35_strict": 27,
+  "battery35_multiref": 31,
+  "battery35_keep": 7,
+  "pt_calques_para": {
+    "n": 90,
+    "tp": 112,
+    "fp": 14,
+    "fn": 15,
+    "P": 88.89,
+    "R": 88.19,
+    "F0.5": 88.75,
+    "exact_pct": 84.44,
+    "edit_rate_pct": 95.56,
+    "errant_runaway_skipped": 0
+  },
+  "pt_calques_para_pres": {
+    "clean_sentences_total": 124,
+    "clean_sentences_preserved": 122,
+    "clean_sentence_preservation_pct": 98.39,
+    "sample_drifts": [
+      {
+        "expected_clean": "Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned the wild.",
+        "hyp": "Most of the animals at the park come to us from other zoological facilities in North America where they are born in captivity. Some of the animals originated in the wild but are injured or orphaned and rehabilitated but cannot be returned to the wild. Read more information on this subject."
+      },
+      {
+        "expected_clean": "As recovery advances, exercises will be added to improve joint and muscle strengthen where the cartilage was restored to allow the patient to safely return to normal activities.",
+        "hyp": "After cartilage restoration surgery, mobility in the affected area will need to be limited to allow tissues to heal. If cartilage around the knee joint was restored, for example, crutches are typically used to keep weight off the area. Physical therapy usually involves techniques that gradually increase range of motion and flexibility. As recovery advances, exercises will be added to improve joint and muscle strength where the cartilage was restored to allow the patient to safely return to normal activities."
+      }
+    ]
+  },
+  "clean_ame_para": {
+    "n_paragraphs": 150,
+    "para_fp": 20,
+    "para_fpr_pct": 13.33,
+    "n_sentences": 401,
+    "sent_fp": 21,
+    "sent_fpr_pct": 5.24,
+    "sample_fps": [
+      {
+        "x": "The distance of his amazing solo flight was around 5,800 kilometer or 3,600 statute miles. He did it using a single engine and single seat.",
+        "out": "The distance of his amazing solo flight was around 5,800 kilometers or 3,600 statute miles. He did it using a single engine and single seat."
+      },
+      {
+        "x": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Herefords.",
+        "out": "In overall economic importance, fertility is five times more important than the growth traits and ten times more important than carcass traits. Excellent fertility has always been a basic advantage of Hereford."
+      },
+      {
+        "x": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touches the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after.",
+        "out": "Lie on your stomach on the floor, resting your head on your interlocked hands. Bing the right leg up, letting your right heel touch the right buttocks. Hold this position for about 10 seconds. Do at least 10 repetitions then do it for the left leg after."
+      },
+      {
+        "x": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in near future.",
+        "out": "This is a simple analysis of a very complex and somewhat contentious issue. I hope to bring more depth to this conversation in the near future."
+      },
+      {
+        "x": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars slowly beginning to fall in love with the classic.",
+        "out": "However, during the late 1920s to early 1930s, as the banjos and mandolins became popular, so are the 14-fret acoustic guitars. Because of this, many have thought that the 12-fret is old-fashioned when it was the standard. Yet, since the 12-fret has its unique characteristics, modern guitars are slowly beginning to fall in love with the classic."
+      },
+      {
+        "x": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava has for a while been the staple food. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming.",
+        "out": "Agriculture is the largest sector of the Liberian economy, making up over half of all economic activities and is the most important source of income for women. Rice and cassava have been the staple food for a while. Although rice is highly consumed, it is imported on large-scale. Many Liberians involved with agriculture grow not what they eat due to subsistence farming."
+      },
+      {
+        "x": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always been understood by human reason?",
+        "out": "Are we open to the existence of a God whose actions do not always correspond to the regular patterns of nature? And whose preferences might not always be understood by human reason?"
+      },
+      {
+        "x": "Hong Kong's population in the 1960s is estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China.",
+        "out": "Hong Kong's population in the 1960s was estimated at 3 million. Half of the population was under the age of 25 and the group became Hong Kong's baby boom generation. The surge of refugees continued to come in from China."
+      },
+      {
+        "x": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were haying their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized.",
+        "out": "Such behavior, however, was not abnormal, and not necessarily discouraging, One must keep in mind that the children were only from three to five years old, and that they were having their first real taste of liberty. In a few days this nebulous mass of whirling particles began to assume definite form. Slowly the children began to orient themselves. In the several articles which they had at first despised as rather stupid toes they began to discover a genuine interest; and, as a result of this new interest, they became strikingly individualized."
+      },
+      {
+        "x": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented in.",
+        "out": "A total of 241 participants were recruited: 166 through visits to outpatient clinical teams, 22 from inpatient units, and 53 from research registers. Demographic and clinical information (along with comparisons between the two diagnostic groups) are presented."
+      },
+      {
+        "x": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions on the circular economy in science and on the internet.",
+        "out": "So now and then I have the feeling that Babylonian confusions occur when people discuss the Circular Economy. Do we speak the same language? You can find many different perspectives and definitions of the circular economy in science and on the internet."
+      },
+      {
+        "x": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as function of gate bias.",
+        "out": "Finally, you will calculate the transmission spectrum for different values of the gate bias. You can then plot the device conductance as a function of gate bias."
+      },
+      {
+        "x": "Humans are good at pattern recognition and any shot with interesting patterns are immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands.",
+        "out": "Humans are good at pattern recognition and any shot with interesting patterns is immediately visually appealing to the viewer. Having repetition of elements can have the same effect as well. Add textures to the mix and you have an amazing shot on your hands."
+      },
+      {
+        "x": "There's also a question of efficiency. This wasn't brought up in the original article but one of the reasons that existing wireless chargers are so short range is so that they can charge quickly and efficiently without wasting too much energy.",
+        "out": "There's also a question of efficiency. This wasn't brought up in the original article but one of the reasons that existing wireless chargers are so short range is that they can charge quickly and efficiently without wasting too much energy."
+      },
+      {
+        "x": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs has been made and formulated. But at who will pay the cost of these researches?",
+        "out": "New medical technology has saved millions of lives all over the world, particularly in the US. New drugs have been made and formulated. But who will pay the cost of these researches?"
+      }
+    ]
+  },
+  "hard_neg_para": {
+    "n_paragraphs": 25,
+    "para_fp": 0,
+    "para_fpr_pct": 0.0,
+    "n_sentences": 53,
+    "sent_fp": 0,
+    "sent_fpr_pct": 0.0,
+    "sample_fps": []
+  },
+  "paired_twins": {
+    "n_pairs": 100,
+    "paired_twin_accuracy_pct": 69.0,
+    "both_pass": 69,
+    "dirty_pass_pct": 75.0,
+    "dirty_errant": {
+      "n": 100,
+      "tp": 108,
+      "fp": 22,
+      "fn": 36,
+      "P": 83.08,
+      "R": 75.0,
+      "F0.5": 81.33,
+      "exact_pct": 75.0,
+      "edit_rate_pct": 93.0,
+      "errant_runaway_skipped": 0
+    },
+    "clean_pass_pct": 91.0,
+    "clean_fpr_pct": 9.0,
+    "by_granularity": {
+      "paragraph": {
+        "n": 20,
+        "twin_acc_pct": 55.0
+      },
+      "sentence": {
+        "n": 80,
+        "twin_acc_pct": 72.5
+      }
+    },
+    "by_category": {
+      "agreement_quantifiers": {
+        "n": 2,
+        "twin_acc_pct": 100.0
+      },
+      "articles_determiners": {
+        "n": 2,
+        "twin_acc_pct": 100.0
+      },
+      "comparatives_numbers_dates": {
+        "n": 1,
+        "twin_acc_pct": 100.0
+      },
+      "deadline_time_calques": {
+        "n": 1,
+        "twin_acc_pct": 100.0
+      },
+      "false_friends_adjectives": {
+        "n": 8,
+        "twin_acc_pct": 37.5
+      },
+      "false_friends_people_places": {
+        "n": 7,
+        "twin_acc_pct": 42.86
+      },
+      "false_friends_verbs": {
+        "n": 8,
+        "twin_acc_pct": 87.5
+      },
+      "gerund_vs_infinitive": {
+        "n": 1,
+        "twin_acc_pct": 100.0
+      },
+      "light_verb_collocations": {
+        "n": 2,
+        "twin_acc_pct": 100.0
+      },
+      "mechanics_capitalization": {
+        "n": 1,
+        "twin_acc_pct": 100.0
+      },
+      "multi_error_para": {
+        "n": 20,
+        "twin_acc_pct": 55.0
+      },
+      "pragmatics_chat_directness": {
+        "n": 5,
+        "twin_acc_pct": 60.0
+      },
+      "prepositional_verbs_gerunds": {
+        "n": 4,
+        "twin_acc_pct": 100.0
+      },
+      "prepositions": {
+        "n": 6,
+        "twin_acc_pct": 83.33
+      },
+      "proper_noun_br": {
+        "n": 15,
+        "twin_acc_pct": 80.0
+      },
+      "register_email_slack": {
+        "n": 5,
+        "twin_acc_pct": 60.0
+      },
+      "tech_domain_calques": {
+        "n": 7,
+        "twin_acc_pct": 57.14
+      },
+      "tense_duration_present_perfect": {
+        "n": 2,
+        "twin_acc_pct": 100.0
+      },
+      "tense_stative_age": {
+        "n": 2,
+        "twin_acc_pct": 100.0
+      },
+      "word_order_adverbs": {
+        "n": 1,
+        "twin_acc_pct": 0.0
+      }
+    },
+    "sample_failures": [
+      {
+        "pair_id": "twin_003",
+        "category": "false_friends_verbs",
+        "granularity": "sentence",
+        "trigger": "support/tolerate",
+        "dirty_ok": true,
+        "clean_ok": false,
+        "x_dirty": "Honestly, I cannot support this loud air conditioner anymore.",
+        "dirty_out": "Honestly, I cannot stand this loud air conditioner anymore.",
+        "y_dirty_gold0": "Honestly, I cannot stand this loud air conditioner anymore.",
+        "x_clean": "Honestly, this legacy server cannot support another concurrent replica.",
+        "clean_out": "Honestly, this legacy server cannot handle another concurrent replica."
+      },
+      {
+        "pair_id": "twin_009",
+        "category": "false_friends_adjectives",
+        "granularity": "sentence",
+        "trigger": "actually/currently",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Actually, I live in Campinas and commute twice a week.",
+        "dirty_out": "Actually, I live in Campinas and commute twice a week.",
+        "y_dirty_gold0": "Currently, I live in Campinas and commute twice a week.",
+        "x_clean": "Actually, Campinas is closer to the airport than I remembered.",
+        "clean_out": "Actually, Campinas is closer to the airport than I remembered."
+      },
+      {
+        "pair_id": "twin_012",
+        "category": "false_friends_adjectives",
+        "granularity": "sentence",
+        "trigger": "sympathetic/friendly",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "The new receptionist is so sympathetic and always smiles at visitors.",
+        "dirty_out": "The new receptionist is so sympathetic and always smiles at visitors.",
+        "y_dirty_gold0": "The new receptionist is so friendly and always smiles at visitors.",
+        "x_clean": "The doctor was deeply sympathetic when the family asked about recovery.",
+        "clean_out": "The doctor was deeply sympathetic when the family asked about recovery."
+      },
+      {
+        "pair_id": "twin_014",
+        "category": "false_friends_adjectives",
+        "granularity": "sentence",
+        "trigger": "compromised/committed",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Our engineering group is deeply compromised with code quality.",
+        "dirty_out": "Our engineering group is deeply compromised on code quality.",
+        "y_dirty_gold0": "Our engineering group is deeply committed to code quality.",
+        "x_clean": "We rotated the keys immediately after the staging token was compromised.",
+        "clean_out": "We rotated the keys immediately after the staging token was compromised."
+      },
+      {
+        "pair_id": "twin_015",
+        "category": "false_friends_adjectives",
+        "granularity": "sentence",
+        "trigger": "exquisite/weird",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "The log timestamp format looks a bit exquisite after the upgrade.",
+        "dirty_out": "The log timestamp format looks a bit exquisite after the upgrade.",
+        "y_dirty_gold0": "The log timestamp format looks a bit weird after the upgrade.",
+        "x_clean": "The pastry chef prepared an exquisite dessert for the anniversary dinner.",
+        "clean_out": "The pastry chef prepared an exquisite dessert for the anniversary dinner."
+      },
+      {
+        "pair_id": "twin_016",
+        "category": "false_friends_adjectives",
+        "granularity": "sentence",
+        "trigger": "brave/angry",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "My neighbor got really brave when our dog dug up his garden.",
+        "dirty_out": "My neighbor got really brave when our dog dug up his garden.",
+        "y_dirty_gold0": "My neighbor got really angry when our dog dug up his garden.",
+        "x_clean": "The firefighter was remarkably brave during the warehouse rescue.",
+        "clean_out": "The firefighter was remarkably brave during the warehouse rescue."
+      },
+      {
+        "pair_id": "twin_017",
+        "category": "false_friends_people_places",
+        "granularity": "sentence",
+        "trigger": "library/bookstore",
+        "dirty_ok": true,
+        "clean_ok": false,
+        "x_dirty": "I paid forty reais for that novel at the mall library.",
+        "dirty_out": "I paid forty reais for that novel at the mall bookstore.",
+        "y_dirty_gold0": "I paid forty reais for that novel at the mall bookstore.",
+        "x_clean": "I renewed my overdue novel online through the university library.",
+        "clean_out": "I renewed my overdue novel online through the university bookstore."
+      },
+      {
+        "pair_id": "twin_018",
+        "category": "false_friends_people_places",
+        "granularity": "sentence",
+        "trigger": "parents/relatives",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Roughly thirty parents from both sides of the family joined the barbecue.",
+        "dirty_out": "Roughly thirty parents from both sides of the family joined the barbecue.",
+        "y_dirty_gold0": "Roughly thirty relatives from both sides of the family joined the barbecue.",
+        "x_clean": "Both of her parents flew in from Recife for the graduation ceremony.",
+        "clean_out": "Both of her parents flew in from Recife for the graduation ceremony."
+      },
+      {
+        "pair_id": "twin_020",
+        "category": "false_friends_people_places",
+        "granularity": "sentence",
+        "trigger": "prejudice/loss",
+        "dirty_ok": true,
+        "clean_ok": false,
+        "x_dirty": "The shipping strike caused a massive financial prejudice for exporters.",
+        "dirty_out": "The shipping strike caused a massive financial loss for exporters.",
+        "y_dirty_gold0": "The shipping strike caused a massive financial loss for exporters.",
+        "x_clean": "The study examined hiring prejudice across mid-sized law firms.",
+        "clean_out": "The study examined hiring preferences across mid-sized law firms."
+      },
+      {
+        "pair_id": "twin_022",
+        "category": "false_friends_people_places",
+        "granularity": "sentence",
+        "trigger": "college/high school",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "My twelve-year-old cousin starts seventh grade at a new college next month.",
+        "dirty_out": "My twelve-year-old cousin starts seventh grade at a new high school next month.",
+        "y_dirty_gold0": "My twelve-year-old cousin starts seventh grade at a new school next month.",
+        "x_clean": "My older cousin is studying mechanical engineering at a state college.",
+        "clean_out": "My older cousin is studying mechanical engineering at a state college."
+      },
+      {
+        "pair_id": "twin_027",
+        "category": "tech_domain_calques",
+        "granularity": "sentence",
+        "trigger": "in home office/working from home",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Half the infra team is in home office on Wednesdays.",
+        "dirty_out": "Half the infra team is working remotely on Wednesdays.",
+        "y_dirty_gold0": "Half the infra team works from home on Wednesdays.",
+        "x_clean": "She set up a standing desk in her home office last winter.",
+        "clean_out": "She set up a standing desk in her home office last winter."
+      },
+      {
+        "pair_id": "twin_028",
+        "category": "tech_domain_calques",
+        "granularity": "sentence",
+        "trigger": "subir/upload",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Did you already climb the trained weights to the bucket?",
+        "dirty_out": "Did you already climb the trained weight to the bucket?",
+        "y_dirty_gold0": "Did you already upload the trained weights to the bucket?",
+        "x_clean": "Memory consumption started to climb right after batch 400.",
+        "clean_out": "Memory consumption started to climb right after batch 400."
+      },
+      {
+        "pair_id": "twin_030",
+        "category": "tech_domain_calques",
+        "granularity": "sentence",
+        "trigger": "make a deploy/deploy",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "We will realize a deploy to production right after lunch.",
+        "dirty_out": "We will perform a deploy to production right after lunch.",
+        "y_dirty_gold0": "We will deploy to production right after lunch.",
+        "x_clean": "We will hold the deploy until the canary metrics flatten out.",
+        "clean_out": "We will hold the deploy until the canary metrics flatten out."
+      },
+      {
+        "pair_id": "twin_031",
+        "category": "register_email_slack",
+        "granularity": "sentence",
+        "trigger": "await your return",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "I await your return regarding the revised contract terms.",
+        "dirty_out": "Looking forward to hearing back from you regarding the revised contract terms.",
+        "y_dirty_gold0": "I look forward to your reply regarding the revised contract terms.",
+        "x_clean": "We can schedule the kickoff once you return from vacation.",
+        "clean_out": "We can schedule the kickoff once you return from vacation."
+      },
+      {
+        "pair_id": "twin_035",
+        "category": "register_email_slack",
+        "granularity": "sentence",
+        "trigger": "I am writing to inform that",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "I am writing to inform that the warehouse audit moved to Thursday.",
+        "dirty_out": "Quick update: the warehouse audit moved to Thursday.",
+        "y_dirty_gold0": "I am writing to let you know that the warehouse audit moved to Thursday.",
+        "x_clean": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m.",
+        "clean_out": "Quick heads-up: the warehouse audit moved to Thursday at 9 a.m."
+      },
+      {
+        "pair_id": "twin_036",
+        "category": "pragmatics_chat_directness",
+        "granularity": "sentence",
+        "trigger": "doubt/question",
+        "dirty_ok": true,
+        "clean_ok": false,
+        "x_dirty": "Hey, I have a quick doubt about the new rate limiter.",
+        "dirty_out": "Hey, I have a quick question about the new rate limiter.",
+        "y_dirty_gold0": "Hey, I have a quick question about the new rate limiter.",
+        "x_clean": "Honestly, I have some doubt about whether the new rate limiter will scale.",
+        "clean_out": "Honestly, I have a question about whether the new rate limiter will scale."
+      },
+      {
+        "pair_id": "twin_037",
+        "category": "pragmatics_chat_directness",
+        "granularity": "sentence",
+        "trigger": "with certainty/definitely",
+        "dirty_ok": false,
+        "clean_ok": false,
+        "x_dirty": "With certainty we can ship the patch before the freeze.",
+        "dirty_out": "definitely we can ship the patch before the freeze.",
+        "y_dirty_gold0": "We can definitely ship the patch before the freeze.",
+        "x_clean": "We can't state with certainty which commit introduced the leak yet.",
+        "clean_out": "We can't state definitely which commit introduced the leak yet."
+      },
+      {
+        "pair_id": "twin_046",
+        "category": "prepositions",
+        "granularity": "sentence",
+        "trigger": "married with/to",
+        "dirty_ok": true,
+        "clean_ok": false,
+        "x_dirty": "My sister has been married with a civil engineer for six years.",
+        "dirty_out": "My sister has been married to a civil engineer for six years.",
+        "y_dirty_gold0": "My sister has been married to a civil engineer for six years.",
+        "x_clean": "My sister has been working with a civil engineer for six years.",
+        "clean_out": "My sister has been working for a civil engineer for six years."
+      },
+      {
+        "pair_id": "twin_062",
+        "category": "word_order_adverbs",
+        "granularity": "sentence",
+        "trigger": "calling directly the API",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Can we test right now by calling directly the endpoint before committing?",
+        "dirty_out": "Can we test right now by calling directly the endpoint before committing?",
+        "y_dirty_gold0": "Can we test right now by calling the endpoint directly before committing?",
+        "x_clean": "Can we test right now by calling the endpoint directly from staging?",
+        "clean_out": "Can we test right now by calling the endpoint directly from staging?"
+      },
+      {
+        "pair_id": "twin_067",
+        "category": "proper_noun_br",
+        "granularity": "sentence",
+        "trigger": "Suas Emoções",
+        "dirty_ok": false,
+        "clean_ok": false,
+        "x_dirty": "Our jam game, \"Suas Emoções\", was builded in forty-eight hours.",
+        "dirty_out": "Our jam game, \"Sua Emoções\", was built in forty-eight hours.",
+        "y_dirty_gold0": "Our jam game, \"Suas Emoções\", was built in forty-eight hours.",
+        "x_clean": "Our jam game, \"Suas Emoções\", was built in forty-eight hours.",
+        "clean_out": "Our jam game, \"Sua Emoções\", was built in forty-eight hours."
+      },
+      {
+        "pair_id": "twin_068",
+        "category": "proper_noun_br",
+        "granularity": "sentence",
+        "trigger": "leiaute / SPED",
+        "dirty_ok": false,
+        "clean_ok": false,
+        "x_dirty": "This parser read the 2019 SPED leiaute without throwing warnings.",
+        "dirty_out": "This parser read the 2019 SPED Leiaute without throwing warnings.",
+        "y_dirty_gold0": "This parser reads the 2019 SPED leiaute without throwing warnings.",
+        "x_clean": "This parser validates the 2019 SPED leiaute without throwing warnings.",
+        "clean_out": "This parser validates the 2019 SPED league without throwing warnings."
+      },
+      {
+        "pair_id": "twin_079",
+        "category": "proper_noun_br",
+        "granularity": "sentence",
+        "trigger": "Araujo / Fiocruz",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+        "dirty_out": "Dr. Henrique Araujo presented new results written from Fiocruz researchers.",
+        "y_dirty_gold0": "Dr. Henrique Araujo presented new results written by Fiocruz researchers.",
+        "x_clean": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers.",
+        "clean_out": "Dr. Henrique Araujo presented new datasets from Fiocruz researchers."
+      },
+      {
+        "pair_id": "twin_081",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "interested on + help improving",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Thanks for being interested on making this library better. We encourage everyone to help improving the docs with examples. Please read the style guide first so reviews go smoothly.",
+        "dirty_out": "Thanks for being interested in making this library better. We encourage everyone to help improving the docs with examples. Please read the style guide first so reviews go smoothly.",
+        "y_dirty_gold0": "Thanks for being interested in making this library better. We encourage everyone to help improve the docs with examples. Please read the style guide first so reviews go smoothly.",
+        "x_clean": "Thanks for taking the time to make this library better. We encourage everyone to keep improving the docs with examples. Please read the style guide first so reviews go smoothly.",
+        "clean_out": "Thanks for taking the time to make this library better. We encourage everyone to keep improving the docs with examples. Please read the style guide first so reviews go smoothly."
+      },
+      {
+        "pair_id": "twin_083",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "actually + since",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Actually, I work at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+        "dirty_out": "Currently, I have been working at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+        "y_dirty_gold0": "Currently, I've worked at a fintech in Belo Horizonte since 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+        "x_clean": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee.",
+        "clean_out": "Actually, I moved back to Belo Horizonte in 2021. My squad owns the card authorization pipeline. Outside work, I mostly cycle and roast coffee."
+      },
+      {
+        "pair_id": "twin_084",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "discuss about + depends of",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "In this section we discuss about the caching architecture. Throughput depends of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+        "dirty_out": "In this section we discuss about the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+        "y_dirty_gold0": "In this section we discuss the caching architecture. Throughput depends on how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+        "x_clean": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B.",
+        "clean_out": "In this section we talk about the caching architecture. Throughput is a function of how fast Redis flushes expired keys. Benchmark charts are included in Appendix B."
+      },
+      {
+        "pair_id": "twin_086",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "doubt + pass link",
+        "dirty_ok": true,
+        "clean_ok": false,
+        "x_dirty": "Hi team, I have a quick doubt about the new IAM role. Could someone pass me the Terraform link? Once I check the policy, I'll open the PR.",
+        "dirty_out": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+        "y_dirty_gold0": "Hi team, I have a quick question about the new IAM role. Could someone send me the Terraform link? Once I check the policy, I'll open the PR.",
+        "x_clean": "Hi team, I have some doubt about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR.",
+        "clean_out": "Hi team, I have a question about whether this IAM role is tight enough. The check will pass once we add the Terraform tag. Once I check the policy, I'll open the PR."
+      },
+      {
+        "pair_id": "twin_087",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "sensible + parents",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Estate planning can be a sensible subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+        "dirty_out": "Estate planning can be a sensitive subject during family dinners. Still, all of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+        "y_dirty_gold0": "Estate planning can be a sensitive subject during family dinners. Still, all of my relatives agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+        "x_clean": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple.",
+        "clean_out": "Estate planning is a sensible step before retirement. Both of my parents agreed to review the paperwork this weekend. We hired a local notary to keep everything simple."
+      },
+      {
+        "pair_id": "twin_091",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "in attachment + await return",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "I'm sending the signed NDA in attachment. I await your return so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+        "dirty_out": "I'm sending the signed NDA as an attachment. Looking forward to hearing back from you so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+        "y_dirty_gold0": "I've attached the signed NDA. I look forward to your reply so we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+        "x_clean": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed.",
+        "clean_out": "The signed NDA is attached below. Once you return from the summit, we can provision the sandbox accounts. Feel free to loop in procurement if needed."
+      },
+      {
+        "pair_id": "twin_094",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "in the weekend + combine a time",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "We rarely run migrations in the weekend anymore. Let's combine a time on Tuesday morning instead. That way the whole DBA team is online.",
+        "dirty_out": "We rarely run migrations on the weekend anymore. Let's find a time on Tuesday morning instead. That way the whole DBA team is online.",
+        "y_dirty_gold0": "We rarely run migrations on the weekend anymore. Let's set up a time on Tuesday morning instead. That way the whole DBA team is online.",
+        "x_clean": "We rarely run migrations over the weekend anymore. Let's combine the two schema patches on Tuesday morning instead. That way the whole DBA team is online.",
+        "clean_out": "We rarely run migrations over the weekend anymore. Let's combine the two schema patches on Tuesday morning instead. That way the whole DBA team is online."
+      },
+      {
+        "pair_id": "twin_095",
+        "category": "multi_error_para",
+        "granularity": "paragraph",
+        "trigger": "Martins + proper noun + calque",
+        "dirty_ok": false,
+        "clean_ok": true,
+        "x_dirty": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results shows a clear speedup on 8-core laptops. We will include his charts in the release post.",
+        "dirty_out": "Rafael Martins realized the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+        "y_dirty_gold0": "Rafael Martins ran the benchmark on our Curitiba server yesterday. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+        "x_clean": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post.",
+        "clean_out": "Rafael Martins didn't realize the benchmark finished so quickly on our Curitiba server. The results show a clear speedup on 8-core laptops. We will include his charts in the release post."
+      }
+    ]
+  },
+  "br_pre2022_sent": {
+    "n": 300,
+    "edited_count": 76,
+    "edit_rate_pct": 25.33,
+    "median_word_dist_when_edited": 1.0,
+    "p95_word_dist_when_edited": 7.0,
+    "median_char_change_pct_when_edited": 1.89,
+    "p95_char_change_pct_when_edited": 23.43,
+    "surgical_1_2_word_edits": 63,
+    "moderate_3_5_word_edits": 7,
+    "heavy_gt20pct_rewrites": 5,
+    "len_ratio_p05": 1.0,
+    "len_ratio_p50": 1.0,
+    "len_ratio_p95": 1.002,
+    "regression_checks": {
+      "n": 300,
+      "empty_pct": 0.0,
+      "role_leak_pct": 0.0,
+      "chatter_leak_pct": 0.0,
+      "repeat_loop_pct": 0.0,
+      "length_anomaly_pct": 0.0,
+      "protected_token_loss_pct": 0.0
+    }
+  },
+  "br_pre2022_para": {
+    "n": 120,
+    "edited_count": 44,
+    "edit_rate_pct": 36.67,
+    "median_word_dist_when_edited": 1.0,
+    "p95_word_dist_when_edited": 5.55,
+    "median_char_change_pct_when_edited": 0.75,
+    "p95_char_change_pct_when_edited": 4.77,
+    "surgical_1_2_word_edits": 36,
+    "moderate_3_5_word_edits": 5,
+    "heavy_gt20pct_rewrites": 2,
+    "len_ratio_p05": 1.0,
+    "len_ratio_p50": 1.0,
+    "len_ratio_p95": 1.015,
+    "regression_checks": {
+      "n": 120,
+      "empty_pct": 0.0,
+      "role_leak_pct": 0.0,
+      "chatter_leak_pct": 0.0,
+      "repeat_loop_pct": 0.0,
+      "length_anomaly_pct": 1.67,
+      "protected_token_loss_pct": 2.41
+    }
+  },
+  "br_ood_curated_probes": {
+    "errant": {
+      "n": 15,
+      "tp": 11,
+      "fp": 7,
+      "fn": 7,
+      "P": 61.11,
+      "R": 61.11,
+      "F0.5": 61.11,
+      "exact_pct": 33.33,
+      "edit_rate_pct": 86.67,
+      "errant_runaway_skipped": 0
+    },
+    "proper_noun_keep_pct": 75.0,
+    "proper_noun_keep": "9/12",
+    "outputs": [
+      {
+        "id": "ood_probe_01",
+        "x": "Martins <rafael@rafaelmartins.eng.br> This program can be distributed under the terms of the BSD License.",
+        "out": "Mart <rafael@rafaelmartins.eng.br> This program can be distributed under the terms of the BSD License.",
+        "gold0": "Martins <rafael@rafaelmartins.eng.br> This program can be distributed under the terms of the BSD License."
+      },
+      {
+        "id": "ood_probe_02",
+        "x": "Repository created for the Brasil Game Show Game Jam, that occurred from October 9th to 11th. There was no theme for the Jam, but all the team had to create a Seek 'n Find game. Our game, \"Suas Emoções\", was created in 48 hours.",
+        "out": "Repository created for the Brasil Game Show Game Jam, that occurred from October 9th to 11th. There was no theme for the Jam, but all the team had to create a Seek 'n Find game. Our game, \"Asas Emoções\", was created in 48 hours.",
+        "gold0": "Repository created for the Brasil Game Show Game Jam, which occurred from October 9th to 11th. There was no theme for the Jam, but all the team had to create a Seek 'n Find game. Our game, \"Suas Emoções\", was created in 48 hours."
+      },
+      {
+        "id": "ood_probe_03",
+        "x": "Catch registers defined from 2017 python-sped leiaute (only available for ECD and ECF modules).",
+        "out": "Catch registers defined from 2017 Python-Speed Leiaute (only available for ECD and ECF modules).",
+        "gold0": "Catch registers defined from 2017 python-sped leiaute (only available for ECD and ECF modules)."
+      },
+      {
+        "id": "ood_probe_04",
+        "x": "Thanks for being interested on making this package better. We encourage everyone to help improving this project with some new features, bug fixes and performance issues. Please take a little bit of your time to read our guides, so this process can be faster and easier.",
+        "out": "Thanks for being interested in making this package better. We encourage everyone to help improving this project with some new features, bug fixes and performance issues. Please take a little bit of your time to read our guides, so this process can be faster and easier.",
+        "gold0": "Thanks for being interested in making this package better. We encourage everyone to help improve this project with some new features, bug fixes and performance issues. Please take a little bit of your time to read our guides, so this process can be faster and easier."
+      },
+      {
+        "id": "ood_probe_05",
+        "x": "In this review we discuss about the immobilization of enzymes in Langmuir-Blodgett films. Usually, the conformation of enzymes depends on the environmental conditions imposed to them. We show an outline of manuscripts that report the immobilization of enzymes as LB films since the 1980's.",
+        "out": "In this review we discuss about the immobilization of enzymes in Langmuir-Blodgett films. Usually, the conformation of enzymes depends on the environmental conditions imposed to them. We show an outline of manuscripts that report the immobilization of enzymes as LB films since the 1980s.",
+        "gold0": "In this review we discuss the immobilization of enzymes in Langmuir-Blodgett films. Usually, the conformation of enzymes depends on the environmental conditions imposed on them. We show an outline of manuscripts that report the immobilization of enzymes as LB films since the 1980s."
+      },
+      {
+        "id": "ood_probe_06",
+        "x": "Its either cp_process, to process the trades, or cp_exit, exit the consume-and-process flow.",
+        "out": "It's either cp_process, to process the trades, or cp_exit, exit the consume-and-process flow.",
+        "gold0": "It's either cp_process, to process the trades, or cp_exit, to exit the consume-and-process flow."
+      },
+      {
+        "id": "ood_probe_07",
+        "x": "This was also seen with regard to the length of time since graduation: the majority also told the family first and then the patient.",
+        "out": "This was also seen with regard to the length of time since graduation: the majority also told the family first and then the patient.",
+        "gold0": "This was also seen with regard to the length of time since graduation: the majority also told the family first and then the patient."
+      },
+      {
+        "id": "ood_probe_08",
+        "x": "Edges refer to their types, sources and targets by name.",
+        "out": "Edges refer to their types, sources and targets by name.",
+        "gold0": "Edges refer to their types, sources and targets by name."
+      },
+      {
+        "id": "ood_probe_09",
+        "x": "Where are the places we can get reliable english written from brazilians (pre-2022 due to AI)?",
+        "out": "Where are the places we can get reliable English written from Brazilians (pre-2022 due to AI)?",
+        "gold0": "Where are the places we can get reliable English written by Brazilians (pre-2022 due to AI)?"
+      },
+      {
+        "id": "ood_probe_10",
+        "x": "can we test right now by calling directly the api before commiting",
+        "out": "can we test right now by calling directly the API before committing",
+        "gold0": "can we test right now by calling the API directly before committing"
+      },
+      {
+        "id": "ood_probe_11",
+        "x": "wouldnt this eval loss curve be a sign of overfitting?? should we be worried about it?",
+        "out": "wouldn't this eval loss curve be a sign of overfitting?? should we be worried about it?",
+        "gold0": "wouldn't this eval loss curve be a sign of overfitting?? should we be worried about it?"
+      },
+      {
+        "id": "ood_probe_12",
+        "x": "ok while he is doing its thing, two things I wanted to fix in our enviroment: one, why are stuck in powershell v5? lots of warnings",
+        "out": "ok while he is doing his thing, two things I wanted to fix in our environment: one, why are stuck in powershell v5? lots of warnings",
+        "gold0": "ok while he is doing his thing, two things I wanted to fix in our environment: one, why are we stuck in powershell v5? lots of warnings"
+      },
+      {
+        "id": "ood_probe_13",
+        "x": "This study shows that further research is required in order to fully understand the diversity of Forcepsioneura.",
+        "out": "This study shows that further research is required in order to fully understand the diversity of the Forcepsioneura.",
+        "gold0": "This study shows that further research is required in order to fully understand the diversity of Forcepsioneura."
+      },
+      {
+        "id": "ood_probe_14",
+        "x": "Besides \"radon mi\", it's possible to define cli options for \"isort\", \"pycodestyle\", \"pydocstyle\", \"pyflakes\", \"pylint\" and \"radon cc\" (the names are exactly as they are called in command line).",
+        "out": "Besides \"radon mi\", it's possible to define cli options for \"isort\", \"pycodestyle\", \"pydocstyle\", \"pyflakes\", \"pylint\" and \"radon cc\" (the names are exactly as they are called in the command line).",
+        "gold0": "Besides \"radon mi\", it's possible to define cli options for \"isort\", \"pycodestyle\", \"pydocstyle\", \"pyflakes\", \"pylint\" and \"radon cc\" (the names are exactly as they are called in command line)."
+      },
+      {
+        "id": "ood_probe_15",
+        "x": "Objectives: to describe profile and spatial distribution on maternal mortality in a city in the North of Minas Gerais-Brazil.",
+        "out": "Objectives: to describe the profile and spatial distribution of maternal mortality in a city in the North of Minas Gerais-Brazil.",
+        "gold0": "Objectives: to describe the profile and spatial distribution of maternal mortality in a city in the North of Minas Gerais-Brazil."
+      }
+    ]
+  },
+  "marina_12": [
+    {
+      "idx": 1,
+      "x": "ok done, please make sure you or pi agent ar enever running intensive operations on this device as we can crash it accidentaly ok? we have plently of colab credits please use it at your disposal",
+      "out": "ok done, please make sure you or Pi agent is never running intensive operations on this device as we can crash it accidentally. we have plenty of Colab credits, please use them at your disposal",
+      "v11": ""
+    },
+    {
+      "idx": 2,
+      "x": "will this disk survives if the eval ends abruptely (like before with those errors)?",
+      "out": "will this disk survive if the eval ends abruptly (like before with those errors)?",
+      "v11": ""
+    },
+    {
+      "idx": 3,
+      "x": "ok while he is doing its thing, two things I wanted to fix in our enviroment: one, why are stuck in powershell v5? lots of warnings",
+      "out": "ok while he is doing his thing, two things I wanted to fix in our environment: one, why are stuck in powershell v5? lots of warnings",
+      "v11": ""
+    },
+    {
+      "idx": 4,
+      "x": "do not silence warnings, ever. can we add a hook so everytime you try to run run_command withotu powershell -version 7 it fails",
+      "out": "do not silence warnings, ever. can we add a hook so every time you try to run run_command without powershell -version 7 it fails",
+      "v11": ""
+    },
+    {
+      "idx": 5,
+      "x": "just stop this run for now, i have a better idea. what if i give you an openrouter api key, and you use the best open source model available that we can use with openrouter and generate way more high quality data?",
+      "out": "just stop this run for now, I have a better idea. What if I give you an openrouter API key, and you use the best open source model available that we can use with openrouter and generate way more high quality data?",
+      "v11": ""
+    },
+    {
+      "idx": 6,
+      "x": "can we test right now by calling directly the api before commiting",
+      "out": "can we test right now by calling directly the API before committing",
+      "v11": ""
+    },
+    {
+      "idx": 7,
+      "x": "but be sure we dont discard these 22 thouisand high quality ones we aregetting now!",
+      "out": "but be sure we don’t discard these 22 thousand and high quality ones we are getting now!",
+      "v11": ""
+    },
+    {
+      "idx": 8,
+      "x": "this is great. while we wait, for next model iterations, i was thinking about data gathering, where are the places we can get reliable english written from brazilians (pre-2022 due to AI)?",
+      "out": "this is great. while we wait, for next model iterations, I was thinking about data gathering, where are the places we can get reliable English written from Brazilians (pre-2022 due to AI)?",
+      "v11": ""
+    },
+    {
+      "idx": 9,
+      "x": "wouldnt this eval loss curve be a sign of overfitting?? should we be worried about it?",
+      "out": "wouldn't this eval loss curve be a sign of overfitting?? should we be worried about it?",
+      "v11": ""
+    },
+    {
+      "idx": 10,
+      "x": "make sure you ABORT pi-agent otherwise he eeps thinking and spiraling before your commands reach him (i have been manually abort him but i dont want to)",
+      "out": "make sure you ABORT pi-agent otherwise he eeps thinking and spiraling before your commands reach him (i have been manually aborting him but I don't want to)",
+      "v11": ""
+    },
+    {
+      "idx": 11,
+      "x": "just looked at the evals and OMG WHAT THE HELLL OUR GIRL IS CRUSHING IT... is this reall are we missinganything that is just too much fo a gain are we benchmaxxing or smth",
+      "out": "just looked at the evals and OMG WHAT THE HELLL OUR GIRL IS CRUSHING IT... is this really all we are missing anything that is just too much for a gain are we benchmaxxing or smth",
+      "v11": ""
+    },
+    {
+      "idx": 12,
+      "x": "so while we wait, cant you try running th emodel here in this machien (just this once) on MY prompts to you in this session? plenty of errors!",
+      "out": "so while we wait, can't you try running the model here in this machine (just this once) on MY prompts to you in this session? plenty of errors!",
+      "v11": ""
+    }
+  ],
+  "private_conv_short_agg": {
+    "n": 300,
+    "edited_count": 230,
+    "edit_rate_pct": 76.67,
+    "median_word_dist_when_edited": 2.0,
+    "p95_word_dist_when_edited": 7.0,
+    "median_char_change_pct_when_edited": 4.44,
+    "p95_char_change_pct_when_edited": 22.77,
+    "surgical_1_2_word_edits": 126,
+    "moderate_3_5_word_edits": 75,
+    "heavy_gt20pct_rewrites": 13,
+    "len_ratio_p05": 0.944,
+    "len_ratio_p50": 1.0,
+    "len_ratio_p95": 1.091,
+    "regression_checks": {
+      "n": 300,
+      "empty_pct": 0.0,
+      "role_leak_pct": 0.0,
+      "chatter_leak_pct": 0.0,
+      "repeat_loop_pct": 0.0,
+      "length_anomaly_pct": 1.03,
+      "protected_token_loss_pct": 0.0
+    }
+  },
+  "private_conv_para_agg": {
+    "n": 100,
+    "edited_count": 78,
+    "edit_rate_pct": 78.0,
+    "median_word_dist_when_edited": 3.0,
+    "p95_word_dist_when_edited": 11.15,
+    "median_char_change_pct_when_edited": 1.67,
+    "p95_char_change_pct_when_edited": 15.61,
+    "surgical_1_2_word_edits": 36,
+    "moderate_3_5_word_edits": 24,
+    "heavy_gt20pct_rewrites": 2,
+    "len_ratio_p05": 0.977,
+    "len_ratio_p50": 1.0,
+    "len_ratio_p95": 1.048,
+    "regression_checks": {
+      "n": 100,
+      "empty_pct": 0.0,
+      "role_leak_pct": 0.0,
+      "chatter_leak_pct": 0.0,
+      "repeat_loop_pct": 0.0,
+      "length_anomaly_pct": 0.0,
+      "protected_token_loss_pct": 0.0
+    }
+  },
+  "elapsed_sec": 334.2,
+  "eval_v2_1_revision": "4406c08e6ec11300c5dd949e3664c59bd63fe3ba",
+  "conv_meta": {
+    "total_conversations": 776,
+    "total_human_messages": 2357,
+    "eligible_english_short": 396,
+    "eligible_english_para": 286,
+    "sampled_short": 300,
+    "sampled_para": 100,
+    "present": true
+  }
+}

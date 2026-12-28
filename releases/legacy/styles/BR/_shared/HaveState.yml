@@ -1,0 +1,65 @@
+# Shared fragment: Portuguese state calques built with ter (have) / estar com
+# (be with) + noun, where English uses be + adjective, plus the fixed shapes
+# that share the same pipeline (a headache, in pain, right, sure, careful,
+# lazy, agree, N years old, no way). It carries the whole person/tense
+# pipeline, so a child only replaces tokens/message. Fragments live under
+# _shared/ and never load on their own.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (ter/estar com + state)."
+level: warning
+ignorecase: true
+tokens:
+  - '(I|you|we|they|he|she|it)(?:\s(?:have|has|had)|''ve) (?:much |a lot of |so much |too much |very |so |really |quite |pretty |absolutely |totally |completely |fully |almost |not |already )?(hunger|thirst|sleep(?!\s+\w)|fear|shame|hurry|luck|cold(?!\s+\w)|heat(?!\s+\w)|envy|jealousy|anger(?!\s+\w)|rage(?!\s+\w)|nausea(?!\s+\w)|dizziness(?!\s+\w)|sleepiness(?!\s+\w)|sure|care|laziness|reason(?!\s+to\b))'
+  - '(I|you|we|they|he|she|it)(?:\s(?:have|has|had)|''ve) no sure'
+  - '(have|has) (headache|fever|flu)(?!\s+(?:pills?|medicine|medication|tablets?|symptoms?|shots?|vaccines?|season|relief|treatment)\b)'
+  - '(?:am|is|are|was|were) with (?:much |a lot of |so much |too much )?(hunger|thirst|sleep(?!\s+\w)|fear|shame|hurry|luck|cold(?!\s+\w)|heat(?!\s+\w)|envy|jealousy|anger(?!\s+\w)|rage(?!\s+\w)|nausea(?!\s+\w)|dizziness(?!\s+\w)|sleepiness(?!\s+\w)|pain|reason(?!\s+to\b))'
+  - '(I|you|we|they|he|she|it) (?:am|is|are|was|were)(?: not)? agree'
+  - '(?:am|is|are|was|were) with (\d+) years( old)?(?!\s+of\b)'
+  - '(there is|there''s|there was|there were) no how( to)?'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^(I|you|we|they) (?:am|are) not agree\b', '$1 do not agree']
+    - [regex, '(?i)^(he|she) is not agree\b', '$1 does not agree']
+    - [regex, '(?i)^(I|you|we|they) (?:was|were) not agree\b', '$1 did not agree']
+    - [regex, '(?i)^(he|she) was not agree\b', '$1 did not agree']
+    - [regex, '(?i)^(I|you|we|they) (?:am|are) agree\b', '$1 agree']
+    - [regex, '(?i)^(he|she) is agree\b', '$1 agrees']
+    - [regex, '(?i)^(I|you|we|they) (?:was|were) agree\b', '$1 agreed']
+    - [regex, '(?i)^(he|she) was agree\b', '$1 agreed']
+    - [regex, '(?i)^(have|has) headache\b', '$1 a headache']
+    - [regex, '(?i)^(have|has) fever\b', '$1 a fever']
+    - [regex, '(?i)^(have|has) flu\b', '$1 the flu']
+    - [regex, '(?i)^(am|is|are|was|were) with (\d+) years(?: old)?\b', '$1 $2 years old']
+    - [regex, '(?i)\bno how\b', 'no way']
+    - [regex, '(?i)^(I) have\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 am']
+    - [regex, '(?i)^(I) had\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 was']
+    - [regex, '(?i)^(I)''ve\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 am']
+    - [regex, '(?i)^(you|we|they) have\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 are']
+    - [regex, '(?i)^(you|we|they) had\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 were']
+    - [regex, '(?i)^(you|we|they)''ve\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 are']
+    - [regex, '(?i)^(he|she|it) has\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 is']
+    - [regex, '(?i)^(he|she|it) had\b(?! (?:a |an |the )?(?:headache|fever|flu)\b)', '$1 was']
+    - [regex, '(?i)\b(am|is|are|was|were) with\b', '$1']
+    - [regex, '(?i)\b(?:much|a lot of|so much|too much) ', '']
+    - [regex, '(?i)\bno sure\b', 'not sure']
+    - [regex, '(?i)\bsleepiness\b', 'sleepy']
+    - [regex, '(?i)\bsleep\b', 'sleepy']
+    - [regex, '(?i)\bhunger\b', 'hungry']
+    - [regex, '(?i)\bthirst\b', 'thirsty']
+    - [regex, '(?i)\bfear\b', 'afraid']
+    - [regex, '(?i)\bshame\b', 'ashamed']
+    - [regex, '(?i)\bhurry\b', 'in a hurry']
+    - [regex, '(?i)\bluck\b', 'lucky']
+    - [regex, '(?i)\bheat\b', 'hot']
+    - [regex, '(?i)\benvy\b', 'envious']
+    - [regex, '(?i)\bjealousy\b', 'jealous']
+    - [regex, '(?i)\banger\b', 'angry']
+    - [regex, '(?i)\brage\b', 'furious']
+    - [regex, '(?i)\bnausea\b', 'nauseous']
+    - [regex, '(?i)\bdizziness\b', 'dizzy']
+    - [regex, '(?i)\breason\b', 'right']
+    - [regex, '(?i)\bcare\b', 'careful']
+    - [regex, '(?i)\blaziness\b', 'lazy']
+    - [regex, '(?i)\bpain\b', 'in pain']

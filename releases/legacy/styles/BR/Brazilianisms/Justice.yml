@@ -1,0 +1,12 @@
+# "a justiça" -> "court" / "the courts". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (a justiça)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(go|goes|went|going|take|takes|took|taking|taken|bring|brings|brought|appeal|appeals|appealed|resort|resorted|turn|turned|complain|complained|sue|sued|suing|in|at|by|from|to|through|before|the|brazilian|the brazilian|labor|labour|federal|state|electoral|military|civil|criminal) (\w+ )?(to the |in the |at the |by the |from the |through the |before the )justice\b(?! (system|systems|department|ministry|minister|secretary|league|society|movement|reform|reforms|for|of|is|was|will|would|must|should|delayed|denied|served|prevailed|done|be done|for all|and|or))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\b(to|in|at|by|from|through|before) the justice\b', '$1 court']

@@ -1,0 +1,19 @@
+# Shared fragment: verb-form-preserving pipeline for collocations whose fix
+# is do (make homework/research/dishes/favor -> do ...). A child extends this
+# and replaces tokens with its object list, keeping the four form steps; a
+# collocation with a different fix verb replaces action: with its own steps.
+# Fragments live under _shared/ and never load on their own.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (verb-form calque)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make|makes|made|making) '
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^make\b', 'do']
+    - [regex, '(?i)^makes\b', 'does']
+    - [regex, '(?i)^made\b', 'did']
+    - [regex, '(?i)^making\b', 'doing']

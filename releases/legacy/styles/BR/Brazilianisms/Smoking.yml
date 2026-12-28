@@ -1,0 +1,12 @@
+# "smoking" -> "tuxedo" / "dinner jacket" (not the act of smoking). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (smoking)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(wear|wearing|wore|wears|rent|rented|renting|rents|in|with|a|an|the|my|his|black|white|blue|elegant|new|old) (\w+ )?smoking\b(?! (area|areas|room|rooms|section|sections|ban|bans|cessation|habit|habits|gun|guns|hot|weed|cigarettes|cigars|a|the|is|was|kills|causes|in|at|on|outside|inside|while|and|or|zone|zones|lounge|lounges|policy|policies|cabin|cabins|car|cars|jacket))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bsmoking\b', 'tuxedo']

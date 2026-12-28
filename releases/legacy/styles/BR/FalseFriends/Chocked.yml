@@ -1,0 +1,16 @@
+# "chocado" -> "shocked" (misspelling family). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (chocado)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(\w+ )?(chocked|choqued|choqed|shoqued)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Chocked\b', 'Shocked']
+    - [regex, '^Choqued\b', 'Shocked']
+    - [regex, '^Choqed\b', 'Shocked']
+    - [regex, '^Shoqued\b', 'Shocked']
+    - [regex, '(?i)\b(chocked|choqued|choqed|shoqued)\b', 'shocked']

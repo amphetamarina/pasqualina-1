@@ -1,0 +1,12 @@
+# Portuguese puts "muito" between the verb and its object ("gosto muito deste
+# livro").
+extends: sequence
+message: "'%[1]s very much %[4]s' follows Portuguese word order; English says '%[1]s %[4]s very much' (I like this book very much)."
+level: suggestion
+ignorecase: true
+tokens:
+  - pattern: 'like|likes|liked|love|loves|loved|enjoy|enjoys|enjoyed|appreciate|appreciates|appreciated|want|wants|wanted|need|needs|needed|miss|misses|missed|hate|hates|hated|prefer|prefers|preferred'
+  - tag: RB
+  - tag: RB
+  - tag: DT|PRP$|NN|NNS
+    target: true

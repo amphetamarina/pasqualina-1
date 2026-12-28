@@ -1,0 +1,12 @@
+# "faculdade" -> "college". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (faculdade)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(go|goes|went|going) to the faculty\b(?! (of|member|members|meeting|staff|lounge|position|positions|advisor|adviser|senate|council|development|office|offices|building|room|rooms|club|clubs))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bfaculty\b', 'college']

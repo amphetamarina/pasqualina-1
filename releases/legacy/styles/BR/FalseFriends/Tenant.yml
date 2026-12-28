@@ -1,0 +1,12 @@
+# "tenente" -> "lieutenant". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (tenente)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\btenant (colonel|general|commander|governor|coronel)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\btenant\b', 'lieutenant']

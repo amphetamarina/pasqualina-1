@@ -1,0 +1,12 @@
+# Harper does not check the verb form after have/has/had: "How have you be?",
+# "We have go home" pass clean, and the POS tagger marks been/seen as VB, so an
+# enumerated regex is exact. Same-form participles (read, cut, put, let, set,
+# hit, hurt, cost, shut, split, spread, run, come, become, beat) are excluded.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "After have/has/had, use the past participle (been, gone, done…): '%s'."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:have|has|had|having|''ve|''d)\s+(?:(?:I|you|we|they|he|she|it|not|never|already|just|also|ever|always)\s+){0,2}(?:be|go|do|see|eat|take|make|know|write|give|get|find|think|tell|say|leave|feel|bring|begin|keep|hold|stand|hear|mean|meet|pay|sit|speak|lie|lead|grow|lose|fall|send|build|understand|draw|break|spend|rise|drive|buy|wear|choose|forget|swim|sing|drink|ride|fly|throw|hide|shake|wake|steal|freeze|bite|blow|tear|forgive|arise|awake|bear|bend|bind|bleed|breed|catch|cling|creep|deal|dig|dream|feed|fight|flee|fling|forbid|hang|kneel|lay|lend|light|mistake|overcome|prove|ring|seek|sell|shine|shoot|show|shrink|sink|slide|sling|sow|spin|spit|spring|stick|sting|stink|strike|strive|swear|sweep|swell|swing|teach|tread|undergo|weave|weep|win|wind|withdraw|wring)\b(?!\s*-)'

@@ -1,0 +1,30 @@
+# Calques of Portuguese ficar com (= keep) and ficar + adjective (= get),
+# where English uses keep / get. One rule with a form-preserving pipeline.
+# Sentence-initial matches keep their capital via the explicit ^Capital steps
+# (matchcase: true does not reach edit output). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (ficar calque)."
+level: warning
+ignorecase: true
+tokens:
+  - '(stay|stays|stayed|staying) with (the |a |some |my |your |his |her |their |our |this |that |these |those )?(change|money|book|keys|car|copy|receipt|ticket|file|files|document|documents|rest|remainder|leftovers|bag|umbrella|phone|charger|pen|notes)'
+  - '(stay|stays|stayed|staying) (surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale)'
+action:
+  name: edit
+  params:
+    - [regex, '^Stay with ', 'Keep ']
+    - [regex, '^Stays with ', 'Keeps ']
+    - [regex, '^Stayed with ', 'Kept ']
+    - [regex, '^Staying with ', 'Keeping ']
+    - [regex, '^Stay\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'Get']
+    - [regex, '^Stays\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'Gets']
+    - [regex, '^Stayed\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'Got']
+    - [regex, '^Staying\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'Getting']
+    - [regex, '(?i)^stay with ', 'keep ']
+    - [regex, '(?i)^stays with ', 'keeps ']
+    - [regex, '(?i)^stayed with ', 'kept ']
+    - [regex, '(?i)^staying with ', 'keeping ']
+    - [regex, '(?i)^stay\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'get']
+    - [regex, '(?i)^stays\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'gets']
+    - [regex, '(?i)^stayed\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'got']
+    - [regex, '(?i)^staying\b(?= (?:surprised|impressed|shocked|disappointed|embarrassed|confused|scared|excited|pregnant|famous|rich|known|aware|red|pale))', 'getting']

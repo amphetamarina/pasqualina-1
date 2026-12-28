@@ -1,0 +1,13 @@
+# "compreensão" -> "understanding". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (compreensão)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(thank you|thanks|grateful|thankful|appreciate|appreciated|we appreciate|i appreciate|count on|counting on|ask for|asking for|hope for|need|needs|needed|require|requires|required|request|requests|requested|expect|expects|expected|deserve|deserves|deserved|show|shows|showed|have|has|had|lack|lacks|lacked|without|with|for|of|full of|lots of|a lot of|much|more|less|some|no|little|great|deep|real|true|genuine|sincere|mutual|human|your|his|her|their|our|my|everyone''s|everybody''s|people''s|the reader''s|the customer''s|the client''s|the user''s|the team''s|the public''s|management''s|the company''s) (\w+ )?comprehension\b(?! (test|tests|question|questions|exercise|exercises|skill|skills|level|levels|strategy|strategies|ability|check|quiz|passage|task|score|of the text|of the passage|of the reading|of the material|of the content|of the subject|of the topic|of the concept|of the language|of english|of portuguese|of what|of how|of why|reading|listening|written|oral|verbal|textual|exam|assessment|section|instruction|teaching|learning|difficulty|difficulties|problem|problems|deficit|disorder|impairment|and|or))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bcomprehension\b', 'understanding']
+    - [regex, '(?i)\ba understanding\b', 'an understanding']

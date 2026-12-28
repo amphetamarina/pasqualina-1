@@ -1,0 +1,15 @@
+# "perder o ônibus" -> "miss the bus". Tense-preserving. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (perder o ônibus)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(lose|lost|loses|losing) (the |my |our |your |his |her |their |a |this |that )(bus|train|flight|plane|subway|metro|class|classes|meeting|appointment|show|movie|film|deadline|beginning|start|call|lesson|lecture|party|concert|interview|exam|test|session|event|ferry|boat|taxi|uber|ride|game|match|opening|talk|wedding|episode|episodes)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^lose\b', 'miss']
+    - [regex, '(?i)^lost\b', 'missed']
+    - [regex, '(?i)^loses\b', 'misses']
+    - [regex, '(?i)^losing\b', 'missing']

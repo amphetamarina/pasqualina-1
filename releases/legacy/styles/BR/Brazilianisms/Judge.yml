@@ -1,0 +1,13 @@
+# "juiz" (de jogo) -> "referee". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (juiz)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(the|a|an|this|that|our|their|today''s|tonight''s|yesterday''s|the final''s|the derby''s|the video|the var|VAR|main|assistant|fourth|bad|good|terrible|awful|incompetent|corrupt|biased|unfair|fair|strict|lenient|experienced|controversial|polemic) (\w+ )?(judge|judges) (of the |of this |of that |of tonight''s |of today''s |of yesterday''s )?(game|games|match|matches|final|finals|derby|derbies|semifinal|semifinals|quarterfinal|quarterfinals|playoff|playoffs|cup|championship|tournament|league|round|fixture|first leg|second leg|first half|second half|extra time|penalties|shootout)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bjudges\b', 'referees']
+    - [regex, '(?i)\bjudge\b', 'referee']

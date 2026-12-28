@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(win) (experience)'
+  - '(wins) (experience)'
+  - '(won) (experience)'
+  - '(winning) (experience)'
+action:
+  name: edit
+  params:
+    - [regex, '(Win) (experience)', 'Gain $2']
+    - [regex, '(?i)(win) (experience)', 'gain $2']
+    - [regex, '(?i)(wins) (experience)', 'gains $2']
+    - [regex, '(?i)(won) (experience)', 'gained $2']
+    - [regex, '(?i)(winning) (experience)', 'gaining $2']

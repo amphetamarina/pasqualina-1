@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)'
+  - '(makes) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)'
+  - '(made) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)'
+  - '(making) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)', 'Ask $2$3']
+    - [regex, '(?i)(make) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)', 'ask $2$3']
+    - [regex, '(?i)(makes) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)', 'asks $2$3']
+    - [regex, '(?i)(made) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)', 'asked $2$3']
+    - [regex, '(?i)(making) (a |the |one |two |three |some |many |several |another |any |more |this |that |these |those |my |your |his |her |their |our |good |stupid |silly |quick |simple |the same )?(question|questions)(?!\s+of\b)', 'asking $2$3']

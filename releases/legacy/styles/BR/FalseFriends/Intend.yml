@@ -1,0 +1,13 @@
+# "entender" -> "understand" (not "intend"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (entender)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(i|we|they|you) (don''t|do not|didn''t|did not|can''t|cannot|couldn''t|could not|never|still don''t|still do not|really don''t|really do not) intend (what|why|how|when|where|who|which|the|this|that|it|him|her|them|you|anything|nothing|a word|a thing|your|his|her|their|my|our)\b'
+  - '\b(he|she|it) (doesn''t|does not|didn''t|did not|can''t|cannot|couldn''t|could not|never|still doesn''t|still does not|really doesn''t|really does not) intend (what|why|how|when|where|who|which|the|this|that|it|him|her|them|you|me|anything|nothing|a word|a thing|your|his|her|their|my|our)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bintend\b', 'understand']

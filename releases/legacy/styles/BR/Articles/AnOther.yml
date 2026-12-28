@@ -1,0 +1,12 @@
+# Portuguese "um outro"; English says "another".
+extends: existence
+message: "'%s' → English says '%s' (um outro)."
+level: warning
+ignorecase: true
+tokens:
+  - '(an|a) other'
+action:
+  name: edit
+  params:
+    - [regex, '^An? other\b', 'Another']
+    - [regex, '(?i)^an? other\b', 'another']

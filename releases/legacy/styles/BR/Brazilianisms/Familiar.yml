@@ -1,0 +1,12 @@
+# "familiar" -> "family" (familiar = known is real). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (familiar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(familiar) (problems|problem|reasons|reason|business|businesses|life|lives|relations|relationships|relationship|members|member|meeting|meetings|dinner|dinners|lunch|lunches|trip|trips|vacation|vacations|holiday|holidays|gathering|gatherings|reunion|reunions|party|parties|celebration|celebrations|event|events|issues|issue|matters|matter|affairs|ties|bonds|values|traditions|history|background|environment|atmosphere|home|house|car|budget|income|allowance|support|therapy|counseling|counselling|doctor|lawyer|law|court|planning|structure|unit|size|name|names|tree|photo|photos|album|portrait|recipe|recipes|farm|company|companies|firm|group|nucleus|core|circle|context|situation|conflict|conflicts|violence|drama|secret|secrets|obligations|duties|responsibilities|commitments|pressure|expectations|emergency|crisis|loss|death|illness|disease|medical history|health|wealth|fortune|inheritance|heritage|legacy|estate|property|land|assets)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bfamiliar\b', 'family']

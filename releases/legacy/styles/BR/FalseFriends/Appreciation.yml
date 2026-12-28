@@ -1,0 +1,12 @@
+# "apreciação" -> "review" / "consideration". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (apreciação)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(for|to) ((?:your|his|her|their|our|my|the customer''s|the client''s) )?appreciation\b(?! of\b)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bappreciation\b', 'review']

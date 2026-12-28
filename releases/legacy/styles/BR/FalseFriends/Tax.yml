@@ -1,0 +1,12 @@
+# "táxi" -> "taxi" (not "tax"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (táxi)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(take|takes|took|taking|call|calls|called|calling|get|gets|got|getting|by|catch|catches|caught|catching|a|the|my) (a |the |my )?tax( driver| drivers| ride| stand| home| to the airport| to| back)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\btax\b', 'taxi']

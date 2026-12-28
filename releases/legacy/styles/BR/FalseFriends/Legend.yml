@@ -1,0 +1,12 @@
+# "legenda" -> "subtitles". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (legenda)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(with|without|the|no|english|portuguese|spanish|turn on|turn off|turn on the|turn off the|activate|activate the|enable|enable the|disable|disable the|need|needs|read|reads|reading) (legends|legend)( on| off)?\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\b(legends|legend)\b', 'subtitles']

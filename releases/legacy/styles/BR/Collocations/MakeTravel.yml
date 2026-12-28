@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)'
+  - '(makes) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)'
+  - '(made) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)'
+  - '(making) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)', 'Take $2trip']
+    - [regex, '(?i)(make) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)', 'take $2trip']
+    - [regex, '(?i)(makes) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)', 'takes $2trip']
+    - [regex, '(?i)(made) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)', 'took $2trip']
+    - [regex, '(?i)(making) (a |the |this |that |my |your |his |her |their |our |another |one more |a long |a short |a quick |a business |a family |a school |a road |an international |a national |a big |a small |a nice |a great |a wonderful |a beautiful |a good |a bad |a dream |a study |a work |a group |a solo |a first |a last )?(travel|travels)', 'taking $2trip']

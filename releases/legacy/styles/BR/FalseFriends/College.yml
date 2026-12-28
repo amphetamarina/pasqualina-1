@@ -1,0 +1,13 @@
+# "colégio" -> "school" (not college). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (colégio)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(elementary|primary|secondary|middle|junior|senior|private|public|state|municipal|military|catholic|adventist|technical|boarding|kindergarten|nursery|preschool|bilingual|international|jesuit|salesian|marist|methodist|baptist|lutheran|presbyterian|christian|montessori|waldorf) college\b'
+  - '\bcollege (uniform|uniforms|bus|buses|recess|playground|principal|headmaster|headmistress|homework|report card|report cards|pupil|pupils|classmate|classmates|kid|kids|backpack|backpacks|canteen|bell|yard|gate|coordinator|inspector|janitor|first grade|second grade|third grade|fourth grade|fifth grade|sixth grade|seventh grade|eighth grade|ninth grade)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bcollege\b', 'school']

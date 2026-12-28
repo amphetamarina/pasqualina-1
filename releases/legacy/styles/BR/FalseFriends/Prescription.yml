@@ -1,0 +1,13 @@
+# "receita médica" -> "prescription" (not "receipt"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (receita médica)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(medical |doctor''s |the doctor''s |my |your |his |her |their |the )?receipt (for|of|with) (the )?(medicine|medicines|medication|medications|drug|drugs|antibiotics|pills|remedy|remedies|treatment)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Receipt\b', 'Prescription']
+    - [regex, '(?i)\breceipt\b', 'prescription']

@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(take) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)'
+  - '(takes) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)'
+  - '(took) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)'
+  - '(taking) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)'
+action:
+  name: edit
+  params:
+    - [regex, '(Take) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)', 'Make $2$3']
+    - [regex, '(?i)(take) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)', 'make $2$3']
+    - [regex, '(?i)(takes) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)', 'makes $2$3']
+    - [regex, '(?i)(took) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)', 'made $2$3']
+    - [regex, '(?i)(taking) (a |the |this |that |my |your |his |her |their |our |another |one more |some |any |important |big |major |final |hard |difficult |tough |quick |fast |good |bad |wrong |right |wise |smart |careful |informed |conscious |unanimous |collective |personal |strategic |business |financial |political |medical |legal |the best |the right |the wrong |the final |the same )?(decision|decisions)', 'making $2$3']

@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(win) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)'
+  - '(wins) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)'
+  - '(won) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)'
+  - '(winning) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)'
+action:
+  name: edit
+  params:
+    - [regex, '(Win) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)', 'Get $2$3']
+    - [regex, '(?i)(win) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)', 'get $2$3']
+    - [regex, '(?i)(wins) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)', 'gets $2$3']
+    - [regex, '(?i)(won) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)', 'got $2$3']
+    - [regex, '(?i)(winning) (a |one |the |some )?(gift|gifts|present|presents)(?!\s+(?:cards?|vouchers?|certificates?|baskets?|in|at|on|from)\b)', 'getting $2$3']

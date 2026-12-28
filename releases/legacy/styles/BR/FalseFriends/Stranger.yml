@@ -1,0 +1,13 @@
+# "estrangeiro" -> "foreign". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (estrangeiro)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(stranger|strangers) (country|countries|language|languages|company|companies|currency|currencies|market|markets|student|students|investor|investors|tourist|tourists|film|films|movie|movies|product|products|word|words|accent|accents|trade|policy|affairs|minister|ministry|exchange|bank|banks|worker|workers|citizen|citizens|passport|passports|money|capital|debt|investment|investments|press|media|land|city|cities|university|universities|firm|firms|brand|brands|car|cars|goods|origin|body|object|objects|substance|import|imports|export|exports)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bstrangers\b', 'foreign']
+    - [regex, '(?i)\bstranger\b', 'foreign']

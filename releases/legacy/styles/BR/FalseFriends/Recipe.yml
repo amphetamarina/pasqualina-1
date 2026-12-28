@@ -1,0 +1,14 @@
+# "receita" (culinary) -> "recipe" (not "receipt"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (receita culinária)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(cake |cooking |food |soup |dish |the |a |my |grandma''s |mom''s |mother''s |family |traditional |secret |favorite |favourite |easy |simple |quick |new |old |brazilian )?receipt(s?) (of|for|with) (the |a |my |grandma''s |mom''s |this |that )?(cake|bread|soup|dish|dessert|pie|cookie|cookies|sauce|salad|rice|beans|chicken|fish|meat|pasta|pizza|lasagna|feijoada|brigadeiro|pudding|juice|smoothie|cocktail|drink)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Receipts\b', 'Recipes']
+    - [regex, '^Receipt\b', 'Recipe']
+    - [regex, '(?i)\breceipt(s?)\b', 'recipe$1']

@@ -1,0 +1,13 @@
+# "de fato" -> "in fact" (not "in fate"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (de fato)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bin fate\b'
+action:
+  name: edit
+  params:
+    - [regex, '^In fate\b', 'In fact']
+    - [regex, '(?i)\bin fate\b', 'in fact']

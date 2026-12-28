@@ -1,0 +1,14 @@
+# "reunião" -> "meeting" (not "reunion"; family/school reunions are real). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (reunião)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '(?<!(?:family|class|school|college|alumni|annual|high school|the family|the class|the school) )\b(reunion|reunions) (with|at|about|on|in|for|of|tomorrow|today|tonight|yesterday|now|later|next|last|this|every|each|is|was|are|were|will|has|had|have|starts|started|ends|ended|begins|began|finishes|finished|room|rooms|link|invite|invitation|agenda|minutes|notes|schedule|time|call|calls)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Reunions\b', 'Meetings']
+    - [regex, '^Reunion\b', 'Meeting']
+    - [regex, '(?i)\breunion(s?)\b', 'meeting$1']

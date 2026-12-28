@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(win) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)'
+  - '(wins) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)'
+  - '(won) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)'
+  - '(winning) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)'
+action:
+  name: edit
+  params:
+    - [regex, '(Win) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)', 'Earn $2']
+    - [regex, '(?i)(win) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)', 'earn $2']
+    - [regex, '(?i)(wins) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)', 'earns $2']
+    - [regex, '(?i)(won) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)', 'earned $2']
+    - [regex, '(?i)(winning) (money|a salary|salary|a living|more money|good money|enough money|a lot of money|\d+ (reais|dollars|euros) (a|per) (month|hour|year|week))(?!\s+(?:in|at|on|from|playing|betting|gambling|through)\b)', 'earning $2']

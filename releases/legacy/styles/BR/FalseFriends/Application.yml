@@ -1,0 +1,13 @@
+# "aplicação financeira" -> "investment". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (aplicação financeira)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(application)(s?) (in|on|of) (the stock market|stocks|shares|bonds|real estate|bitcoin|crypto|the treasury)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bapplications\b', 'investments']
+    - [regex, '(?i)\bapplication\b', 'investment']

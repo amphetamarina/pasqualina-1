@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make|practice|practise) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)'
+  - '(makes|practices|practises) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)'
+  - '(made|practiced|practised) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)'
+  - '(making|practicing|practising) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make|practice|practise) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)', 'Play $2$3']
+    - [regex, '(?i)(make|practice|practise) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)', 'play $2$3']
+    - [regex, '(?i)(makes|practices|practises) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)', 'plays $2$3']
+    - [regex, '(?i)(made|practiced|practised) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)', 'played $2$3']
+    - [regex, '(?i)(making|practicing|practising) (a |the |this |that |some |any |much |so much |too much |a lot of |lots of |more |less |regular |daily |weekly |serious |competitive |professional |amateur |any kind of |some kind of |a little |a bit of |no )?(sport|sports)', 'playing $2$3']

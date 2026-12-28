@@ -1,0 +1,13 @@
+# "polêmico" -> "controversial". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (polêmico)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(polemic|polemical) (topic|topics|subject|subjects|issue|issues|question|questions|decision|decisions|figure|figures|person|people|player|players|politician|politicians|statement|statements|comment|comments|opinion|opinions|law|laws|bill|bills|project|projects|film|films|movie|movies|book|books|song|songs|video|videos|post|posts|tweet|tweets|interview|interviews|speech|speeches|case|cases|episode|episodes|scene|scenes|moment|moments|goal|goals|penalty|penalties|referee|referees|judge|judges|ruling|rulings|verdict|verdicts|measure|measures|policy|policies|reform|reforms|change|changes|proposal|proposals|plan|plans|choice|choices|move|moves|act|acts|gesture|gestures|remark|remarks|joke|jokes|ad|ads|campaign|campaigns|brand|brands|company|companies|character|characters|theme|themes|matter|matters|thing|things|point|points|debate|debates|discussion|discussions|celebrity|celebrities|influencer|influencers|youtuber|youtubers|streamer|streamers|artist|artists|singer|singers|actor|actors|actress|actresses|director|directors|writer|writers|author|authors|journalist|journalists|presenter|presenters|host|hosts|coach|coaches|manager|managers|president|presidents|minister|ministers|governor|governors|mayor|mayors|senator|senators|deputy|deputies|congressman|congresswoman)\b|\b(very|so|really|too|quite|pretty|extremely|highly|rather|somewhat|a bit|a little|kind of|sort of|most|more|less|the most|the least|is|was|are|were|be|being|been|became|become|becomes|remains|remained|seems|seemed|sounds|sounded|looks|looked|considered|called|deemed|labeled|labelled) (\w+ )?polemic\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bpolemical\b', 'controversial']
+    - [regex, '(?i)\bpolemic\b', 'controversial']

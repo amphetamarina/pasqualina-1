@@ -1,0 +1,12 @@
+# "tentar" -> "try" (not "tent"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (tentar)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(I|we|you|they|he|she|let me|let''s|will|would|could|can|should|must|going to|gonna|want to|wanna|try to|have to|need to) (\w+ )?tent (to|again|it|this|that|one more time|once more|later|tomorrow|harder|my best)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\btent\b', 'try']

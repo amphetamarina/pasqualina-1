@@ -1,0 +1,15 @@
+# "atender o telefone" -> "answer the phone". Tense-preserving. See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (atender o telefone)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(attend|attends|attended|attending) (the |a |my |your |his |her |their )?(phone|telephone|call|calls|door|cellphone|cell phone|mobile)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^attending\b', 'answering']
+    - [regex, '(?i)^attended\b', 'answered']
+    - [regex, '(?i)^attends\b', 'answers']
+    - [regex, '(?i)^attend\b', 'answer']

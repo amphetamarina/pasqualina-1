@@ -1,0 +1,12 @@
+# "turno" -> "shift" (not "turn"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (turno)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(morning|afternoon|evening|night|day|work|working|double|first|second|third|extra|long|short|the|my|your|his|her|their|our|a|an|this|that|next|last|each|every|per|\d+-hour|\d+ hour|eight-hour|12-hour|twelve-hour) (\w+ )?(turn|turns) (of work|at work|at the hospital|at the factory|at the store|at the office|starts|started|ends|ended|begins|began|is from|was from|from \d)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bturn(s?)\b', 'shift$1']

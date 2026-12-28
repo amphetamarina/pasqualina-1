@@ -1,0 +1,12 @@
+# "esperto" -> "smart". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (esperto)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(very|so|really|too|quite|pretty) expert\b(?! (in|at|on|with))'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bexpert\b', 'smart']

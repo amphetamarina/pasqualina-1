@@ -1,0 +1,16 @@
+# "ter pena de" -> "feel sorry for". Computable, so it is an existence+edit
+# rule instead of a rephrase token in States/Phrases.yml; the pipeline keeps
+# person and tense. Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (ter pena de)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:I|you|we|they|he|she|it)\s+(?:have|has|had)\s+(?:much |a lot of |so much |too much )?pity\s+(?:of|for)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^(I|you|we|they)\s+have\s+(?:much |a lot of |so much |too much )?pity\s+(?:of|for)\b', '$1 feel sorry for']
+    - [regex, '(?i)^(he|she|it)\s+has\s+(?:much |a lot of |so much |too much )?pity\s+(?:of|for)\b', '$1 feels sorry for']
+    - [regex, '(?i)^(I|you|we|they|he|she|it)\s+had\s+(?:much |a lot of |so much |too much )?pity\s+(?:of|for)\b', '$1 felt sorry for']

@@ -1,0 +1,11 @@
+# "There is" with a plural noun; English says "there are".
+extends: sequence
+message: "'there is %[3]s %[4]s' is singular; English says 'there are %[3]s %[4]s'."
+level: warning
+ignorecase: true
+tokens:
+  - pattern: there
+  - pattern: is
+  - tag: JJ
+  - tag: NNS
+    target: true

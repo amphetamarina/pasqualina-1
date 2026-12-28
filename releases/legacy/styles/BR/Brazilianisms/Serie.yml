@@ -1,0 +1,12 @@
+# "série" -> "series". See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (série)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(a |the |this |that |my |your |his |her |their |our |new |good |great |bad |boring |favorite |favourite |netflix |hbo |amazon |disney |korean |brazilian |american |british |spanish |turkish |crime |comedy |drama |horror |sci-fi |fantasy |animated |documentary |teen |medical |police |legal |political |historical |romantic |mini |limited |web |tv |television |streaming |cable |anime )(\w+ )?(serie) (that|which|who|on|about|from|with|is|was|has|had|started|ended|premiered|aired|airs|released|coming|returning|renewed|cancelled|canceled|i|we|you|they|he|she)\b'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\bserie\b', 'series']

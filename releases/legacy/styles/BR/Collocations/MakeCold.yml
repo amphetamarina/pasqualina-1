@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (cold|hot|heat|sun|wind|good weather|bad weather)'
+  - '(makes) (cold|hot|heat|sun|wind|good weather|bad weather)'
+  - '(made) (cold|hot|heat|sun|wind|good weather|bad weather)'
+  - '(making) (cold|hot|heat|sun|wind|good weather|bad weather)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (cold|hot|heat|sun|wind|good weather|bad weather)', 'Is $2']
+    - [regex, '(?i)(make) (cold|hot|heat|sun|wind|good weather|bad weather)', 'is $2']
+    - [regex, '(?i)(makes) (cold|hot|heat|sun|wind|good weather|bad weather)', 'is $2']
+    - [regex, '(?i)(made) (cold|hot|heat|sun|wind|good weather|bad weather)', 'was $2']
+    - [regex, '(?i)(making) (cold|hot|heat|sun|wind|good weather|bad weather)', 'being $2']

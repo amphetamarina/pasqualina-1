@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |one |the )?(photo|photos|picture|pictures)'
+  - '(makes) (a |one |the )?(photo|photos|picture|pictures)'
+  - '(made) (a |one |the )?(photo|photos|picture|pictures)'
+  - '(making) (a |one |the )?(photo|photos|picture|pictures)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |one |the )?(photo|photos|picture|pictures)', 'Take $2$3']
+    - [regex, '(?i)(make) (a |one |the )?(photo|photos|picture|pictures)', 'take $2$3']
+    - [regex, '(?i)(makes) (a |one |the )?(photo|photos|picture|pictures)', 'takes $2$3']
+    - [regex, '(?i)(made) (a |one |the )?(photo|photos|picture|pictures)', 'took $2$3']
+    - [regex, '(?i)(making) (a |one |the )?(photo|photos|picture|pictures)', 'taking $2$3']

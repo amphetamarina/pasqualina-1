@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)'
+  - '(makes) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)'
+  - '(made) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)'
+  - '(making) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)', 'Do $2$3']
+    - [regex, '(?i)(make) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)', 'do $2$3']
+    - [regex, '(?i)(makes) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)', 'does $2$3']
+    - [regex, '(?i)(made) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)', 'did $2$3']
+    - [regex, '(?i)(making) (a |the |some |many |several |more |these |those |my |your |his |her |their |our |daily |morning |physical |breathing |stretching |a few |a lot of |lots of |any )?(exercise|exercises)', 'doing $2$3']

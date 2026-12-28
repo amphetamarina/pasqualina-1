@@ -1,0 +1,20 @@
+# Anchored false friends that are also real English in the same surface, so
+# suggestion level: keep the word if the English sense was meant. Extends the
+# shared suggestion header; see BR._shared.Suggestion. Catalogue with sources:
+# docs/03-brazilian-english-mistakes.md
+extends: BR._shared.Suggestion
+message: "'%s' may be a Portuguese false-friend calque. If the Portuguese sense was meant, English says: 'hearing' (audiência), 'appointment' (compromisso), 'congressman' (deputado), 'return / give back' (devolver), 'no manners' (sem educação), 'was mistaken' (se equivocou), 'success' (êxito), 'tedious' (fastidioso), 'medical school' (faculdade de medicina)."
+nonword: true
+tokens:
+  - '\b(court |judicial |the |a |an |my |his |her |their )?audience (with|in|at|before) (the )?(judge|court|justice|tribunal|hearing)\b'
+  - '\b(compromise|compromises) (at|on|in|with|tomorrow|today|tonight|later|this|next)\b'
+  - '\b(federal|state|the|a) (deputy|deputies)(?! (manager|director|head|chief|leader|editor|mayor|governor|minister|secretary|chair|chairman|commander|officer|assistant|principal|superintendent|warden|sheriff|marshal|constable))\b'
+  - '\b(devolve|devolves|devolved|devolving) (the |a |my |your |his |her |their |our |this |that |it|them|him|her|me|us)\b'
+  - '\b(has|have|had|got|with) no education\b'
+  - '\b(I |we |you |they |he |she )?equivocated\b'
+  - '\b(with|have|has|had|got|make|made|obtain|obtained|achieve|achieved|great|much|no|little|some) (a |an |the )?(great |much |little |some |no |a lot of |big )?exit\b(?! (door|sign|row|ramp|strategy|poll|polls|interview|code|the))'
+  - '\b(very|so|too|really|quite|a bit|kind of|sort of) fastidious\b'
+  - '\b(the |a |an )?faculty of (medicine|law|engineering|economics|architecture|pharmacy|dentistry|nursing|psychology|education|letters|arts|sciences|business|administration)\b'
+  # "parentes" -> "relatives"; anchored on the Portuguese sense only, since "my parents and friends" is real English.
+  - '\b(distant|far|close|near|all the|all my|all our|many|some|several|few|a few|other|my other|the other|remote) parents\b'
+  - '\b(my |your |his |her |their |our |the |all the |all my |visit |visiting |visited |see |seeing |saw )?parents (and|or|,) (friends|neighbors|neighbours|cousins|uncles|aunts|relatives|family)\b'

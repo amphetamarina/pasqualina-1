@@ -1,0 +1,12 @@
+# Portuguese "os 80%"; English drops the article.
+extends: existence
+message: "'%s' → English says '%s' (os 80%%)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - 'the (\d+)\s?(%|percent|per cent)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)^the ', '']

@@ -1,0 +1,14 @@
+# "locação" -> "rental" (not "location"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (locação)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(car |bike |bicycle |house |apartment |equipment |costume |boat |truck |van |dress |tuxedo |suit |the |a |for )?(location|locations) (of|for) (cars|bikes|bicycles|houses|apartments|equipment|costumes|boats|trucks|vans|dresses|tuxedos|suits|rooms|vehicles|scooters|motorcycles|tools|machines)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Locations\b', 'Rentals']
+    - [regex, '^Location\b', 'Rental']
+    - [regex, '(?i)\blocation(s?)\b', 'rental$1']

@@ -1,0 +1,20 @@
+# Collocation calque: the object selects the fix verb; the pipeline keeps
+# the verb form. One rule per collocation so the pipeline stays short.
+# Catalogue with sources: docs/03-brazilian-english-mistakes.md
+extends: existence
+message: "'%s' → English says '%s' (Portuguese collocation carried over)."
+level: warning
+ignorecase: true
+tokens:
+  - '(make) (a |the )?part of'
+  - '(makes) (a |the )?part of'
+  - '(made) (a |the )?part of'
+  - '(making) (a |the )?part of'
+action:
+  name: edit
+  params:
+    - [regex, '(Make) (a |the )?part of', 'Be part of']
+    - [regex, '(?i)(make) (a |the )?part of', 'be part of']
+    - [regex, '(?i)(makes) (a |the )?part of', 'is part of']
+    - [regex, '(?i)(made) (a |the )?part of', 'was part of']
+    - [regex, '(?i)(making) (a |the )?part of', 'being part of']

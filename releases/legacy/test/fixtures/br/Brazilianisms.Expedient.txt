@@ -1,0 +1,2 @@
+The bank is open during expedient.
+During the expedient the bank is closed.

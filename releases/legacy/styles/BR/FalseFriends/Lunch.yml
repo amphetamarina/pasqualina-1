@@ -1,0 +1,12 @@
+# "lanche" -> "snack" (not "lunch"). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (lanche)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(afternoon|evening|night|morning|small|quick|little|a little|the) lunch\b(?! break| time| hour| meeting| box| menu| special| ended| started| is| was)'
+action:
+  name: edit
+  params:
+    - [regex, '(?i)\blunch\b', 'snack']

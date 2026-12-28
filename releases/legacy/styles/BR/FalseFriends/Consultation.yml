@@ -1,0 +1,15 @@
+# "consulta" -> "appointment" (not "consultation"; public/stakeholder/legal/
+# tax/paid/free consultations are real). See docs/03.
+extends: existence
+message: "'%s' → English says '%s' (consulta)."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(have|has|had|having|schedule|scheduled|scheduling|book|booked|booking|mark|marked|marking|make|made|making|go to|went to|going to|attend|attended|attending|miss|missed|missing|cancel|cancelled|canceled|cancelling|canceling|reschedule|rescheduled|my|your|his|her|their|our|the|a|an|next|last|first|another|medical|doctor''s|doctor|dentist|dental|dentist''s|pediatric|routine|follow-up|follow up|online|virtual|remote|video|phone|telephone|\d+ ?(am|pm)|\d+:\d+|\d+h|morning|afternoon|evening|today''s|tomorrow''s|yesterday''s) (\w+ )?(?<!(?:public|stakeholder|legal|tax|paid|free) )(consultation|consultations) (with|at|in|for|tomorrow|today|tonight|yesterday|now|later|next|last|this|is|was|are|were|will|has|had|have|starts|started|ends|ended|room|rooms|time|schedule|fee|fees|price|prices|cost|costs)\b'
+action:
+  name: edit
+  params:
+    - [regex, '^Consultation\b', 'Appointment']
+    - [regex, '(?i)\bconsultation(s?)\b', 'appointment$1']
+    - [regex, '(?i)\ba appointment\b', 'an appointment']

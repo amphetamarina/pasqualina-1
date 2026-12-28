@@ -1,0 +1,9 @@
+# Portuguese pluralizes outros before a noun ("outras pessoas").
+extends: sequence
+message: "'others %[2]s' follows Portuguese; English says 'other %[2]s'."
+level: warning
+ignorecase: true
+tokens:
+  - pattern: others
+  - upos: NOUN
+    target: true

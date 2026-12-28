@@ -1,0 +1,34 @@
+# Verb + preposition calques (depender de, ouvir, esperar, olhar, entrar em)
+# where English uses a different preposition or none. Split out of
+# Prepositions.yml. See docs/03-brazilian-english-mistakes.md
+extends: substitution
+message: "Use '%s' rather than '%s' (the Portuguese preposition does not carry over)."
+level: warning
+ignorecase: true
+action:
+  name: replace
+swap:
+  '(depend|depends|depended|depending) (of|from|in)': '$1 on'
+  '(it''s|it is|that''s|that is|this is|everything is|all is|which is|it was|that was|this was) depend': '$1 depends (it depends on…)'
+  '(answered|answering|please answer|to answer|can answer|could answer|will answer|would answer|must answer|should answer|need to answer|have to answer|has to answer|had to answer|didn''t answer|did not answer|don''t answer|do not answer|doesn''t answer|does not answer|never answer|always answer) to (the|a|an|this|that|my|your|his|her|their|our|these|those|all the|every|each|some|any) (question|questions|email|emails|e-mail|e-mails|message|messages|letter|letters|comment|comments|request|requests|survey|form|complaint|complaints|inquiry|query|queries|ticket|tickets|post|posts|review|reviews|questionnaire|poll|invitation|invitations)': '$1 $2 $3'
+  '(think|thinks|thought|thinking) (in|on) (you|him|her|them|me|us|someone|somebody|something|everything|nothing|anything|everyone|everybody|anyone|anybody|nobody|no one|the future|the past|the problem|the answer|the solution|the question|the idea|the plan|the project|the exam|the test|the meeting|the trip|the party|the weekend|the holidays|the vacation)': '$1 about $3'
+  '(dream|dreams|dreamed|dreamt|dreaming) with': '$1 about/of'
+  '(has|have|had|having) (nothing |something |anything |a lot |much |everything |all )?to see with': '$1 $2to do with'
+  '(count|counts|counted|counting) with': '$1 on'
+  '(I|you|we|they|he|she|it) (need|needs|needed) of': '$1 $2'
+  '(I|you|we|they|he|she|it) (like|likes|liked) of': '$1 $2'
+  '(I|you|we|they|he|she|it) (doubt|doubts|doubted) of': '$1 $2'
+  'composed by (\d+|two|three|four|five|six|several|many|various|different|the following)': 'composed of $1'
+  '(depend|depends|depended|depending|rely|relies|relied|relying|insist|insists|insisted|insisting) (in|of)': '$1 on'
+  '(focused|focusing|concentrated|concentrating|bets|betting|impacted|influenced) in': '$1 on'
+  '(invest|invests|invested|investing) (on(?!\s+behalf\b)|at)': '$1 in'
+  '(listen|listens|listened|listening) (the|a|an|this|that|my|your|his|her|their|our|him|her|me|us|them|you|it|music|songs|radio|podcasts)': '$1 to $2'
+  '(wait|waits|waited|waiting) (me|you|him|her|us|them|the bus|the train|the plane|a call|an answer|a reply|the result|the results|my turn|your turn)': '$1 for $2'
+  '(look|looks|looked|looking) (the|this|that) (picture|photo|photos|screen|map|sky|man|woman|girl|boy|guy|car|dog|cat|house|painting|sign|board|list|table|document|file|page|chart|graph|report|message|email|image|images|video|stars|moon|sun|clock|mirror|window|road|street|menu|price|prices|numbers|data|results|code|example|examples|text|word|words|sentence|line|paragraph|title|slide|slides|screenshot|diagram|figure)': '$1 at $2 $3'
+  '(look|looks|looked|looking) (me|him|her|them|us)(?!\s+\w)': '$1 at $2'
+  '(enter|enters|entered|entering) (in|on) (the|a|an|this|that|my|your|his|her|their|our) (room|house|building|car|office|class|classroom|school|university|store|shop|bank|church|hospital|elevator|bus|train|plane|kitchen|bathroom|bedroom|hall|garden|city|country|market|stadium|theater|cinema|restaurant|bar|club|museum|library|lab|gym|garage|tunnel|cave|forest|park|pool|water|sea|competition|contest|race|game|world|company|team|army|war|college|course|program)': '$1 $3 $4'
+  '(phone|phones|phoned|phoning) to (the|a|an|this|that|my|your|his|her|their|our)': '$1 $2'
+  '(obey|obeys|obeyed|obeying) (to|with) (the|a|an|this|that|my|your|his|her|their|our)': '$1 $2'
+  '(resemble|resembles|resembled|resembling) (to|with) (the|a|an|this|that|my|your|his|her|their|our|him|her|me|us|them|you|it)': '$1 $2'
+  '(take|takes|took|taking) part of (the|a|this|our|their|my) (event|meeting|project|course|program|programme|study|survey|research|contest|competition|championship|tournament|discussion|debate|conversation|process|selection|workshop|conference|seminar|class|lesson|activity|activities|game|games|team|group|community|movement|protest|march|campaign|election|vote|ceremony|celebration|festival|party|trip|tour|mission|operation|war|battle|race|show|play|film|movie|series|interview|experiment|trial|test|exam|pilot|initiative|effort|action|plan)': '$1 part in $2 $3'
+  '(participate|participates|participated|participating) (of|from)': '$1 in'
